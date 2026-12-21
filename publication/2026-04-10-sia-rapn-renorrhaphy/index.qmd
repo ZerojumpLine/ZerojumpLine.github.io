@@ -1,0 +1,46 @@
+---
+title: "Fine-Grained Action Segmentation for Renorrhaphy in Robot-Assisted Partial Nephrectomy"
+author:
+- name: Jiaheng Dai
+- name: Huanrong Liu
+- name: Tailai Zhou
+- name: Tongyu Jia
+- name: Qin Liu
+- name: Yutong Ban
+- name: Zeju Li
+- name: Yu Gao
+- name: Xin Ma
+- name: Qingbiao Li
+date: '2026-04-10'
+categories:
+  - 2026
+slug: sia-rapn-renorrhaphy
+description: "arXiv:2604.09051"
+subtitle: "The SIA-RAPN benchmark examines how well video models distinguish the steps of suturing during robotic kidney surgery."
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2604.09051
+---
+
+## Summary
+
+The benchmark uses 50 surgical recordings with frame-level annotations for 12 action classes. Four temporal models are evaluated on both the actions they identify and the boundaries they place between successive actions.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{dai2026renorrhaphy,
+  title={Fine-Grained Action Segmentation for Renorrhaphy in Robot-Assisted Partial Nephrectomy},
+  author={Dai, Jiaheng and Liu, Huanrong and Zhou, Tailai and Jia, Tongyu and Liu, Qin and Ban, Yutong and Li, Zeju and Gao, Yu and Ma, Xin and Li, Qingbiao},
+  journal={arXiv preprint arXiv:2604.09051},
+  doi={10.48550/arXiv.2604.09051},
+  year={2026}
+}"><code>@article{dai2026renorrhaphy,
+  title={Fine-Grained Action Segmentation for Renorrhaphy in Robot-Assisted Partial Nephrectomy},
+  author={Dai, Jiaheng and Liu, Huanrong and Zhou, Tailai and Jia, Tongyu and Liu, Qin and Ban, Yutong and Li, Zeju and Gao, Yu and Ma, Xin and Li, Qingbiao},
+  journal={arXiv preprint arXiv:2604.09051},
+  doi={10.48550/arXiv.2604.09051},
+  year={2026}
+}</code></pre>
+```

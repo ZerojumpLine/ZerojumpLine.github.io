@@ -1,0 +1,42 @@
+---
+title: "Generative Machine Learning Models in Medical Image Computing"
+author:
+- name: Le Zhang
+- name: Chen Chen
+- name: Zeju Li
+- name: Greg Slabaugh
+date: '2025-03-12'
+categories:
+  - 2025
+slug: generative-machine-learning-medical-image-computing
+description: "Springer Nature · Edited book"
+subtitle: "A collection on generative models for medical imaging, co-edited by Le Zhang, Chen Chen, Zeju Li and Greg Slabaugh."
+language:
+  title-block-author-plural: "Editors"
+links:
+- icon: file-richtext-fill
+  name: Book
+  url: https://doi.org/10.1007/978-3-031-80965-1
+---
+
+## Summary
+
+The chapters introduce generative modelling methods and examine how they can be used for medical image synthesis, reconstruction and analysis. They also discuss the challenges of evaluating generated images for clinical research.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@book{zhang2025generative,
+  title={Generative Machine Learning Models in Medical Image Computing},
+  editor={Zhang, Le and Chen, Chen and Li, Zeju and Slabaugh, Greg},
+  publisher={Springer Nature Switzerland},
+  doi={10.1007/978-3-031-80965-1},
+  year={2025}
+}"><code>@book{zhang2025generative,
+  title={Generative Machine Learning Models in Medical Image Computing},
+  editor={Zhang, Le and Chen, Chen and Li, Zeju and Slabaugh, Greg},
+  publisher={Springer Nature Switzerland},
+  doi={10.1007/978-3-031-80965-1},
+  year={2025}
+}</code></pre>
+```

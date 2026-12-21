@@ -1,0 +1,42 @@
+---
+title: "DermL2V: Unifying Heterogeneous Dermatology Texts Via LLM-Driven Encoding"
+author:
+- name: Bowen Guo
+- name: Jie Xu
+- name: Chen Ma
+- name: Zeju Li
+- name: Yuanyuan Wang
+- name: Yi Guo
+date: '2026-10-07'
+categories:
+  - 2026
+slug: derml2v-dermatology-text
+description: "IEEE Journal of Biomedical and Health Informatics"
+subtitle: "DermL2V learns representations of clinical descriptions drawn from diverse dermatology texts."
+links:
+- icon: file-richtext-fill
+  name: Publication
+  url: https://doi.org/10.1109/JBHI.2026.3740718
+---
+
+## Summary
+
+The study introduces DermSCL, a dataset that pairs a description with related and contrasting examples. These comparisons train an encoder to distinguish clinically meaningful differences even when descriptions use similar words.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{guo2026derml2v,
+  title={DermL2V: Unifying Heterogeneous Dermatology Texts Via LLM-Driven Encoding},
+  author={Guo, Bowen and Xu, Jie and Ma, Chen and Li, Zeju and Wang, Yuanyuan and Guo, Yi},
+  journal={IEEE Journal of Biomedical and Health Informatics},
+  doi={10.1109/JBHI.2026.3740718},
+  year={2026}
+}"><code>@article{guo2026derml2v,
+  title={DermL2V: Unifying Heterogeneous Dermatology Texts Via LLM-Driven Encoding},
+  author={Guo, Bowen and Xu, Jie and Ma, Chen and Li, Zeju and Wang, Yuanyuan and Guo, Yi},
+  journal={IEEE Journal of Biomedical and Health Informatics},
+  doi={10.1109/JBHI.2026.3740718},
+  year={2026}
+}</code></pre>
+```

@@ -1,0 +1,48 @@
+---
+title: "Cut it here: Image segmentation for MRI"
+author:
+- name: Chen (Cherise) Chen
+- name: Zeju Li
+date: '2025-12-22'
+date-format: "MMMM YYYY"
+listing-date-label: "Dec 2025"
+categories:
+  - 2025
+slug: cut-it-here-mri-segmentation
+description: "Advances in Magnetic Resonance Technology and Applications · Book chapter"
+subtitle: "A guide to image segmentation for MRI, from defining the regions of interest to evaluating a trained model."
+links:
+- icon: file-richtext-fill
+  name: Chapter
+  url: https://doi.org/10.1016/b978-0-443-14109-6.00012-2
+---
+
+## Summary
+
+This chapter of *Machine Learning in MRI* explains how segmentation turns anatomical boundaries into measurements such as volume and shape. It covers model design, training, evaluation and practical software for analysing MRI scans.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@incollection{chen2026cut,
+  title={Cut it here: Image segmentation for MRI},
+  author={Chen, Chen (Cherise) and Li, Zeju},
+  booktitle={Machine Learning in MRI - From Methods to Clinical Translation},
+  series={Advances in Magnetic Resonance Technology and Applications},
+  volume={13},
+  pages={329--388},
+  publisher={Elsevier},
+  doi={10.1016/b978-0-443-14109-6.00012-2},
+  year={2026}
+}"><code>@incollection{chen2026cut,
+  title={Cut it here: Image segmentation for MRI},
+  author={Chen, Chen (Cherise) and Li, Zeju},
+  booktitle={Machine Learning in MRI - From Methods to Clinical Translation},
+  series={Advances in Magnetic Resonance Technology and Applications},
+  volume={13},
+  pages={329--388},
+  publisher={Elsevier},
+  doi={10.1016/b978-0-443-14109-6.00012-2},
+  year={2026}
+}</code></pre>
+```

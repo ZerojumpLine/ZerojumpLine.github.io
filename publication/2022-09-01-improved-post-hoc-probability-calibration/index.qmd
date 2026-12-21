@@ -1,5 +1,5 @@
 ---
-title: "Improved Post-Hoc Probability Calibration for Artifact-Corrupted MRI Segmentation"
+title: "Improved Post-hoc Probability Calibration for Out-of-Domain MRI Segmentation"
 author: 
 - name: Cheng Ouyang
 - name: Shuo Wang
@@ -8,40 +8,37 @@ author:
 - name: Wenjia Bai
 - name: Bernhard Kainz
 - name: Daniel Rueckert
-date: '2022-09-01'
+date: '2022-09-14'
 categories:
   - 2022
 slug: improved-post-hoc-probability-calibration
 image: featured.png
 description: 'MICCAI-UNSURE 2022'
-subtitle: An improved post-hoc probability calibration approach for artifact-corrupted MRI segmentation.
+subtitle: Calibrating segmentation confidence for MRI scans with unfamiliar imaging protocols or artefacts.
 links:
 - icon: file-richtext-fill
   name: Publication
   url: https://doi.org/10.1007/978-3-031-16749-2_6
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2208.02870
 ---
 
-## Abstract
+## Summary
 
-Probability calibration is crucial for reliable medical image segmentation, particularly when dealing with artifact-corrupted images that can significantly impact model confidence estimates. Traditional calibration methods often fail to account for the specific challenges posed by imaging artifacts. In this work, we propose an improved post-hoc probability calibration approach specifically designed for artifact-corrupted MRI segmentation.
-
-Our method introduces a calibration framework that accounts for the presence of imaging artifacts and their impact on model predictions. The framework consists of three key components: (1) an artifact detection module that identifies corrupted regions, (2) a calibration module that adjusts probability estimates based on artifact presence, and (3) a confidence refinement mechanism that provides more reliable uncertainty estimates.
-
-We evaluate our approach on MRI datasets with various types of artifacts, including motion artifacts and noise. Experimental results demonstrate that our artifact-aware calibration approach significantly improves probability calibration compared to traditional methods. The method shows excellent performance in providing reliable confidence estimates even in the presence of artifacts.
-
-The proposed framework represents a significant advancement in probability calibration for medical imaging, providing more reliable uncertainty estimates that could improve clinical decision-making and model interpretability.
+The method combines two clues to adjust confidence in a cardiac MRI segmentation. It measures how sensitive individual pixels are to small changes in the image and checks the overall shape of the predicted anatomy. The study evaluates whether those signals improve calibration on scans acquired under different conditions.
 
 ## BibTeX
 
 ```{=html}
 <pre class="quarto-appendix-bibtex" data-clipboard-text="@inproceedings{cheng2022cal,
-  title={Improved post-hoc probability calibration for artifact-corrupted MRI segmentation},
+  title={Improved Post-hoc Probability Calibration for Out-of-Domain MRI Segmentation},
   author={Ouyang, Cheng and Wang, Shuo and Chen, Chen and Li, Zeju and Bai, Wenjia and Kainz, Bernhard and Rueckert, Daniel},
   year={2022},
   booktitle={Uncertainty for Safe Utilization of Machine Learning in Medical Imaging (miccai-unsure 2022)},
   doi={10.1007/978-3-031-16749-2_6}
 }"><code>@inproceedings{cheng2022cal,
-  title={Improved post-hoc probability calibration for artifact-corrupted MRI segmentation},
+  title={Improved Post-hoc Probability Calibration for Out-of-Domain MRI Segmentation},
   author={Ouyang, Cheng and Wang, Shuo and Chen, Chen and Li, Zeju and Bai, Wenjia and Kainz, Bernhard and Rueckert, Daniel},
   year={2022},
   booktitle={Uncertainty for Safe Utilization of Machine Learning in Medical Imaging (miccai-unsure 2022)},

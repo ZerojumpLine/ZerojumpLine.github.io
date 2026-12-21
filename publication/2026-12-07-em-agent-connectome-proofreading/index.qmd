@@ -1,0 +1,46 @@
+---
+title: "Rethinking Connectome Proofreading: An Evidence-Gathering Vision-Language Agent Surpasses Trained Detectors"
+author:
+- name: Weidong Guo
+- name: Jiaheng Dai
+- name: Hantao Zhang
+- name: Yi Guo
+- name: Yuanyuan Wang
+- name: Ruobing Zhang
+- name: Zeju Li
+date: '2026-12-07'
+categories:
+  - 2026
+slug: em-agent-connectome-proofreading
+description: "arXiv:2612.10489"
+subtitle: "EM-Agent follows structures across electron microscopy sections to check how neurons were segmented."
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2612.10489
+- icon: github
+  name: Code
+  url: https://github.com/fdu-farm/EM-Agent
+---
+
+## Summary
+
+The agent chooses which views to inspect as it follows a potential segmentation error through a volume. It links each decision to the sections that support it. The study compares this approach with trained detectors on mouse and fly brain data.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{guo2026proofreading,
+  title={Rethinking Connectome Proofreading: An Evidence-Gathering Vision-Language Agent Surpasses Trained Detectors},
+  author={Guo, Weidong and Dai, Jiaheng and Zhang, Hantao and Guo, Yi and Wang, Yuanyuan and Zhang, Ruobing and Li, Zeju},
+  journal={arXiv preprint arXiv:2612.10489},
+  doi={10.48550/arXiv.2612.10489},
+  year={2026}
+}"><code>@article{guo2026proofreading,
+  title={Rethinking Connectome Proofreading: An Evidence-Gathering Vision-Language Agent Surpasses Trained Detectors},
+  author={Guo, Weidong and Dai, Jiaheng and Zhang, Hantao and Guo, Yi and Wang, Yuanyuan and Zhang, Ruobing and Li, Zeju},
+  journal={arXiv preprint arXiv:2612.10489},
+  doi={10.48550/arXiv.2612.10489},
+  year={2026}
+}</code></pre>
+```

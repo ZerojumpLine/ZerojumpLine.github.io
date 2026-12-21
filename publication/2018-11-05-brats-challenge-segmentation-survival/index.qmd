@@ -1,0 +1,467 @@
+---
+title: "Identifying the Best Machine Learning Algorithms for Brain Tumor Segmentation, Progression Assessment, and Overall Survival Prediction in the BRATS Challenge"
+short-byline: "Spyridon Bakas, Mauricio Reyes, Andras Jakab, …, Zeju Li, …, Bjoern Menze"
+author:
+- name: Spyridon Bakas
+- name: Mauricio Reyes
+- name: Andras Jakab
+- name: Stefan Bauer
+- name: Markus Rempfler
+- name: Alessandro Crimi
+- name: Russell Takeshi Shinohara
+- name: Christoph Berger
+- name: Sung Min Ha
+- name: Martin Rozycki
+- name: Marcel Prastawa
+- name: Esther Alberts
+- name: Jana Lipkova
+- name: John Freymann
+- name: Justin Kirby
+- name: Michel Bilello
+- name: Hassan Fathallah-Shaykh
+- name: Roland Wiest
+- name: Jan Kirschke
+- name: Benedikt Wiestler
+- name: Rivka Colen
+- name: Aikaterini Kotrotsou
+- name: Pamela Lamontagne
+- name: Daniel Marcus
+- name: Mikhail Milchenko
+- name: Arash Nazeri
+- name: Marc-Andre Weber
+- name: Abhishek Mahajan
+- name: Ujjwal Baid
+- name: Elizabeth Gerstner
+- name: Dongjin Kwon
+- name: Gagan Acharya
+- name: Manu Agarwal
+- name: Mahbubul Alam
+- name: Alberto Albiol
+- name: Antonio Albiol
+- name: Francisco J. Albiol
+- name: Varghese Alex
+- name: Nigel Allinson
+- name: Pedro H. A. Amorim
+- name: Abhijit Amrutkar
+- name: Ganesh Anand
+- name: Simon Andermatt
+- name: Tal Arbel
+- name: Pablo Arbelaez
+- name: Aaron Avery
+- name: Muneeza Azmat
+- name: Pranjal B.
+- name: W Bai
+- name: Subhashis Banerjee
+- name: Bill Barth
+- name: Thomas Batchelder
+- name: Kayhan Batmanghelich
+- name: Enzo Battistella
+- name: Andrew Beers
+- name: Mikhail Belyaev
+- name: Martin Bendszus
+- name: Eze Benson
+- name: Jose Bernal
+- name: Halandur Nagaraja Bharath
+- name: George Biros
+- name: Sotirios Bisdas
+- name: James Brown
+- name: Mariano Cabezas
+- name: Shilei Cao
+- name: Jorge M. Cardoso
+- name: Eric N Carver
+- name: Adrià Casamitjana
+- name: Laura Silvana Castillo
+- name: Marcel Catà
+- name: Philippe Cattin
+- name: Albert Cerigues
+- name: Vinicius S. Chagas
+- name: Siddhartha Chandra
+- name: Yi-Ju Chang
+- name: Shiyu Chang
+- name: Ken Chang
+- name: Joseph Chazalon
+- name: Shengcong Chen
+- name: Wei Chen
+- name: Jefferson W Chen
+- name: Zhaolin Chen
+- name: Kun Cheng
+- name: Ahana Roy Choudhury
+- name: Roger Chylla
+- name: Albert Clérigues
+- name: Steven Colleman
+- name: Ramiro German Rodriguez Colmeiro
+- name: Marc Combalia
+- name: Anthony Costa
+- name: Xiaomeng Cui
+- name: Zhenzhen Dai
+- name: Lutao Dai
+- name: Laura Alexandra Daza
+- name: Eric Deutsch
+- name: Changxing Ding
+- name: Chao Dong
+- name: Shidu Dong
+- name: Wojciech Dudzik
+- name: Zach Eaton-Rosen
+- name: Gary Egan
+- name: Guilherme Escudero
+- name: Théo Estienne
+- name: Richard Everson
+- name: Jonathan Fabrizio
+- name: Yong Fan
+- name: Longwei Fang
+- name: Xue Feng
+- name: Enzo Ferrante
+- name: Lucas Fidon
+- name: Martin Fischer
+- name: Andrew P. French
+- name: Naomi Fridman
+- name: Huan Fu
+- name: David Fuentes
+- name: Yaozong Gao
+- name: Evan Gates
+- name: David Gering
+- name: Amir Gholami
+- name: Willi Gierke
+- name: Ben Glocker
+- name: Mingming Gong
+- name: Sandra González-Villá
+- name: T. Grosges
+- name: Yuanfang Guan
+- name: Sheng Guo
+- name: Sudeep Gupta
+- name: Woo-Sup Han
+- name: Il Song Han
+- name: Konstantin Harmuth
+- name: Huiguang He
+- name: Aura Hernández-Sabaté
+- name: Evelyn Herrmann
+- name: Naveen Himthani
+- name: Winston Hsu
+- name: Cheyu Hsu
+- name: Xiaojun Hu
+- name: Xiaobin Hu
+- name: Yan Hu
+- name: Yifan Hu
+- name: Rui Hua
+- name: Teng-Yi Huang
+- name: Weilin Huang
+- name: Sabine Van Huffel
+- name: Quan Huo
+- name: Vivek HV
+- name: Khan M. Iftekharuddin
+- name: Fabian Isensee
+- name: Mobarakol Islam
+- name: Aaron S. Jackson
+- name: Sachin R. Jambawalikar
+- name: Andrew Jesson
+- name: Weijian Jian
+- name: Peter Jin
+- name: V Jeya Maria Jose
+- name: Alain Jungo
+- name: B Kainz
+- name: Konstantinos Kamnitsas
+- name: Po-Yu Kao
+- name: Ayush Karnawat
+- name: Thomas Kellermeier
+- name: Adel Kermi
+- name: Kurt Keutzer
+- name: Mohamed Tarek Khadir
+- name: Mahendra Khened
+- name: Philipp Kickingereder
+- name: Geena Kim
+- name: Nik King
+- name: Haley Knapp
+- name: Urspeter Knecht
+- name: Lisa Kohli
+- name: Deren Kong
+- name: Xiangmao Kong
+- name: Simon Koppers
+- name: Avinash Kori
+- name: Ganapathy Krishnamurthi
+- name: Egor Krivov
+- name: Piyush Kumar
+- name: Kaisar Kushibar
+- name: Dmitrii Lachinov
+- name: Tryphon Lambrou
+- name: Joon Lee
+- name: Chengen Lee
+- name: Yuehchou Lee
+- name: M Lee
+- name: Szidonia Lefkovits
+- name: Laszlo Lefkovits
+- name: James Levitt
+- name: Tengfei Li
+- name: Hongwei Li
+- name: Wenqi Li
+- name: Hongyang Li
+- name: Xiaochuan Li
+- name: Yuexiang Li
+- name: Heng Li
+- name: Zhenye Li
+- name: Xiaoyu Li
+- name: Zeju Li
+- name: XiaoGang Li
+- name: Wenqi Li
+- name: Zheng-Shen Lin
+- name: Fengming Lin
+- name: Pietro Lio
+- name: Chang Liu
+- name: Boqiang Liu
+- name: Xiang Liu
+- name: Mingyuan Liu
+- name: Ju Liu
+- name: Luyan Liu
+- name: Xavier Llado
+- name: Marc Moreno Lopez
+- name: Pablo Ribalta Lorenzo
+- name: Zhentai Lu
+- name: Lin Luo
+- name: Zhigang Luo
+- name: Jun Ma
+- name: Kai Ma
+- name: Thomas Mackie
+- name: Anant Madabushi
+- name: Issam Mahmoudi
+- name: Klaus H. Maier-Hein
+- name: Pradipta Maji
+- name: CP Mammen
+- name: Andreas Mang
+- name: B. S. Manjunath
+- name: Michal Marcinkiewicz
+- name: S McDonagh
+- name: Stephen McKenna
+- name: Richard McKinley
+- name: Miriam Mehl
+- name: Sachin Mehta
+- name: Raghav Mehta
+- name: Raphael Meier
+- name: Christoph Meinel
+- name: Dorit Merhof
+- name: Craig Meyer
+- name: Robert Miller
+- name: Sushmita Mitra
+- name: Aliasgar Moiyadi
+- name: David Molina-Garcia
+- name: Miguel A. B. Monteiro
+- name: Grzegorz Mrukwa
+- name: Andriy Myronenko
+- name: Jakub Nalepa
+- name: Thuyen Ngo
+- name: Dong Nie
+- name: Holly Ning
+- name: Chen Niu
+- name: Nicholas K Nuechterlein
+- name: Eric Oermann
+- name: Arlindo Oliveira
+- name: Diego D. C. Oliveira
+- name: Arnau Oliver
+- name: Alexander F. I. Osman
+- name: Yu-Nian Ou
+- name: Sebastien Ourselin
+- name: Nikos Paragios
+- name: Moo Sung Park
+- name: Brad Paschke
+- name: J. Gregory Pauloski
+- name: Kamlesh Pawar
+- name: Nick Pawlowski
+- name: Linmin Pei
+- name: Suting Peng
+- name: Silvio M. Pereira
+- name: Julian Perez-Beteta
+- name: Victor M. Perez-Garcia
+- name: Simon Pezold
+- name: Bao Pham
+- name: Ashish Phophalia
+- name: Gemma Piella
+- name: G. N. Pillai
+- name: Marie Piraud
+- name: Maxim Pisov
+- name: Anmol Popli
+- name: Michael P. Pound
+- name: Reza Pourreza
+- name: Prateek Prasanna
+- name: Vesna Prkovska
+- name: Tony P. Pridmore
+- name: Santi Puch
+- name: Élodie Puybareau
+- name: Buyue Qian
+- name: Xu Qiao
+- name: Martin Rajchl
+- name: Swapnil Rane
+- name: Michael Rebsamen
+- name: Hongliang Ren
+- name: Xuhua Ren
+- name: Karthik Revanuru
+- name: Mina Rezaei
+- name: Oliver Rippel
+- name: Luis Carlos Rivera
+- name: Charlotte Robert
+- name: Bruce Rosen
+- name: Daniel Rueckert
+- name: Mohammed Safwan
+- name: Mostafa Salem
+- name: Joaquim Salvi
+- name: Irina Sanchez
+- name: Irina Sánchez
+- name: Heitor M. Santos
+- name: Emmett Sartor
+- name: Dawid Schellingerhout
+- name: Klaudius Scheufele
+- name: Matthew R. Scott
+- name: Artur A. Scussel
+- name: Sara Sedlar
+- name: Juan Pablo Serrano-Rubio
+- name: N. Jon Shah
+- name: Nameetha Shah
+- name: Mazhar Shaikh
+- name: B. Uma Shankar
+- name: Zeina Shboul
+- name: Haipeng Shen
+- name: Dinggang Shen
+- name: Linlin Shen
+- name: Haocheng Shen
+- name: Varun Shenoy
+- name: Feng Shi
+- name: Hyung Eun Shin
+- name: Hai Shu
+- name: Diana Sima
+- name: M Sinclair
+- name: Orjan Smedby
+- name: James M. Snyder
+- name: Mohammadreza Soltaninejad
+- name: Guidong Song
+- name: Mehul Soni
+- name: Jean Stawiaski
+- name: Shashank Subramanian
+- name: Li Sun
+- name: Roger Sun
+- name: Jiawei Sun
+- name: Kay Sun
+- name: Yu Sun
+- name: Guoxia Sun
+- name: Shuang Sun
+- name: Yannick R Suter
+- name: Laszlo Szilagyi
+- name: Sanjay Talbar
+- name: Dacheng Tao
+- name: Dacheng Tao
+- name: Zhongzhao Teng
+- name: Siddhesh Thakur
+- name: Meenakshi H Thakur
+- name: Sameer Tharakan
+- name: Pallavi Tiwari
+- name: Guillaume Tochon
+- name: Tuan Tran
+- name: Yuhsiang M. Tsai
+- name: Kuan-Lun Tseng
+- name: Tran Anh Tuan
+- name: Vadim Turlapov
+- name: Nicholas Tustison
+- name: Maria Vakalopoulou
+- name: Sergi Valverde
+- name: Rami Vanguri
+- name: Evgeny Vasiliev
+- name: Jonathan Ventura
+- name: Luis Vera
+- name: Tom Vercauteren
+- name: C. A. Verrastro
+- name: Lasitha Vidyaratne
+- name: Veronica Vilaplana
+- name: Ajeet Vivekanandan
+- name: Guotai Wang
+- name: Qian Wang
+- name: Chiatse J. Wang
+- name: Weichung Wang
+- name: Duo Wang
+- name: Ruixuan Wang
+- name: Yuanyuan Wang
+- name: Chunliang Wang
+- name: Guotai Wang
+- name: Ning Wen
+- name: Xin Wen
+- name: Leon Weninger
+- name: Wolfgang Wick
+- name: Shaocheng Wu
+- name: Qiang Wu
+- name: Yihong Wu
+- name: Yong Xia
+- name: Yanwu Xu
+- name: Xiaowen Xu
+- name: Peiyuan Xu
+- name: Tsai-Ling Yang
+- name: Xiaoping Yang
+- name: Hao-Yu Yang
+- name: Junlin Yang
+- name: Haojin Yang
+- name: Guang Yang
+- name: Hongdou Yao
+- name: Xujiong Ye
+- name: Changchang Yin
+- name: Brett Young-Moxon
+- name: Jinhua Yu
+- name: Xiangyu Yue
+- name: Songtao Zhang
+- name: Angela Zhang
+- name: Kun Zhang
+- name: Xuejie Zhang
+- name: Lichi Zhang
+- name: Xiaoyue Zhang
+- name: Yazhuo Zhang
+- name: Lei Zhang
+- name: Jianguo Zhang
+- name: Xiang Zhang
+- name: Tianhao Zhang
+- name: Sicheng Zhao
+- name: Yu Zhao
+- name: Xiaomei Zhao
+- name: Liang Zhao
+- name: Yefeng Zheng
+- name: Liming Zhong
+- name: Chenhong Zhou
+- name: Xiaobing Zhou
+- name: Fan Zhou
+- name: Hongtu Zhu
+- name: Jin Zhu
+- name: Ying Zhuge
+- name: Weiwei Zong
+- name: Jayashree Kalpathy-Cramer
+- name: Keyvan Farahani
+- name: Christos Davatzikos
+- name: Koen van Leemput
+- name: Bjoern Menze
+date: '2018-11-05'
+categories:
+  - 2018
+slug: brats-challenge-segmentation-survival
+description: "arXiv:1811.02629"
+subtitle: "The BraTS challenge compares approaches to tumour segmentation, progression assessment and survival prediction."
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/1811.02629
+---
+
+## Summary
+
+Using multi-institutional brain MRI data, the study examines how different algorithms delineate tumour regions and how imaging features contribute to predictions of disease progression and overall survival.
+
+## BibTeX
+
+```{=html}
+<details>
+<summary>Full citation with all 427 authors</summary>
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{bakas2018brats,
+  title={Identifying the Best Machine Learning Algorithms for Brain Tumor Segmentation, Progression Assessment, and Overall Survival Prediction in the BRATS Challenge},
+  author={Bakas, Spyridon and Reyes, Mauricio and Jakab, Andras and Bauer, Stefan and Rempfler, Markus and Crimi, Alessandro and Shinohara, Russell Takeshi and Berger, Christoph and Ha, Sung Min and Rozycki, Martin and Prastawa, Marcel and Alberts, Esther and Lipkova, Jana and Freymann, John and Kirby, Justin and Bilello, Michel and Fathallah-Shaykh, Hassan and Wiest, Roland and Kirschke, Jan and Wiestler, Benedikt and Colen, Rivka and Kotrotsou, Aikaterini and Lamontagne, Pamela and Marcus, Daniel and Milchenko, Mikhail and Nazeri, Arash and Weber, Marc-Andre and Mahajan, Abhishek and Baid, Ujjwal and Gerstner, Elizabeth and Kwon, Dongjin and Acharya, Gagan and Agarwal, Manu and Alam, Mahbubul and Albiol, Alberto and Albiol, Antonio and Albiol, Francisco J. and Alex, Varghese and Allinson, Nigel and Amorim, Pedro H. A. and Amrutkar, Abhijit and Anand, Ganesh and Andermatt, Simon and Arbel, Tal and Arbelaez, Pablo and Avery, Aaron and Azmat, Muneeza and B., Pranjal and Bai, W and Banerjee, Subhashis and Barth, Bill and Batchelder, Thomas and Batmanghelich, Kayhan and Battistella, Enzo and Beers, Andrew and Belyaev, Mikhail and Bendszus, Martin and Benson, Eze and Bernal, Jose and Bharath, Halandur Nagaraja and Biros, George and Bisdas, Sotirios and Brown, James and Cabezas, Mariano and Cao, Shilei and Cardoso, Jorge M. and Carver, Eric N and Casamitjana, Adrià and Castillo, Laura Silvana and Catà, Marcel and Cattin, Philippe and Cerigues, Albert and Chagas, Vinicius S. and Chandra, Siddhartha and Chang, Yi-Ju and Chang, Shiyu and Chang, Ken and Chazalon, Joseph and Chen, Shengcong and Chen, Wei and Chen, Jefferson W and Chen, Zhaolin and Cheng, Kun and Choudhury, Ahana Roy and Chylla, Roger and Clérigues, Albert and Colleman, Steven and Colmeiro, Ramiro German Rodriguez and Combalia, Marc and Costa, Anthony and Cui, Xiaomeng and Dai, Zhenzhen and Dai, Lutao and Daza, Laura Alexandra and Deutsch, Eric and Ding, Changxing and Dong, Chao and Dong, Shidu and Dudzik, Wojciech and Eaton-Rosen, Zach and Egan, Gary and Escudero, Guilherme and Estienne, Théo and Everson, Richard and Fabrizio, Jonathan and Fan, Yong and Fang, Longwei and Feng, Xue and Ferrante, Enzo and Fidon, Lucas and Fischer, Martin and French, Andrew P. and Fridman, Naomi and Fu, Huan and Fuentes, David and Gao, Yaozong and Gates, Evan and Gering, David and Gholami, Amir and Gierke, Willi and Glocker, Ben and Gong, Mingming and González-Villá, Sandra and Grosges, T. and Guan, Yuanfang and Guo, Sheng and Gupta, Sudeep and Han, Woo-Sup and Han, Il Song and Harmuth, Konstantin and He, Huiguang and Hernández-Sabaté, Aura and Herrmann, Evelyn and Himthani, Naveen and Hsu, Winston and Hsu, Cheyu and Hu, Xiaojun and Hu, Xiaobin and Hu, Yan and Hu, Yifan and Hua, Rui and Huang, Teng-Yi and Huang, Weilin and Van Huffel, Sabine and Huo, Quan and HV, Vivek and Iftekharuddin, Khan M. and Isensee, Fabian and Islam, Mobarakol and Jackson, Aaron S. and Jambawalikar, Sachin R. and Jesson, Andrew and Jian, Weijian and Jin, Peter and Jose, V Jeya Maria and Jungo, Alain and Kainz, B and Kamnitsas, Konstantinos and Kao, Po-Yu and Karnawat, Ayush and Kellermeier, Thomas and Kermi, Adel and Keutzer, Kurt and Khadir, Mohamed Tarek and Khened, Mahendra and Kickingereder, Philipp and Kim, Geena and King, Nik and Knapp, Haley and Knecht, Urspeter and Kohli, Lisa and Kong, Deren and Kong, Xiangmao and Koppers, Simon and Kori, Avinash and Krishnamurthi, Ganapathy and Krivov, Egor and Kumar, Piyush and Kushibar, Kaisar and Lachinov, Dmitrii and Lambrou, Tryphon and Lee, Joon and Lee, Chengen and Lee, Yuehchou and Lee, M and Lefkovits, Szidonia and Lefkovits, Laszlo and Levitt, James and Li, Tengfei and Li, Hongwei and Li, Wenqi and Li, Hongyang and Li, Xiaochuan and Li, Yuexiang and Li, Heng and Li, Zhenye and Li, Xiaoyu and Li, Zeju and Li, XiaoGang and Li, Wenqi and Lin, Zheng-Shen and Lin, Fengming and Lio, Pietro and Liu, Chang and Liu, Boqiang and Liu, Xiang and Liu, Mingyuan and Liu, Ju and Liu, Luyan and Llado, Xavier and Lopez, Marc Moreno and Lorenzo, Pablo Ribalta and Lu, Zhentai and Luo, Lin and Luo, Zhigang and Ma, Jun and Ma, Kai and Mackie, Thomas and Madabushi, Anant and Mahmoudi, Issam and Maier-Hein, Klaus H. and Maji, Pradipta and Mammen, CP and Mang, Andreas and Manjunath, B. S. and Marcinkiewicz, Michal and McDonagh, S and McKenna, Stephen and McKinley, Richard and Mehl, Miriam and Mehta, Sachin and Mehta, Raghav and Meier, Raphael and Meinel, Christoph and Merhof, Dorit and Meyer, Craig and Miller, Robert and Mitra, Sushmita and Moiyadi, Aliasgar and Molina-Garcia, David and Monteiro, Miguel A. B. and Mrukwa, Grzegorz and Myronenko, Andriy and Nalepa, Jakub and Ngo, Thuyen and Nie, Dong and Ning, Holly and Niu, Chen and Nuechterlein, Nicholas K and Oermann, Eric and Oliveira, Arlindo and Oliveira, Diego D. C. and Oliver, Arnau and Osman, Alexander F. I. and Ou, Yu-Nian and Ourselin, Sebastien and Paragios, Nikos and Park, Moo Sung and Paschke, Brad and Pauloski, J. Gregory and Pawar, Kamlesh and Pawlowski, Nick and Pei, Linmin and Peng, Suting and Pereira, Silvio M. and Perez-Beteta, Julian and Perez-Garcia, Victor M. and Pezold, Simon and Pham, Bao and Phophalia, Ashish and Piella, Gemma and Pillai, G. N. and Piraud, Marie and Pisov, Maxim and Popli, Anmol and Pound, Michael P. and Pourreza, Reza and Prasanna, Prateek and Prkovska, Vesna and Pridmore, Tony P. and Puch, Santi and Puybareau, Élodie and Qian, Buyue and Qiao, Xu and Rajchl, Martin and Rane, Swapnil and Rebsamen, Michael and Ren, Hongliang and Ren, Xuhua and Revanuru, Karthik and Rezaei, Mina and Rippel, Oliver and Rivera, Luis Carlos and Robert, Charlotte and Rosen, Bruce and Rueckert, Daniel and Safwan, Mohammed and Salem, Mostafa and Salvi, Joaquim and Sanchez, Irina and Sánchez, Irina and Santos, Heitor M. and Sartor, Emmett and Schellingerhout, Dawid and Scheufele, Klaudius and Scott, Matthew R. and Scussel, Artur A. and Sedlar, Sara and Serrano-Rubio, Juan Pablo and Shah, N. Jon and Shah, Nameetha and Shaikh, Mazhar and Shankar, B. Uma and Shboul, Zeina and Shen, Haipeng and Shen, Dinggang and Shen, Linlin and Shen, Haocheng and Shenoy, Varun and Shi, Feng and Shin, Hyung Eun and Shu, Hai and Sima, Diana and Sinclair, M and Smedby, Orjan and Snyder, James M. and Soltaninejad, Mohammadreza and Song, Guidong and Soni, Mehul and Stawiaski, Jean and Subramanian, Shashank and Sun, Li and Sun, Roger and Sun, Jiawei and Sun, Kay and Sun, Yu and Sun, Guoxia and Sun, Shuang and Suter, Yannick R and Szilagyi, Laszlo and Talbar, Sanjay and Tao, Dacheng and Tao, Dacheng and Teng, Zhongzhao and Thakur, Siddhesh and Thakur, Meenakshi H and Tharakan, Sameer and Tiwari, Pallavi and Tochon, Guillaume and Tran, Tuan and Tsai, Yuhsiang M. and Tseng, Kuan-Lun and Tuan, Tran Anh and Turlapov, Vadim and Tustison, Nicholas and Vakalopoulou, Maria and Valverde, Sergi and Vanguri, Rami and Vasiliev, Evgeny and Ventura, Jonathan and Vera, Luis and Vercauteren, Tom and Verrastro, C. A. and Vidyaratne, Lasitha and Vilaplana, Veronica and Vivekanandan, Ajeet and Wang, Guotai and Wang, Qian and Wang, Chiatse J. and Wang, Weichung and Wang, Duo and Wang, Ruixuan and Wang, Yuanyuan and Wang, Chunliang and Wang, Guotai and Wen, Ning and Wen, Xin and Weninger, Leon and Wick, Wolfgang and Wu, Shaocheng and Wu, Qiang and Wu, Yihong and Xia, Yong and Xu, Yanwu and Xu, Xiaowen and Xu, Peiyuan and Yang, Tsai-Ling and Yang, Xiaoping and Yang, Hao-Yu and Yang, Junlin and Yang, Haojin and Yang, Guang and Yao, Hongdou and Ye, Xujiong and Yin, Changchang and Young-Moxon, Brett and Yu, Jinhua and Yue, Xiangyu and Zhang, Songtao and Zhang, Angela and Zhang, Kun and Zhang, Xuejie and Zhang, Lichi and Zhang, Xiaoyue and Zhang, Yazhuo and Zhang, Lei and Zhang, Jianguo and Zhang, Xiang and Zhang, Tianhao and Zhao, Sicheng and Zhao, Yu and Zhao, Xiaomei and Zhao, Liang and Zheng, Yefeng and Zhong, Liming and Zhou, Chenhong and Zhou, Xiaobing and Zhou, Fan and Zhu, Hongtu and Zhu, Jin and Zhuge, Ying and Zong, Weiwei and Kalpathy-Cramer, Jayashree and Farahani, Keyvan and Davatzikos, Christos and van Leemput, Koen and Menze, Bjoern},
+  journal={arXiv preprint arXiv:1811.02629},
+  doi={10.48550/arXiv.1811.02629},
+  year={2018}
+}"><code>@article{bakas2018brats,
+  title={Identifying the Best Machine Learning Algorithms for Brain Tumor Segmentation, Progression Assessment, and Overall Survival Prediction in the BRATS Challenge},
+  author={Bakas, Spyridon and Reyes, Mauricio and Jakab, Andras and Bauer, Stefan and Rempfler, Markus and Crimi, Alessandro and Shinohara, Russell Takeshi and Berger, Christoph and Ha, Sung Min and Rozycki, Martin and Prastawa, Marcel and Alberts, Esther and Lipkova, Jana and Freymann, John and Kirby, Justin and Bilello, Michel and Fathallah-Shaykh, Hassan and Wiest, Roland and Kirschke, Jan and Wiestler, Benedikt and Colen, Rivka and Kotrotsou, Aikaterini and Lamontagne, Pamela and Marcus, Daniel and Milchenko, Mikhail and Nazeri, Arash and Weber, Marc-Andre and Mahajan, Abhishek and Baid, Ujjwal and Gerstner, Elizabeth and Kwon, Dongjin and Acharya, Gagan and Agarwal, Manu and Alam, Mahbubul and Albiol, Alberto and Albiol, Antonio and Albiol, Francisco J. and Alex, Varghese and Allinson, Nigel and Amorim, Pedro H. A. and Amrutkar, Abhijit and Anand, Ganesh and Andermatt, Simon and Arbel, Tal and Arbelaez, Pablo and Avery, Aaron and Azmat, Muneeza and B., Pranjal and Bai, W and Banerjee, Subhashis and Barth, Bill and Batchelder, Thomas and Batmanghelich, Kayhan and Battistella, Enzo and Beers, Andrew and Belyaev, Mikhail and Bendszus, Martin and Benson, Eze and Bernal, Jose and Bharath, Halandur Nagaraja and Biros, George and Bisdas, Sotirios and Brown, James and Cabezas, Mariano and Cao, Shilei and Cardoso, Jorge M. and Carver, Eric N and Casamitjana, Adrià and Castillo, Laura Silvana and Catà, Marcel and Cattin, Philippe and Cerigues, Albert and Chagas, Vinicius S. and Chandra, Siddhartha and Chang, Yi-Ju and Chang, Shiyu and Chang, Ken and Chazalon, Joseph and Chen, Shengcong and Chen, Wei and Chen, Jefferson W and Chen, Zhaolin and Cheng, Kun and Choudhury, Ahana Roy and Chylla, Roger and Clérigues, Albert and Colleman, Steven and Colmeiro, Ramiro German Rodriguez and Combalia, Marc and Costa, Anthony and Cui, Xiaomeng and Dai, Zhenzhen and Dai, Lutao and Daza, Laura Alexandra and Deutsch, Eric and Ding, Changxing and Dong, Chao and Dong, Shidu and Dudzik, Wojciech and Eaton-Rosen, Zach and Egan, Gary and Escudero, Guilherme and Estienne, Théo and Everson, Richard and Fabrizio, Jonathan and Fan, Yong and Fang, Longwei and Feng, Xue and Ferrante, Enzo and Fidon, Lucas and Fischer, Martin and French, Andrew P. and Fridman, Naomi and Fu, Huan and Fuentes, David and Gao, Yaozong and Gates, Evan and Gering, David and Gholami, Amir and Gierke, Willi and Glocker, Ben and Gong, Mingming and González-Villá, Sandra and Grosges, T. and Guan, Yuanfang and Guo, Sheng and Gupta, Sudeep and Han, Woo-Sup and Han, Il Song and Harmuth, Konstantin and He, Huiguang and Hernández-Sabaté, Aura and Herrmann, Evelyn and Himthani, Naveen and Hsu, Winston and Hsu, Cheyu and Hu, Xiaojun and Hu, Xiaobin and Hu, Yan and Hu, Yifan and Hua, Rui and Huang, Teng-Yi and Huang, Weilin and Van Huffel, Sabine and Huo, Quan and HV, Vivek and Iftekharuddin, Khan M. and Isensee, Fabian and Islam, Mobarakol and Jackson, Aaron S. and Jambawalikar, Sachin R. and Jesson, Andrew and Jian, Weijian and Jin, Peter and Jose, V Jeya Maria and Jungo, Alain and Kainz, B and Kamnitsas, Konstantinos and Kao, Po-Yu and Karnawat, Ayush and Kellermeier, Thomas and Kermi, Adel and Keutzer, Kurt and Khadir, Mohamed Tarek and Khened, Mahendra and Kickingereder, Philipp and Kim, Geena and King, Nik and Knapp, Haley and Knecht, Urspeter and Kohli, Lisa and Kong, Deren and Kong, Xiangmao and Koppers, Simon and Kori, Avinash and Krishnamurthi, Ganapathy and Krivov, Egor and Kumar, Piyush and Kushibar, Kaisar and Lachinov, Dmitrii and Lambrou, Tryphon and Lee, Joon and Lee, Chengen and Lee, Yuehchou and Lee, M and Lefkovits, Szidonia and Lefkovits, Laszlo and Levitt, James and Li, Tengfei and Li, Hongwei and Li, Wenqi and Li, Hongyang and Li, Xiaochuan and Li, Yuexiang and Li, Heng and Li, Zhenye and Li, Xiaoyu and Li, Zeju and Li, XiaoGang and Li, Wenqi and Lin, Zheng-Shen and Lin, Fengming and Lio, Pietro and Liu, Chang and Liu, Boqiang and Liu, Xiang and Liu, Mingyuan and Liu, Ju and Liu, Luyan and Llado, Xavier and Lopez, Marc Moreno and Lorenzo, Pablo Ribalta and Lu, Zhentai and Luo, Lin and Luo, Zhigang and Ma, Jun and Ma, Kai and Mackie, Thomas and Madabushi, Anant and Mahmoudi, Issam and Maier-Hein, Klaus H. and Maji, Pradipta and Mammen, CP and Mang, Andreas and Manjunath, B. S. and Marcinkiewicz, Michal and McDonagh, S and McKenna, Stephen and McKinley, Richard and Mehl, Miriam and Mehta, Sachin and Mehta, Raghav and Meier, Raphael and Meinel, Christoph and Merhof, Dorit and Meyer, Craig and Miller, Robert and Mitra, Sushmita and Moiyadi, Aliasgar and Molina-Garcia, David and Monteiro, Miguel A. B. and Mrukwa, Grzegorz and Myronenko, Andriy and Nalepa, Jakub and Ngo, Thuyen and Nie, Dong and Ning, Holly and Niu, Chen and Nuechterlein, Nicholas K and Oermann, Eric and Oliveira, Arlindo and Oliveira, Diego D. C. and Oliver, Arnau and Osman, Alexander F. I. and Ou, Yu-Nian and Ourselin, Sebastien and Paragios, Nikos and Park, Moo Sung and Paschke, Brad and Pauloski, J. Gregory and Pawar, Kamlesh and Pawlowski, Nick and Pei, Linmin and Peng, Suting and Pereira, Silvio M. and Perez-Beteta, Julian and Perez-Garcia, Victor M. and Pezold, Simon and Pham, Bao and Phophalia, Ashish and Piella, Gemma and Pillai, G. N. and Piraud, Marie and Pisov, Maxim and Popli, Anmol and Pound, Michael P. and Pourreza, Reza and Prasanna, Prateek and Prkovska, Vesna and Pridmore, Tony P. and Puch, Santi and Puybareau, Élodie and Qian, Buyue and Qiao, Xu and Rajchl, Martin and Rane, Swapnil and Rebsamen, Michael and Ren, Hongliang and Ren, Xuhua and Revanuru, Karthik and Rezaei, Mina and Rippel, Oliver and Rivera, Luis Carlos and Robert, Charlotte and Rosen, Bruce and Rueckert, Daniel and Safwan, Mohammed and Salem, Mostafa and Salvi, Joaquim and Sanchez, Irina and Sánchez, Irina and Santos, Heitor M. and Sartor, Emmett and Schellingerhout, Dawid and Scheufele, Klaudius and Scott, Matthew R. and Scussel, Artur A. and Sedlar, Sara and Serrano-Rubio, Juan Pablo and Shah, N. Jon and Shah, Nameetha and Shaikh, Mazhar and Shankar, B. Uma and Shboul, Zeina and Shen, Haipeng and Shen, Dinggang and Shen, Linlin and Shen, Haocheng and Shenoy, Varun and Shi, Feng and Shin, Hyung Eun and Shu, Hai and Sima, Diana and Sinclair, M and Smedby, Orjan and Snyder, James M. and Soltaninejad, Mohammadreza and Song, Guidong and Soni, Mehul and Stawiaski, Jean and Subramanian, Shashank and Sun, Li and Sun, Roger and Sun, Jiawei and Sun, Kay and Sun, Yu and Sun, Guoxia and Sun, Shuang and Suter, Yannick R and Szilagyi, Laszlo and Talbar, Sanjay and Tao, Dacheng and Tao, Dacheng and Teng, Zhongzhao and Thakur, Siddhesh and Thakur, Meenakshi H and Tharakan, Sameer and Tiwari, Pallavi and Tochon, Guillaume and Tran, Tuan and Tsai, Yuhsiang M. and Tseng, Kuan-Lun and Tuan, Tran Anh and Turlapov, Vadim and Tustison, Nicholas and Vakalopoulou, Maria and Valverde, Sergi and Vanguri, Rami and Vasiliev, Evgeny and Ventura, Jonathan and Vera, Luis and Vercauteren, Tom and Verrastro, C. A. and Vidyaratne, Lasitha and Vilaplana, Veronica and Vivekanandan, Ajeet and Wang, Guotai and Wang, Qian and Wang, Chiatse J. and Wang, Weichung and Wang, Duo and Wang, Ruixuan and Wang, Yuanyuan and Wang, Chunliang and Wang, Guotai and Wen, Ning and Wen, Xin and Weninger, Leon and Wick, Wolfgang and Wu, Shaocheng and Wu, Qiang and Wu, Yihong and Xia, Yong and Xu, Yanwu and Xu, Xiaowen and Xu, Peiyuan and Yang, Tsai-Ling and Yang, Xiaoping and Yang, Hao-Yu and Yang, Junlin and Yang, Haojin and Yang, Guang and Yao, Hongdou and Ye, Xujiong and Yin, Changchang and Young-Moxon, Brett and Yu, Jinhua and Yue, Xiangyu and Zhang, Songtao and Zhang, Angela and Zhang, Kun and Zhang, Xuejie and Zhang, Lichi and Zhang, Xiaoyue and Zhang, Yazhuo and Zhang, Lei and Zhang, Jianguo and Zhang, Xiang and Zhang, Tianhao and Zhao, Sicheng and Zhao, Yu and Zhao, Xiaomei and Zhao, Liang and Zheng, Yefeng and Zhong, Liming and Zhou, Chenhong and Zhou, Xiaobing and Zhou, Fan and Zhu, Hongtu and Zhu, Jin and Zhuge, Ying and Zong, Weiwei and Kalpathy-Cramer, Jayashree and Farahani, Keyvan and Davatzikos, Christos and van Leemput, Koen and Menze, Bjoern},
+  journal={arXiv preprint arXiv:1811.02629},
+  doi={10.48550/arXiv.1811.02629},
+  year={2018}
+}</code></pre>
+</details>
+```

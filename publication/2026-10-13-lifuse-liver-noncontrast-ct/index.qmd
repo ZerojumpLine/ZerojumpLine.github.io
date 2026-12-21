@@ -1,0 +1,45 @@
+---
+title: "LiFUSE: Frequency-Spatial Unified Self-Supervised Pretraining for Liver Disease Analysis on Non-contrast CT"
+author:
+- name: Hao Zhang
+- name: Yi Huang
+- name: Wei Liu
+- name: Yuan Gao
+- name: Zeju Li
+- name: Xu Han
+- name: Yu Shi
+- name: Ling Zhang
+- name: Ke Yan
+date: '2026-10-13'
+categories:
+  - 2026
+slug: lifuse-liver-noncontrast-ct
+description: "arXiv:2610.18243"
+subtitle: "LiFUSE uses unlabelled non-contrast CT scans to learn features for liver disease analysis."
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2610.18243
+---
+
+## Summary
+
+Subtle differences between a lesion and the surrounding liver tissue can be difficult to see on non-contrast CT. LiFUSE combines two learning tasks, reconstructing missing frequency bands and recovering spatial information from the scan.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{zhang2026lifuse,
+  title={LiFUSE: Frequency-Spatial Unified Self-Supervised Pretraining for Liver Disease Analysis on Non-contrast CT},
+  author={Zhang, Hao and Huang, Yi and Liu, Wei and Gao, Yuan and Li, Zeju and Han, Xu and Shi, Yu and Zhang, Ling and Yan, Ke},
+  journal={arXiv preprint arXiv:2610.18243},
+  doi={10.48550/arXiv.2610.18243},
+  year={2026}
+}"><code>@article{zhang2026lifuse,
+  title={LiFUSE: Frequency-Spatial Unified Self-Supervised Pretraining for Liver Disease Analysis on Non-contrast CT},
+  author={Zhang, Hao and Huang, Yi and Liu, Wei and Gao, Yuan and Li, Zeju and Han, Xu and Shi, Yu and Zhang, Ling and Yan, Ke},
+  journal={arXiv preprint arXiv:2610.18243},
+  doi={10.48550/arXiv.2610.18243},
+  year={2026}
+}</code></pre>
+```

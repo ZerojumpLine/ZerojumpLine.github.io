@@ -8,7 +8,9 @@ title-block-banner: true
 # Default fields for citation
 citation: false
 
-# Use the same category as the publication listing to style the paper byline.
+# Zeju Li is a lead author when listed first or last. Set corresponding: false
+# for a last-author exception. For other positions, add the explicit category
+# "First or corresponding author" for shared first or corresponding authorship.
 filters:
   - ../_partials/publication-author.lua
 
@@ -20,7 +22,8 @@ format:
     template-partials: 
       - ../_partials/title-block-link-buttons/title-block.html
       
-# placeholder featured image
+# Use the paper's image or this shared fallback in its title banner.
+publication-page: true
 image: featured.jpg
 
 # Enable comments

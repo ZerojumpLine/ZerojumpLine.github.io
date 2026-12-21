@@ -1,0 +1,50 @@
+---
+title: "PromptMatch: Semi-supervised visual prompt tuning for medical image classification"
+author:
+- name: Jie Xu
+- name: Qiushi Yang
+- name: Wutong Li
+- name: Zeju Li
+- name: Yi Guo
+- name: Yuanyuan Wang
+date: '2026-09-04'
+categories:
+  - First or corresponding author
+  - 2026
+slug: promptmatch-visual-prompt-tuning
+description: "Medical Image Analysis"
+subtitle: "PromptMatch uses unlabelled medical images to train visual prompts for classification."
+links:
+- icon: file-richtext-fill
+  name: Publication
+  url: https://doi.org/10.1016/j.media.2026.104274
+- icon: github
+  name: Code
+  url: https://github.com/fdu-farm/PromptMatch
+---
+
+## Summary
+
+The method perturbs the trainable prompts and encourages the model to give consistent predictions for the same unlabelled image. The study evaluates how this changes performance when only a small fraction of the training images have labels.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{xu2027promptmatch,
+  title={PromptMatch: Semi-supervised visual prompt tuning for medical image classification},
+  author={Xu, Jie and Yang, Qiushi and Li, Wutong and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={Medical Image Analysis},
+  volume={115},
+  pages={104274},
+  doi={10.1016/j.media.2026.104274},
+  year={2027}
+}"><code>@article{xu2027promptmatch,
+  title={PromptMatch: Semi-supervised visual prompt tuning for medical image classification},
+  author={Xu, Jie and Yang, Qiushi and Li, Wutong and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={Medical Image Analysis},
+  volume={115},
+  pages={104274},
+  doi={10.1016/j.media.2026.104274},
+  year={2027}
+}</code></pre>
+```

@@ -1,17 +1,60 @@
 ---
 title: "Learn2Reg: Comprehensive Multi-Task Medical Image Registration Challenge, Dataset and Evaluation in the Era of Deep Learning"
-author: 
+short-byline: "Alessa Hering, Lasse Hansen, Tony C. W. Mok, …, Zeju Li, …, Mattias P. Heinrich"
+author:
 - name: Alessa Hering
 - name: Lasse Hansen
-- name: Tony CW Mok
-- name: Albert CS Chung
+- name: Tony C. W. Mok
+- name: Albert C. S. Chung
 - name: Hanna Siebert
 - name: Stephanie Häger
 - name: Annkristin Lange
 - name: Sven Kuckertz
 - name: Stefan Heldmann
 - name: Wei Shao
-- name: others
+- name: Sulaiman Vesal
+- name: Mirabela Rusu
+- name: Geoffrey Sonn
+- name: Theo Estienne
+- name: Maria Vakalopoulou
+- name: Luyi Han
+- name: Yunzhi Huang
+- name: Pew-Thian Yap
+- name: Mikael Brudfors
+- name: Yael Balbastre
+- name: Samuel Joutard
+- name: Marc Modat
+- name: Gal Lifshitz
+- name: Dan Raviv
+- name: Jinxin Lv
+- name: Qiang Li
+- name: Vincent Jaouen
+- name: Dimitris Visvikis
+- name: Constance Fourcade
+- name: Mathieu Rubeaux
+- name: Wentao Pan
+- name: Zhe Xu
+- name: Bailiang Jian
+- name: Francesca De Benetti
+- name: Marek Wodzinski
+- name: Niklas Gunnarsson
+- name: Jens Sjolund
+- name: Daniel Grzech
+- name: Huaqi Qiu
+- name: Zeju Li
+- name: Alexander Thorley
+- name: Jinming Duan
+- name: Christoph Grosbrohmer
+- name: Andrew Hoopes
+- name: Ingerid Reinertsen
+- name: Yiming Xiao
+- name: Bennett Landman
+- name: Yuankai Huo
+- name: Keelin Murphy
+- name: Nikolas Lessmann
+- name: Bram van Ginneken
+- name: Adrian V. Dalca
+- name: Mattias P. Heinrich
 date: '2022-03-01'
 categories:
   - 2022
@@ -38,9 +81,11 @@ Learn2Reg represents a significant contribution to the medical image registratio
 ## BibTeX
 
 ```{=html}
+<details>
+<summary>Full citation with all 53 authors</summary>
 <pre class="quarto-appendix-bibtex" data-clipboard-text="@article{hering2022learn2reg,
   title={Learn2Reg: comprehensive multi-task medical image registration challenge, dataset and evaluation in the era of deep learning},
-  author={Hering, Alessa and Hansen, Lasse and Mok, Tony CW and Chung, Albert CS and Siebert, Hanna and H{\"a}ger, Stephanie and Lange, Annkristin and Kuckertz, Sven and Heldmann, Stefan and Shao, Wei and others},
+  author={Hering, Alessa and Hansen, Lasse and Mok, Tony C. W. and Chung, Albert C. S. and Siebert, Hanna and Häger, Stephanie and Lange, Annkristin and Kuckertz, Sven and Heldmann, Stefan and Shao, Wei and Vesal, Sulaiman and Rusu, Mirabela and Sonn, Geoffrey and Estienne, Theo and Vakalopoulou, Maria and Han, Luyi and Huang, Yunzhi and Yap, Pew-Thian and Brudfors, Mikael and Balbastre, Yael and Joutard, Samuel and Modat, Marc and Lifshitz, Gal and Raviv, Dan and Lv, Jinxin and Li, Qiang and Jaouen, Vincent and Visvikis, Dimitris and Fourcade, Constance and Rubeaux, Mathieu and Pan, Wentao and Xu, Zhe and Jian, Bailiang and De Benetti, Francesca and Wodzinski, Marek and Gunnarsson, Niklas and Sjolund, Jens and Grzech, Daniel and Qiu, Huaqi and Li, Zeju and Thorley, Alexander and Duan, Jinming and Grosbrohmer, Christoph and Hoopes, Andrew and Reinertsen, Ingerid and Xiao, Yiming and Landman, Bennett and Huo, Yuankai and Murphy, Keelin and Lessmann, Nikolas and van Ginneken, Bram and Dalca, Adrian V. and Heinrich, Mattias P.},
   journal={IEEE Transactions on Medical Imaging},
   volume={42},
   number={3},
@@ -50,7 +95,7 @@ Learn2Reg represents a significant contribution to the medical image registratio
   doi={10.1109/TMI.2022.3213983}
 }"><code>@article{hering2022learn2reg,
   title={Learn2Reg: comprehensive multi-task medical image registration challenge, dataset and evaluation in the era of deep learning},
-  author={Hering, Alessa and Hansen, Lasse and Mok, Tony CW and Chung, Albert CS and Siebert, Hanna and H{\"a}ger, Stephanie and Lange, Annkristin and Kuckertz, Sven and Heldmann, Stefan and Shao, Wei and others},
+  author={Hering, Alessa and Hansen, Lasse and Mok, Tony C. W. and Chung, Albert C. S. and Siebert, Hanna and Häger, Stephanie and Lange, Annkristin and Kuckertz, Sven and Heldmann, Stefan and Shao, Wei and Vesal, Sulaiman and Rusu, Mirabela and Sonn, Geoffrey and Estienne, Theo and Vakalopoulou, Maria and Han, Luyi and Huang, Yunzhi and Yap, Pew-Thian and Brudfors, Mikael and Balbastre, Yael and Joutard, Samuel and Modat, Marc and Lifshitz, Gal and Raviv, Dan and Lv, Jinxin and Li, Qiang and Jaouen, Vincent and Visvikis, Dimitris and Fourcade, Constance and Rubeaux, Mathieu and Pan, Wentao and Xu, Zhe and Jian, Bailiang and De Benetti, Francesca and Wodzinski, Marek and Gunnarsson, Niklas and Sjolund, Jens and Grzech, Daniel and Qiu, Huaqi and Li, Zeju and Thorley, Alexander and Duan, Jinming and Grosbrohmer, Christoph and Hoopes, Andrew and Reinertsen, Ingerid and Xiao, Yiming and Landman, Bennett and Huo, Yuankai and Murphy, Keelin and Lessmann, Nikolas and van Ginneken, Bram and Dalca, Adrian V. and Heinrich, Mattias P.},
   journal={IEEE Transactions on Medical Imaging},
   volume={42},
   number={3},
@@ -59,4 +104,5 @@ Learn2Reg represents a significant contribution to the medical image registratio
   publisher={IEEE},
   doi={10.1109/TMI.2022.3213983}
 }</code></pre>
-``` 
+</details>
+```

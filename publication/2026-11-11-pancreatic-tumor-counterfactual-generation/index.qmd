@@ -1,0 +1,42 @@
+---
+title: "Enhancing Pancreatic Tumor Classification via Iterative Counterfactual Generation"
+author:
+- name: Chengkang Li
+- name: Yishen Mao
+- name: Zeju Li
+- name: Ji Li
+- name: Yuanyuan Wang
+- name: Yi Guo
+date: '2026-11-11'
+categories:
+  - 2026
+slug: pancreatic-tumor-counterfactual-generation
+description: "IEEE Journal of Biomedical and Health Informatics"
+subtitle: "Counterfactual images help distinguish pancreatic cystic neoplasms with similar appearances."
+links:
+- icon: file-richtext-fill
+  name: Publication
+  url: https://doi.org/10.1109/JBHI.2026.3752499
+---
+
+## Summary
+
+The method iteratively changes features of a scan to explore how it would look under another subtype. The differences between the original and generated examples help the classifier identify which features distinguish the subtypes.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{li2026pancreatic,
+  title={Enhancing Pancreatic Tumor Classification via Iterative Counterfactual Generation},
+  author={Li, Chengkang and Mao, Yishen and Li, Zeju and Li, Ji and Wang, Yuanyuan and Guo, Yi},
+  journal={IEEE Journal of Biomedical and Health Informatics},
+  doi={10.1109/JBHI.2026.3752499},
+  year={2026}
+}"><code>@article{li2026pancreatic,
+  title={Enhancing Pancreatic Tumor Classification via Iterative Counterfactual Generation},
+  author={Li, Chengkang and Mao, Yishen and Li, Zeju and Li, Ji and Wang, Yuanyuan and Guo, Yi},
+  journal={IEEE Journal of Biomedical and Health Informatics},
+  doi={10.1109/JBHI.2026.3752499},
+  year={2026}
+}</code></pre>
+```

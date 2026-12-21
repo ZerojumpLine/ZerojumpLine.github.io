@@ -1,0 +1,56 @@
+---
+title: "Estimating performance for safe deployment of machine learning models"
+author:
+- name: Zeju Li
+- name: Konstantinos Kamnitsas
+- name: Mobarakol Islam
+- name: Mélanie Roschewitz
+- name: Cheng Ouyang
+- name: Chen Chen
+- name: Ben Glocker
+date: '2026-10-29'
+categories:
+  - 2026
+slug: moval-estimating-performance
+description: "Medical Image Analysis"
+subtitle: "MOVAL estimates how well a trained model performs on a new dataset before reference labels are available."
+links:
+- icon: file-richtext-fill
+  name: Publication
+  url: https://doi.org/10.1016/j.media.2026.104364
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2610.29262
+- icon: github
+  name: Code
+  url: https://github.com/ZerojumpLine/MOVAL
+- icon: globe
+  name: Website
+  url: https://moval.readthedocs.io/
+---
+
+## Summary
+
+MOVAL calibrates confidence scores separately for each class, then combines them to estimate performance measures for classification and segmentation. The study tests how those estimates change when a model moves between datasets.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{li2027moval,
+  title={Estimating performance for safe deployment of machine learning models},
+  author={Li, Zeju and Kamnitsas, Konstantinos and Islam, Mobarakol and Roschewitz, Mélanie and Ouyang, Cheng and Chen, Chen and Glocker, Ben},
+  journal={Medical Image Analysis},
+  volume={116},
+  pages={104364},
+  doi={10.1016/j.media.2026.104364},
+  year={2027}
+}"><code>@article{li2027moval,
+  title={Estimating performance for safe deployment of machine learning models},
+  author={Li, Zeju and Kamnitsas, Konstantinos and Islam, Mobarakol and Roschewitz, Mélanie and Ouyang, Cheng and Chen, Chen and Glocker, Ben},
+  journal={Medical Image Analysis},
+  volume={116},
+  pages={104364},
+  doi={10.1016/j.media.2026.104364},
+  year={2027}
+}</code></pre>
+```

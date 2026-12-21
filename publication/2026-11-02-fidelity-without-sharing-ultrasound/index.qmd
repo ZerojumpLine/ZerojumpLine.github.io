@@ -1,0 +1,53 @@
+---
+title: "Fidelity without sharing: Source-free domain adaptive super-resolution for clinical ultrasound"
+author:
+- name: Wutong Li
+- name: Qin Wang
+- name: Shuyu Liang
+- name: Junhu Fu
+- name: Jie Xu
+- name: Shichong Zhou
+- name: Qian Tao
+- name: Zeju Li
+- name: Yi Guo
+- name: Yuanyuan Wang
+date: '2026-11-02'
+date-format: "MMMM YYYY"
+listing-date-label: "Nov 2026"
+categories:
+  - First or corresponding author
+  - 2026
+slug: fidelity-without-sharing-ultrasound
+description: "Neurocomputing"
+subtitle: "UNIT adapts an ultrasound super-resolution model to a new imaging setting without access to the original training scans."
+links:
+- icon: file-richtext-fill
+  name: Publication
+  url: https://doi.org/10.1016/j.neucom.2026.135567
+---
+
+## Summary
+
+A change in scanner or acquisition conditions can affect the detail recovered by a super-resolution model. UNIT translates incoming images towards the appearance expected by the trained model, using information retained in that model to guide the translation.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{li2027fidelity,
+  title={Fidelity without sharing: Source-free domain adaptive super-resolution for clinical ultrasound},
+  author={Li, Wutong and Wang, Qin and Liang, Shuyu and Fu, Junhu and Xu, Jie and Zhou, Shichong and Tao, Qian and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={Neurocomputing},
+  volume={712},
+  pages={135567},
+  doi={10.1016/j.neucom.2026.135567},
+  year={2027}
+}"><code>@article{li2027fidelity,
+  title={Fidelity without sharing: Source-free domain adaptive super-resolution for clinical ultrasound},
+  author={Li, Wutong and Wang, Qin and Liang, Shuyu and Fu, Junhu and Xu, Jie and Zhou, Shichong and Tao, Qian and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={Neurocomputing},
+  volume={712},
+  pages={135567},
+  doi={10.1016/j.neucom.2026.135567},
+  year={2027}
+}</code></pre>
+```

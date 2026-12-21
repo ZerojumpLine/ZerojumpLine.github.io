@@ -1,0 +1,43 @@
+---
+title: "From CT to Surgical Video: Robust Mitral Valve Segmentation across Multimodal Clinical Imaging"
+author:
+- name: Jie Xu
+- name: Bowen Guo
+- name: Wutong Li
+- name: Shangkun Li
+- name: Yi Guo
+- name: Yuanyuan Wang
+- name: Zeju Li
+date: '2026-09-27'
+categories:
+  - 2026
+slug: mitral-valve-multimodal-segmentation
+description: "MICCAI 2026 · Mitral Valve Anatomy Analysis (MVAA)"
+subtitle: "The MVAA challenge evaluates mitral valve segmentation in CT, echocardiography and surgical video."
+links:
+- icon: file-richtext-fill
+  name: Publication
+  url: https://papers.miccai.org/miccai-2026-sat/MVAA_022.html
+---
+
+## Summary
+
+The team trained models for each imaging modality. For the CT and surgical video tasks, an ensemble generated labels for unannotated examples. Estimates of uncertainty helped the team decide which predictions to use for further training.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@inproceedings{xu2026mitral,
+  title={From CT to Surgical Video: Robust Mitral Valve Segmentation across Multimodal Clinical Imaging},
+  author={Xu, Jie and Guo, Bowen and Li, Wutong and Li, Shangkun and Guo, Yi and Wang, Yuanyuan and Li, Zeju},
+  booktitle={Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+  url={https://papers.miccai.org/miccai-2026-sat/MVAA_022.html},
+  year={2026}
+}"><code>@inproceedings{xu2026mitral,
+  title={From CT to Surgical Video: Robust Mitral Valve Segmentation across Multimodal Clinical Imaging},
+  author={Xu, Jie and Guo, Bowen and Li, Wutong and Li, Shangkun and Guo, Yi and Wang, Yuanyuan and Li, Zeju},
+  booktitle={Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+  url={https://papers.miccai.org/miccai-2026-sat/MVAA_022.html},
+  year={2026}
+}</code></pre>
+```

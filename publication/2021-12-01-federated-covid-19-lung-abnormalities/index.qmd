@@ -1,18 +1,29 @@
 ---
 title: "Federated Deep Learning for Detecting COVID-19 Lung Abnormalities in CT: A Privacy-Preserving Multinational Validation Study"
-author: 
+short-byline: "Qi Dou, Tiffany Y. So, Meirui Jiang, …, Zeju Li, …, Pheng Ann Heng"
+author:
 - name: Qi Dou
-- name: Tiffany Y So
+- name: Tiffany Y. So
 - name: Meirui Jiang
 - name: Quande Liu
 - name: Varut Vardhanabhuti
 - name: Georgios Kaissis
 - name: Zeju Li
 - name: Weixin Si
-- name: Heather HC Lee
+- name: Heather H. C. Lee
 - name: Kevin Yu
-- name: others
-date: '2021-12-01'
+- name: Zuxin Feng
+- name: Li Dong
+- name: Egon Burian
+- name: Friederike Jungmann
+- name: Rickmer Braren
+- name: Marcus Makowski
+- name: Bernhard Kainz
+- name: Daniel Rueckert
+- name: Ben Glocker
+- name: Simon C. H. Yu
+- name: Pheng Ann Heng
+date: '2021-03-29'
 categories:
   - 2021
 slug: federated-covid-19-lung-abnormalities
@@ -40,7 +51,7 @@ The proposed framework represents a significant advancement in privacy-preservin
 ```{=html}
 <pre class="quarto-appendix-bibtex" data-clipboard-text="@article{dou2021federated,
   title={Federated deep learning for detecting COVID-19 lung abnormalities in CT: a privacy-preserving multinational validation study},
-  author={Dou, Qi and So, Tiffany Y and Jiang, Meirui and Liu, Quande and Vardhanabhuti, Varut and Kaissis, Georgios and Li, Zeju and Si, Weixin and Lee, Heather HC and Yu, Kevin and others},
+  author={Dou, Qi and So, Tiffany Y. and Jiang, Meirui and Liu, Quande and Vardhanabhuti, Varut and Kaissis, Georgios and Li, Zeju and Si, Weixin and Lee, Heather H. C. and Yu, Kevin and Feng, Zuxin and Dong, Li and Burian, Egon and Jungmann, Friederike and Braren, Rickmer and Makowski, Marcus and Kainz, Bernhard and Rueckert, Daniel and Glocker, Ben and Yu, Simon C. H. and Heng, Pheng Ann},
   journal={NPJ digital medicine},
   volume={4},
   number={1},
@@ -50,7 +61,7 @@ The proposed framework represents a significant advancement in privacy-preservin
   doi={10.1038/s41746-021-00431-6}
 }"><code>@article{dou2021federated,
   title={Federated deep learning for detecting COVID-19 lung abnormalities in CT: a privacy-preserving multinational validation study},
-  author={Dou, Qi and So, Tiffany Y and Jiang, Meirui and Liu, Quande and Vardhanabhuti, Varut and Kaissis, Georgios and Li, Zeju and Si, Weixin and Lee, Heather HC and Yu, Kevin and others},
+  author={Dou, Qi and So, Tiffany Y. and Jiang, Meirui and Liu, Quande and Vardhanabhuti, Varut and Kaissis, Georgios and Li, Zeju and Si, Weixin and Lee, Heather H. C. and Yu, Kevin and Feng, Zuxin and Dong, Li and Burian, Egon and Jungmann, Friederike and Braren, Rickmer and Makowski, Marcus and Kainz, Bernhard and Rueckert, Daniel and Glocker, Ben and Yu, Simon C. H. and Heng, Pheng Ann},
   journal={NPJ digital medicine},
   volume={4},
   number={1},
@@ -59,4 +70,4 @@ The proposed framework represents a significant advancement in privacy-preservin
   publisher={Nature Publishing Group},
   doi={10.1038/s41746-021-00431-6}
 }</code></pre>
-``` 
+```

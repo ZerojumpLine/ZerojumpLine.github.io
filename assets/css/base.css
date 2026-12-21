@@ -9,11 +9,17 @@
    (Quarto's default is 17px). Bootstrap reads it from --bs-root-font-size. */
 :root {
   --bs-root-font-size: 19px;
+  --zl-inset: max(6.25vw, (100vw - 1360px) / 2);
+  --zl-title-space: clamp(2.25rem, 5.25vw, 5rem);
+  --zl-bar: 76px;
   scroll-padding-top: 6rem;   /* anchor links land below the fixed navbar */
 }
 @media (max-width: 767.98px) {
   :root { --bs-root-font-size: 17px; }
 }
+
+/* Reserve the same height before and after Quarto measures the fixed bar. */
+body.nav-fixed { padding-top: var(--zl-bar); }
 
 body {
   font-feature-settings: "kern", "liga";
@@ -150,15 +156,15 @@ body a.zl-cta:hover .zl-cta__arrow { transform: translateX(0.35rem); }
 /* ---------- navbar ----------
    Fixed metrics so the bar is identical in both colour schemes. */
 .navbar {
-  min-height: 76px;
+  min-height: var(--zl-bar);
   padding: 0.75rem 0;
   background: var(--zl-bg);
   border: none;
   box-shadow: none;
 }
 .navbar .navbar-container {
-  padding-left: var(--zl-gutter);
-  padding-right: var(--zl-gutter);
+  margin-inline: 0;
+  padding-inline: var(--zl-inset);
 }
 .navbar .navbar-brand {
   display: inline-flex;
@@ -167,9 +173,9 @@ body a.zl-cta:hover .zl-cta__arrow { transform: translateX(0.35rem); }
   margin: 0;
   padding: 0;
 }
-.navbar .navbar-brand-logo { margin-right: 0.65rem; }
+.navbar .navbar-brand-logo { margin-right: 0.5rem; }
 .navbar .navbar-logo {
-  height: 26px;
+  height: 23px;
   width: auto;
   max-height: none;
   padding: 0;
@@ -181,7 +187,7 @@ body.quarto-dark .navbar .navbar-logo {
 }
 .navbar .navbar-title {
   font-family: var(--zl-sans);
-  font-size: 1rem;
+  font-size: 0.93rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.16em;
@@ -191,12 +197,12 @@ body.quarto-dark .navbar .navbar-logo {
 .navbar .navbar-nav .nav-link {
   margin: 0 0.4rem;
   padding: 0.5rem 0.6rem;
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.015em;
   line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--zl-muted);
+  text-transform: none;
+  color: var(--zl-ink);
   /* underline drawn with a shadow so hover never changes the box size */
   box-shadow: inset 0 -1px 0 transparent;
   transition: color 0.2s ease, box-shadow 0.2s ease;
@@ -251,11 +257,12 @@ body.quarto-dark .navbar .navbar-logo {
 #quarto-header.fixed-top { position: fixed; }
 #quarto-header.headroom { transform: none !important; }
 #quarto-header .navbar {
+  padding-inline: 0;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 /* 992–1200px: full menu still shown but tight on space */
 @media (min-width: 992px) and (max-width: 1199.98px) {
-  .navbar .navbar-nav .nav-link { margin: 0 0.1rem; font-size: 0.85rem; letter-spacing: 0.08em; }
+  .navbar .navbar-nav .nav-link { margin: 0 0.1rem; }
 }
 .navbar .navbar-brand-container,
 .navbar .navbar-brand { flex-shrink: 0; }
@@ -263,8 +270,14 @@ body.quarto-dark .navbar .navbar-logo {
 /* hairline once the page has scrolled (shadow, so the bar never changes size) */
 #quarto-header.headroom--not-top .navbar { box-shadow: 0 1px 0 var(--zl-rule); }
 
-/* homepage: transparent over the hero, solid once scrolled */
-body.zl-home #quarto-header.headroom--top .navbar { background: transparent; }
+/* Align the menu icon with the text edge while retaining its tap target. */
+@media (max-width: 991.98px) {
+  .navbar .navbar-toggler { margin-inline-start: -0.15em; }
+  .navbar .navbar-nav .nav-link { margin-inline: 0; padding-inline: 0; }
+}
+@media (max-width: 370px) {
+  .navbar .quarto-navbar-tools { margin-left: 0; gap: 0; }
+}
 
 /* ---------- footer ---------- */
 .nav-footer {
@@ -348,19 +361,47 @@ body.zl-home #quarto-header.headroom--top .navbar { background: transparent; }
   .nav-footer > div { flex-basis: auto; text-align: center; }
 }
 
-/* ---------- index-page header (News, Blog, Team, ...) ----------
-   Pages opt in with `body-classes: zl-index`. The page's `subtitle`
-   becomes the mono eyebrow above the title. */
+/* Share the masthead's edges on Quarto pages. Keep the named
+   grid lines used for titles, article text, figures, metadata and sidebars. */
+body:not(.zl-home) #quarto-content.page-columns,
+body > #title-block-header.page-columns,
+body > #title-block-header .quarto-title.page-columns {
+  --rail: 0px;
+  --gap: 0px;
+  grid-template-columns:
+    [screen-start] var(--zl-inset)
+    [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start] minmax(0, 1fr)
+    [body-content-end] var(--gap)
+    [body-end body-end-outset] var(--rail)
+    [page-end-inset page-end screen-end-inset] var(--zl-inset) [screen-end];
+}
+@media (min-width: 992px) {
+  body:not(.zl-home) #quarto-content.page-columns:has(> #quarto-margin-sidebar) {
+    --gap: clamp(2rem, 4vw, 4rem);
+    --rail: clamp(11rem, 17.5vw, 14rem);
+  }
+}
+#quarto-content > main { min-width: 0; overflow-wrap: anywhere; }
+body > #title-block-header { overflow-wrap: anywhere; }
+body.zl-index #quarto-document-content,
+#quarto-document-content:has(> .quarto-about-trestles) { margin-top: 0; padding-top: 0; }
+body.zl-index #quarto-margin-sidebar.sidebar {
+  padding-top: 0;
+  margin-top: var(--zl-title-space);
+}
+
+/* ---------- section titles and the homepage introduction ---------- */
 body.zl-index #title-block-header {
   display: block;
-  margin: 2.5rem 0 3rem;
-  padding: 0 0 2.25rem;
+  margin: 0 0 clamp(2rem, 4.5vw, 3rem);
+  padding: var(--zl-title-space) 0 clamp(1.6rem, 3.5vw, 2.25rem);
   border-bottom: 1px solid var(--zl-rule);
   background: none;
 }
 body.zl-index #title-block-header .quarto-title {
   display: flex;
   flex-direction: column;
+  margin: 0;
   padding: 0 !important;
   background: none !important;
   box-shadow: none !important;
@@ -371,85 +412,101 @@ body.zl-index #title-block-header .title {
   margin: 0;
   padding: 0;
   border: none;
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font: 500 clamp(2.65rem, 5.6vw, 4.5rem)/1.04 var(--zl-serif);
+  letter-spacing: -0.045em;
   color: var(--zl-ink);
   text-align: left;
+  text-wrap: balance;
+}
+.zl-kicker,
+body.zl-index #title-block-header .subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font: 500 clamp(13px, 1.12vw, 17px)/1.4 var(--zl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--zl-muted);
 }
 body.zl-index #title-block-header .subtitle {
   order: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin: 0 0 1.25rem;
-  font-family: var(--zl-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--zl-accent);
+  margin: 0 0 clamp(0.8rem, 1.6vw, 1.25rem);
+  padding: 0;
 }
+.zl-kicker::before,
 body.zl-index #title-block-header .subtitle::before {
   content: "";
-  width: 2.25rem;
+  width: 2.25em;
   height: 1px;
-  background: currentColor;
+  background: var(--zl-accent);
+  margin-right: 0.2em;
 }
 body.zl-index #title-block-header.quarto-title-block.default .description {
-  max-width: 40rem;
-  margin: 1.75rem 0 0;
+  max-width: 66ch;
+  margin: clamp(1rem, 1.7vw, 1.4rem) 0 0;
   padding: 0 !important;
-  font-size: 1.1rem;
-  line-height: 1.65;
-  color: var(--zl-muted);
+  font: 400 clamp(17px, 1.48vw, 22px)/1.5 var(--zl-sans);
+  color: var(--zl-text);
   text-align: left;
+  text-wrap: pretty;
 }
 body.zl-index #title-block-header .description p { margin: 0; }
 body.zl-index #title-block-header.quarto-title-block.default .quarto-title-meta { display: none; }
 
-/* ---------- article title banner (posts, publications, news) ----------
-   The partial puts the featured image behind the title; the overlay
-   colour comes from --zl-banner. */
-.quarto-title-block .featured-image {
-  background-size: cover;
-  background-position: center;
-  box-shadow: inset 0 0 0 100vmax var(--zl-banner);
-  color: #f4f0e8;
+/* ---------- article headers (posts, publications, news and courses) ----------
+   The partial supplies the artwork as a background. Paint it in its own
+   column so titles always sit on the same paper as the rest of the page. */
+body > #title-block-header .featured-image {
+  position: relative;
+  isolation: isolate;
+  background-size: 0 0;
+  padding: var(--zl-title-space) 0 clamp(2rem, 4vw, 3.5rem) !important;
 }
-body:not(.zl-index) .quarto-title-block .featured-image {
-  padding: 4.5rem 0 3.5rem !important;
+body > #title-block-header .featured-image::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--zl-inset) 0;
+  height: 1px;
+  background: var(--zl-rule);
 }
-.quarto-title-block .featured-image .title {
-  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: #f4f0e8;
+body > #title-block-header .featured-image .title {
+  margin: 0;
+  font: 500 clamp(2rem, 3.65vw, 3.3rem)/1.085 var(--zl-serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-.quarto-title-block .featured-image .subtitle {
-  max-width: 46rem;
-  margin-top: 1.25rem;
-  font-size: 1.2rem;
-  line-height: 1.55;
-  color: rgba(244, 240, 232, 0.85);
+body > #title-block-header .featured-image .subtitle {
+  margin: 1.15rem 0 0;
+  font: 400 clamp(17px, 1.48vw, 22px)/1.5 var(--zl-sans);
+  text-wrap: pretty;
+  color: var(--zl-text);
 }
-.quarto-title-block .featured-image .quarto-categories {
-  margin-top: 1.75rem;
+body > #title-block-header .featured-image .quarto-categories {
+  margin-top: 1.5rem;
   gap: 0.5rem;
 }
-.quarto-title-block .featured-image .quarto-category {
-  padding: 0.3rem 0.65rem;
-  font-family: var(--zl-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #f4f0e8;
-  background: transparent;
-  border: 1px solid rgba(244, 240, 232, 0.45);
-  border-radius: 0;
+body > #title-block-header .featured-image .quarto-category {
+  border-color: var(--zl-rule);
+  color: var(--zl-muted);
   opacity: 1;
+}
+@media (min-width: 992px) {
+  body > #title-block-header .featured-image > * { max-width: 65%; }
+  body > #title-block-header .featured-image::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: var(--zl-title-space);
+    bottom: clamp(2rem, 4vw, 3.5rem);
+    right: var(--zl-inset);
+    width: calc((100% - 2 * var(--zl-inset)) * 0.32);
+    background-image: inherit;
+    background-size: contain;
+    background-position: center right;
+    background-repeat: no-repeat;
+  }
+  body.quarto-dark > #title-block-header .featured-image::before { opacity: 0.88; }
 }
 
 /* metadata row under the banner (Author / Published) */
@@ -520,8 +577,8 @@ body:not(.zl-index) .quarto-title-block .featured-image {
    top:0 when it thinks the bar slid away; keep them below the 76px bar. */
 #quarto-margin-sidebar.sidebar,
 #quarto-sidebar.sidebar {
-  top: calc(76px + 1.5rem) !important;
-  max-height: calc(100vh - 76px - 3rem) !important;
+  top: calc(var(--zl-bar) + 1.5rem) !important;
+  max-height: calc(100vh - var(--zl-bar) - 3rem) !important;
 }
 
 /* ---------- pagination ---------- */

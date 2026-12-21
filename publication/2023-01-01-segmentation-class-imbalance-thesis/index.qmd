@@ -1,0 +1,39 @@
+---
+title: "Learning strategies for improving neural networks for image segmentation under class imbalance"
+author:
+- name: Zeju Li
+date: '2023-01-01'
+categories:
+  - 2023
+slug: segmentation-class-imbalance-thesis
+description: "Imperial College London · PhD thesis"
+subtitle: "How can a segmentation model learn to recognise small structures when most pixels belong to the background?"
+date-format: "MMMM YYYY"
+listing-date-label: "Jan 2023"
+links:
+- icon: file-richtext-fill
+  name: Thesis
+  url: https://doi.org/10.25560/101860
+---
+
+## Summary
+
+The thesis investigates why segmentation networks can overfit under class imbalance. It examines how changes to training, data augmentation and the labels assigned to background regions affect the ability to identify small regions in new images.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@phdthesis{li2023learning,
+  title={Learning strategies for improving neural networks for image segmentation under class imbalance},
+  author={Li, Zeju},
+  school={Imperial College London},
+  doi={10.25560/101860},
+  year={2023}
+}"><code>@phdthesis{li2023learning,
+  title={Learning strategies for improving neural networks for image segmentation under class imbalance},
+  author={Li, Zeju},
+  school={Imperial College London},
+  doi={10.25560/101860},
+  year={2023}
+}</code></pre>
+```

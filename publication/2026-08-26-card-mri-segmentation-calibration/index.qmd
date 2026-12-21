@@ -1,0 +1,46 @@
+---
+title: "CARD: Calibration via Agreement in Reverse Diffusion for Out-of-Domain MRI Segmentation"
+author:
+- name: Jiaheng Dai
+- name: Weidong Guo
+- name: Qingbiao Li
+- name: Jie Xu
+- name: Yi Guo
+- name: Yuanyuan Wang
+- name: Zeju Li
+date: '2026-08-26'
+categories:
+  - 2026
+slug: card-mri-segmentation-calibration
+description: "arXiv:2608.28681"
+subtitle: "CARD recalibrates segmentation confidence when MRI scans differ from the training data."
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2608.28681
+- icon: github
+  name: Code
+  url: https://github.com/fdu-farm/CARD
+---
+
+## Summary
+
+CARD compares a segmentation with the predictions made at successive steps of a reverse diffusion process. Persistent disagreement provides a signal for adjusting confidence at each pixel when the image contains artefacts or comes from an unfamiliar protocol.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{dai2026card,
+  title={CARD: Calibration via Agreement in Reverse Diffusion for Out-of-Domain MRI Segmentation},
+  author={Dai, Jiaheng and Guo, Weidong and Li, Qingbiao and Xu, Jie and Guo, Yi and Wang, Yuanyuan and Li, Zeju},
+  journal={arXiv preprint arXiv:2608.28681},
+  doi={10.48550/arXiv.2608.28681},
+  year={2026}
+}"><code>@article{dai2026card,
+  title={CARD: Calibration via Agreement in Reverse Diffusion for Out-of-Domain MRI Segmentation},
+  author={Dai, Jiaheng and Guo, Weidong and Li, Qingbiao and Xu, Jie and Guo, Yi and Wang, Yuanyuan and Li, Zeju},
+  journal={arXiv preprint arXiv:2608.28681},
+  doi={10.48550/arXiv.2608.28681},
+  year={2026}
+}</code></pre>
+```

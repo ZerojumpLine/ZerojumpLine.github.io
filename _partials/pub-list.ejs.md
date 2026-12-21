@@ -3,10 +3,22 @@
 // filtering, pagination and listings.css keep working), plus each paper's
 // `links:` (Publication / Preprint / Code / Website) as buttons.
 // Note: in Quarto's EJS the equals tag outputs raw HTML and the dash tag escapes.
+const leadCategory = "First or corresponding author";
 %>
 ::: {.list .quarto-listing-default}
 
-<% for (const item of items) { %>
+<% for (const item of items) {
+  // Apply the same default as publication-author.lua before Quarto builds the
+  // category filter. Explicit categories also cover shared and middle authorship.
+  const names = (item.author || "").split(", ");
+  const first = names[0] === "Zeju Li";
+  const last = names[names.length - 1] === "Zeju Li";
+  if (first || (last && item.corresponding !== false)) {
+    item.categories ||= [];
+    if (!item.categories.includes(leadCategory)) item.categories.unshift(leadCategory);
+  }
+  const byline = item["short-byline"] || item.author;
+%>
 
 ::: {.quarto-post .image-left <%= metadataAttrs(item) %>}
 
@@ -62,13 +74,13 @@
 ```
 
 <% if (item.date) { %>
-<div class="listing-date"><%= item.date %></div>
+<div class="listing-date"><%= item["listing-date-label"] || item.date %></div>
 <% } %>
 
 <% if (item.author) { %>
-<div class="listing-author"><%= item.categories?.includes("First or corresponding author")
-  ? item.author.replace(/(^|, )Zeju Li(?=,|$)/, "$1**Zeju Li**")
-  : item.author %></div>
+<div class="listing-author"><%= item.categories?.includes(leadCategory)
+  ? byline.replace(/(^|, )Zeju Li(?=,|$)/, "$1**Zeju Li**")
+  : byline %></div>
 <% } %>
 
 ```{=html}

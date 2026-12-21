@@ -1,0 +1,44 @@
+---
+title: "US-Seg: One Reference for Universal Ultrasound Segmentation"
+author:
+- name: Chen Ma
+- name: Yunshu Li
+- name: Shuyu Liang
+- name: Qin Wang
+- name: Junhu Fu
+- name: Zeju Li
+- name: Yi Guo
+- name: Yuanyuan Wang
+date: '2026-11-21'
+categories:
+  - 2026
+slug: us-seg-universal-ultrasound
+description: "arXiv:2611.28740"
+subtitle: "One annotated ultrasound image specifies the structure to segment in a new scan."
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2611.28740
+---
+
+## Summary
+
+US-Seg learns to recover missing parts of masks across pairs of ultrasound images. At inference, it uses a labelled reference to find the same structure in another image without updating the model weights or asking for further prompts.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{ma2026usseg,
+  title={US-Seg: One Reference for Universal Ultrasound Segmentation},
+  author={Ma, Chen and Li, Yunshu and Liang, Shuyu and Wang, Qin and Fu, Junhu and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={arXiv preprint arXiv:2611.28740},
+  doi={10.48550/arXiv.2611.28740},
+  year={2026}
+}"><code>@article{ma2026usseg,
+  title={US-Seg: One Reference for Universal Ultrasound Segmentation},
+  author={Ma, Chen and Li, Yunshu and Liang, Shuyu and Wang, Qin and Fu, Junhu and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={arXiv preprint arXiv:2611.28740},
+  doi={10.48550/arXiv.2611.28740},
+  year={2026}
+}</code></pre>
+```

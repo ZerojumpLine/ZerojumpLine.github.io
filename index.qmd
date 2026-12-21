@@ -3,6 +3,7 @@ pagetitle: "Zeju Li – Fudan"
 description: "Zeju Li, Associate Professor at Fudan University — machine learning for medical image analysis and neuroimaging."
 image: assets/zerojump/img/social-card.jpg
 body-classes: zl-home
+anchor-sections: false
 listing:
   id: featured-list
   # every page with `featured: true` in its front matter, newest first
@@ -21,105 +22,128 @@ title-block-banner: false
 ---
 
 ```{=html}
-<section class="zl-hero" aria-label="Introduction">
-  <div class="zl-hero__sticky">
-    <div class="zl-hero__media" aria-hidden="true">
-      <img class="zl-hero__img zl-hero__img--base zl-only-light" src="assets/zerojump/img/hero-base.webp" alt="">
-      <img class="zl-hero__img zl-hero__img--reveal zl-only-light" src="assets/zerojump/img/hero-reveal.webp" alt="">
-      <img class="zl-hero__img zl-hero__img--base zl-only-dark" src="assets/zerojump/img/hero-base-dark.webp" alt="" loading="lazy">
-      <img class="zl-hero__img zl-hero__img--reveal zl-only-dark" src="assets/zerojump/img/hero-reveal-dark.webp" alt="" loading="lazy">
-      <div class="zl-hero__veil"></div>
+<section class="zl-story" aria-label="Research introduction">
+  <div class="zl-stage">
+    <div class="zl-scenes">
+      <div class="zl-landscape">
+        <img src="assets/zerojump/img/brain-island.webp" fetchpriority="high" width="1536" height="1024" alt="A mountain island shaped like a brain, with a river rising in the folds of its hills.">
+        <canvas role="img" aria-label="A survey balloon charts a course to a brain-shaped island. It checks a valley twice, then traces connections across the hills." hidden></canvas>
+      </div>
+      <div class="zl-scene zl-cover is-current" data-title="Introduction">
+        <div class="zl-copy">
+          <p class="zl-kicker">Associate Professor <span>·</span> Fudan University</p>
+          <h1>Zeju Li<span class="zl-signature" lang="zh">李泽榉</span></h1>
+          <p class="zl-lead">I study how AI can help us read medical images and map the connections in the brain.</p>
+          <nav class="zl-links" aria-label="Profile and contact">
+            <a href="about/index.qmd">About me</a>
+            <a href="https://scholar.google.com/citations?user=zeuflXEAAAAJ&amp;hl=en">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <a href="mailto:zejuli@fudan.edu.cn">Email <i class="bi bi-envelope" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="zl-scene zl-model" data-title="MOVAL">
+        <div class="zl-copy">
+          <p class="zl-kicker">01 <span>/</span> Reliable AI</p>
+          <h2>Can we trust the model?</h2>
+          <p class="zl-lead">At a new hospital, how often will a model get things right? MOVAL estimates performance from its confidence scores before experts label the scans.</p>
+          <a class="zl-read" href="publication/2026-10-29-moval-estimating-performance/index.qmd">Read MOVAL in MedIA <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="zl-scene zl-scan" data-title="BrReMark">
+        <div class="zl-copy">
+          <p class="zl-kicker">02 <span>/</span> Medical image analysis</p>
+          <h2>Where should we look again?</h2>
+          <p class="zl-lead">For an individual scan, we also need to see the evidence. BrReMark marks a suspicious area on a brain MRI and checks it again before reporting a finding.</p>
+          <a class="zl-read" href="publication/2026-06-24-brain-mri-anomaly-roi-rethink/index.qmd">Read the BrReMark paper <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="zl-scene zl-brain" data-title="EM-Agent">
+        <div class="zl-copy">
+          <p class="zl-kicker">03 <span>/</span> Brain connectivity</p>
+          <h2>Where does a fibre lead?</h2>
+          <p class="zl-lead">At a finer scale, we can follow individual nerve fibres. EM-Agent traces them through electron microscopy images to find errors in maps of brain circuits.</p>
+          <a class="zl-read" href="publication/2026-12-07-em-agent-connectome-proofreading/index.qmd">Read the EM-Agent preprint <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
     </div>
 
-    <div class="zl-hero__title">
-      <p class="zl-eyebrow">Associate Professor &middot; Fudan University</p>
-      <h1>Zeju Li<em>,</em> PhD</h1>
-      <p class="zl-hero__role">Machine learning &times; medical imaging &mdash; computational tools for image reconstruction, brain function analysis and disease diagnosis.</p>
+    <div class="zl-controls" hidden>
+      <button type="button" class="zl-play"><i class="bi bi-play" aria-hidden="true"></i><span>Play intro</span></button>
+      <a href="#about" class="zl-skip"><i class="bi bi-skip-end" aria-hidden="true"></i><span>Skip intro</span></a>
+      <button type="button" class="zl-scroll" data-go="1"><i class="bi bi-arrow-down" aria-hidden="true"></i>Scroll to explore</button>
+      <nav class="zl-progress" aria-label="Research chapters"></nav>
+      <div class="zl-arrows">
+        <button type="button" class="zl-prev" aria-label="Previous chapter"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+        <button type="button" class="zl-next" aria-label="Next chapter"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <span class="visually-hidden" aria-live="polite"></span>
     </div>
-
-    <ol class="zl-hero__chapters" aria-label="Research themes">
-      <li><span>01</span><strong>Reliable AI</strong><em>interpretability &middot; uncertainty</em></li>
-      <li><span>02</span><strong>Imaging pipelines</strong><em>reconstruction &middot; segmentation</em></li>
-      <li><span>03</span><strong>Brain function</strong><em>fMRI &middot; dMRI</em></li>
-    </ol>
-
-    <div class="zl-hero__progress" aria-hidden="true"><span></span></div>
-    <a class="zl-hero__cue" href="#about">Scroll</a>
   </div>
 </section>
+<script src="assets/js/research-trail.js"></script>
 <script src="assets/js/hero.js"></script>
 ```
 
-::: {.zl-home-body .column-page}
+::: {.zl-home-body}
 
-::: {.zl-split #about}
-::: {.zl-split__head}
-[About]{.zl-eyebrow}
+```{=html}
+<section class="zl-section zl-bio" id="about" aria-label="About Zeju Li" tabindex="-1">
+  <div class="zl-aside">
+    <img src="about/sidebar/IDPhoto.jpeg" alt="Zeju Li" loading="lazy">
+    <div><h2>Zeju Li, PhD</h2><p>Biomedical Engineering<br>Fudan University · Shanghai</p></div>
+  </div>
+  <div>
+    <p class="zl-intro">My team at Fudan studies how to tell when medical AI is uncertain and how to interpret its decisions. We develop methods to reconstruct and segment medical images. With functional MRI (fMRI) and diffusion MRI (dMRI), we study how the brain’s wiring supports its activity.</p>
+    <p>Before joining Fudan, I was a postdoctoral researcher in the FMRIB Analysis Group at Oxford. I earned my PhD in Computing at Imperial College London.</p>
+    <nav class="zl-links" aria-label="More about the team">
+      <a href="about/index.qmd">Biography</a>
+      <a href="team/index.qmd">Meet the team</a>
+      <a href="vacancies.qmd">Join the lab <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</section>
 
-We are pushing the boundaries of biomedical image analysis using AI.
+<section class="zl-section" id="research" aria-labelledby="zl-selected">
+  <div class="zl-aside"><h2 id="zl-selected">Selected papers</h2>
+    <a class="zl-read" href="publication/index.qmd">All publications <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <div class="zl-papers">
+    <a href="publication/2026-10-29-moval-estimating-performance/index.qmd">
+      <span>Medical Image Analysis (MedIA)</span><h3>MOVAL</h3>
+      <p>Estimating performance for safe deployment of machine learning models</p>
+    </a>
+    <a href="publication/2026-06-24-brain-mri-anomaly-roi-rethink/index.qmd">
+      <span>MICCAI 2026</span><h3>BrReMark</h3>
+      <p>Enhancing Brain MRI Anomaly Detection and Reasoning with ROI Rethink and Synthetic Data</p>
+    </a>
+    <a href="publication/2026-12-07-em-agent-connectome-proofreading/index.qmd">
+      <span>arXiv · 2026</span><h3>EM-Agent</h3>
+      <p>Rethinking Connectome Proofreading: An Evidence-Gathering Vision-Language Agent Surpasses Trained Detectors</p>
+    </a>
+  </div>
+</section>
+```
+
+::: {.zl-section}
+::: {.zl-aside}
+## Featured
 :::
-
-::: {.zl-split__body}
-We are broadly interested in machine learning, medical imaging, and neuroimaging. Our research focuses on creating tools that enhance diagnostic accuracy and improve patient outcomes.
-
-Currently, we are working on building AI models that can: 1) operate reliably and stably (e.g., interpretability, uncertainty), 2) advance medical imaging pipelines (e.g., reconstruction, segmentation), and 3) eventually enhance our understanding of brain functions (e.g., fMRI, dMRI).
-
-[Learn more about me [→]{.zl-cta__arrow}](/about){.zl-cta}
+::: {#featured-list}
 :::
 :::
 
 ```{=html}
-<section class="zl-areas" aria-label="Research areas">
-  <p class="zl-eyebrow">Research areas</p>
-  <div class="zl-areas__grid">
-    <article class="zl-area">
-      <figure class="zl-area__fig"><img class="zl-only-light" src="assets/zerojump/img/research-ml.webp" alt="Engraved illustration of layered feature maps and a neural network"><img class="zl-only-dark" src="assets/zerojump/img/research-ml-dark.webp" alt="Engraved illustration of layered feature maps and a neural network" loading="lazy"></figure>
-      <div class="zl-area__meta"><span>01</span><span>Interpretability &middot; Uncertainty</span></div>
-      <h3>Machine Learning</h3>
-      <p>AI models that operate reliably and stably &mdash; and know when they might be wrong.</p>
-    </article>
-    <article class="zl-area">
-      <figure class="zl-area__fig"><img class="zl-only-light" src="assets/zerojump/img/research-mia.webp" alt="Engraved illustration of an MRI slice being reconstructed and segmented"><img class="zl-only-dark" src="assets/zerojump/img/research-mia-dark.webp" alt="Engraved illustration of an MRI slice being reconstructed and segmented" loading="lazy"></figure>
-      <div class="zl-area__meta"><span>02</span><span>Reconstruction &middot; Segmentation</span></div>
-      <h3>Medical Image Analysis</h3>
-      <p>Advancing the imaging pipeline, from raw acquisition to clinically meaningful measurements.</p>
-    </article>
-    <article class="zl-area">
-      <figure class="zl-area__fig"><img class="zl-only-light" src="assets/zerojump/img/research-neuro.webp" alt="Engraved illustration of brain tractography and functional signals"><img class="zl-only-dark" src="assets/zerojump/img/research-neuro-dark.webp" alt="Engraved illustration of brain tractography and functional signals" loading="lazy"></figure>
-      <div class="zl-area__meta"><span>03</span><span>fMRI &middot; dMRI</span></div>
-      <h3>Computational Neuroscience</h3>
-      <p>Modelling how the brain is wired and how it works, to deepen our understanding of brain function.</p>
-    </article>
+<section class="zl-section" id="vacancies" aria-label="Join the lab">
+  <div class="zl-aside"><h2>Join the lab</h2></div>
+  <div>
+    <p class="zl-intro">Interested in working with us in Shanghai?</p>
+    <p>We welcome applications from prospective master’s and PhD students, postdoctoral researchers and research interns.</p>
+    <a class="zl-read" href="vacancies.qmd">Open positions and how to apply <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
   </div>
 </section>
 ```
-
-::: {.zl-split}
-::: {.zl-split__head}
-[Latest]{.zl-eyebrow}
-
-## Featured
-:::
-
-::: {.zl-split__body #featured-list}
-
-:::
-:::
-
-::: {.zl-split}
-::: {.zl-split__head}
-[Join us]{.zl-eyebrow}
-
-## Vacancies
-:::
-
-::: {.zl-split__body .zl-rows}
-::: {.zl-row}
-[Join Our Team](/vacancies.html)
-[**Opportunities** Open positions]{.zl-row__meta}
-:::
-
-:::
-:::
 
 :::

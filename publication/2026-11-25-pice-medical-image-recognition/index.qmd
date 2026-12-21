@@ -1,0 +1,41 @@
+---
+title: "PICE: Prototype-Informed Conditional Model Evolution Toward Self-Evolving Medical Image Recognition"
+author:
+- name: Yifan Zhu
+- name: Jie Xu
+- name: Zeju Li
+- name: Yi Guo
+- name: Yuanyuan Wang
+date: '2026-11-25'
+categories:
+  - 2026
+slug: pice-medical-image-recognition
+description: "arXiv:2611.33626"
+subtitle: "PICE adapts an image classifier to new disease categories without retaining earlier patient images."
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2611.33626
+---
+
+## Summary
+
+The model summarises previously learned categories with statistical prototypes. When a new task arrives, it uses those summaries to decide whether to reuse an existing adapter or train another one.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{zhu2026pice,
+  title={PICE: Prototype-Informed Conditional Model Evolution Toward Self-Evolving Medical Image Recognition},
+  author={Zhu, Yifan and Xu, Jie and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={arXiv preprint arXiv:2611.33626},
+  doi={10.48550/arXiv.2611.33626},
+  year={2026}
+}"><code>@article{zhu2026pice,
+  title={PICE: Prototype-Informed Conditional Model Evolution Toward Self-Evolving Medical Image Recognition},
+  author={Zhu, Yifan and Xu, Jie and Li, Zeju and Guo, Yi and Wang, Yuanyuan},
+  journal={arXiv preprint arXiv:2611.33626},
+  doi={10.48550/arXiv.2611.33626},
+  year={2026}
+}</code></pre>
+```

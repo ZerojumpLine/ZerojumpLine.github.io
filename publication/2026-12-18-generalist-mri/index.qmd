@@ -1,0 +1,51 @@
+---
+title: "Solving 3D Brain MRI Tasks Out of the Box with a Frozen Multimodal Language Model"
+author:
+- name: Shuting Xu
+- name: Weidong Guo
+- name: Yangyang Li
+- name: Bingyan Li
+- name: Meng Wang
+- name: Lei Liu
+- name: Shijing Chen
+- name: Hao Zhang
+- name: Yaou Liu
+- name: Yi Guo
+- name: Yuanyuan Wang
+- name: Zeju Li
+date: '2026-12-18'
+categories:
+  - 2026
+slug: generalist-mri
+description: "arXiv:2612.30321"
+subtitle: "Can a general-purpose model analyse a 3D MRI scan without training on labelled examples?"
+links:
+- icon: file-code
+  name: Preprint
+  url: https://arxiv.org/abs/2612.30321
+- icon: github
+  name: Code
+  url: https://github.com/fdu-farm/Generalist-MRI
+---
+
+## Summary
+
+The model inspects slices, writes Python code to process the full volume, then checks the results and revises its approach. The study evaluates segmentation and classification across nine public benchmarks and a separate cohort of postoperative glioma scans.
+
+## BibTeX
+
+```{=html}
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{xu2026generalistmri,
+  title={Solving 3D Brain MRI Tasks Out of the Box with a Frozen Multimodal Language Model},
+  author={Xu, Shuting and Guo, Weidong and Li, Yangyang and Li, Bingyan and Wang, Meng and Liu, Lei and Chen, Shijing and Zhang, Hao and Liu, Yaou and Guo, Yi and Wang, Yuanyuan and Li, Zeju},
+  journal={arXiv preprint arXiv:2612.30321},
+  doi={10.48550/arXiv.2612.30321},
+  year={2026}
+}"><code>@article{xu2026generalistmri,
+  title={Solving 3D Brain MRI Tasks Out of the Box with a Frozen Multimodal Language Model},
+  author={Xu, Shuting and Guo, Weidong and Li, Yangyang and Li, Bingyan and Wang, Meng and Liu, Lei and Chen, Shijing and Zhang, Hao and Liu, Yaou and Guo, Yi and Wang, Yuanyuan and Li, Zeju},
+  journal={arXiv preprint arXiv:2612.30321},
+  doi={10.48550/arXiv.2612.30321},
+  year={2026}
+}</code></pre>
+```
