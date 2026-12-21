@@ -16,7 +16,7 @@ date: '2026-04-07'
 categories:
   - 2026
 slug: echoagent-echocardiography-interpretation
-image: featured.png
+image: cover.webp
 description: 'CVPR-CV4Clinical 2026'
 subtitle: An agentic eyes-hands-minds system for reliable end-to-end echocardiography interpretation.
 links:

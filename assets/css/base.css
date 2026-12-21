@@ -454,13 +454,13 @@ body.zl-index #title-block-header .description p { margin: 0; }
 body.zl-index #title-block-header.quarto-title-block.default .quarto-title-meta { display: none; }
 
 /* ---------- article headers (posts, publications, news and courses) ----------
-   The partial supplies the artwork as a background. Paint it in its own
-   column so titles always sit on the same paper as the rest of the page. */
+   Article photos and paper illustrations sit beside the title. */
 body > #title-block-header .featured-image {
+  --title-bottom: clamp(2rem, 4vw, 3.5rem);
   position: relative;
   isolation: isolate;
   background-size: 0 0;
-  padding: var(--zl-title-space) 0 clamp(2rem, 4vw, 3.5rem) !important;
+  padding: var(--zl-title-space) 0 var(--title-bottom) !important;
 }
 body > #title-block-header .featured-image::after {
   content: "";
@@ -498,7 +498,7 @@ body > #title-block-header .featured-image .quarto-category {
     position: absolute;
     z-index: -1;
     top: var(--zl-title-space);
-    bottom: clamp(2rem, 4vw, 3.5rem);
+    bottom: var(--title-bottom);
     right: var(--zl-inset);
     width: calc((100% - 2 * var(--zl-inset)) * 0.32);
     background-image: inherit;
@@ -507,6 +507,42 @@ body > #title-block-header .featured-image .quarto-category {
     background-repeat: no-repeat;
   }
   body.quarto-dark > #title-block-header .featured-image::before { opacity: 0.88; }
+}
+
+/* One small illustration per paper. Keep the full title width on mobile. */
+body > #title-block-header .featured-image:has(.zl-paper-cover) {
+  background-color: var(--zl-bg);
+}
+body > #title-block-header .zl-paper-cover {
+  object-fit: contain;
+  pointer-events: none;
+  filter: grayscale(1) invert(1) contrast(1.04) brightness(1.42) invert(1);
+  mix-blend-mode: multiply;
+}
+body.quarto-dark > #title-block-header .zl-paper-cover {
+  filter: grayscale(1) invert(1) contrast(1.045) brightness(1.62);
+  mix-blend-mode: screen;
+}
+@media (min-width: 992px) {
+  body > #title-block-header .zl-paper-cover {
+    position: absolute;
+    grid-column: 1 / -1;
+    top: var(--zl-title-space);
+    bottom: var(--title-bottom);
+    right: calc(var(--zl-inset) - (100% - 2 * var(--zl-inset)) * 0.02);
+    width: calc((100% - 2 * var(--zl-inset)) * 0.36);
+    aspect-ratio: 3 / 2;
+    max-height: calc(100% - var(--zl-title-space) - var(--title-bottom));
+    margin-block: auto;
+  }
+}
+@media (max-width: 991.98px) {
+  body > #title-block-header .zl-paper-cover {
+    justify-self: center;
+    margin-top: 1rem;
+    height: clamp(7rem, 32vw, 10rem);
+    width: 100%;
+  }
 }
 
 /* metadata row under the banner (Author / Published) */

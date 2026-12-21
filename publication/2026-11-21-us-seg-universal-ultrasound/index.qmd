@@ -12,6 +12,7 @@ author:
 date: '2026-11-21'
 categories:
   - 2026
+image: cover.webp
 slug: us-seg-universal-ultrasound
 description: "arXiv:2611.28740"
 subtitle: "One annotated ultrasound image specifies the structure to segment in a new scan."

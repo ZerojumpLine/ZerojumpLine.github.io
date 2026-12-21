@@ -14,7 +14,7 @@ date: '2026-09-01'
 categories:
   - 2026
 slug: wavelet-diffusion-echocardiography-dehazing
-image: featured.png
+image: cover.webp
 description: 'Medical Image Analysis'
 subtitle: EchoWDiff enables real-time echocardiography dehazing with a wavelet-inspired diffusion model and near-field constraint.
 links:

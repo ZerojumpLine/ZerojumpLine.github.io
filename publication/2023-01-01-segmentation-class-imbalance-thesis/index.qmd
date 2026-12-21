@@ -5,6 +5,7 @@ author:
 date: '2023-01-01'
 categories:
   - 2023
+image: cover.webp
 slug: segmentation-class-imbalance-thesis
 description: "Imperial College London · PhD thesis"
 subtitle: "How can a segmentation model learn to recognise small structures when most pixels belong to the background?"

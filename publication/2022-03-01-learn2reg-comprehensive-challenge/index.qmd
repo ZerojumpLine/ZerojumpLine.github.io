@@ -59,7 +59,7 @@ date: '2022-03-01'
 categories:
   - 2022
 slug: learn2reg-comprehensive-challenge
-image: featured.png
+image: cover.webp
 description: 'IEEE Transactions on Medical Imaging'
 subtitle: A comprehensive multi-task medical image registration challenge with standardized evaluation framework.
 links:

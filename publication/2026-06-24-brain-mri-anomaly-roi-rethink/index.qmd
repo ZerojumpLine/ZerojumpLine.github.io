@@ -11,7 +11,7 @@ categories:
   - First or corresponding author
   - 2026
 slug: brain-mri-anomaly-roi-rethink
-image: featured.png
+image: cover.webp
 description: 'MICCAI 2026'
 subtitle: BrReMark introduces explicit ROI marking and synthetic pathology augmentation for trustworthy brain MRI diagnosis.
 links:

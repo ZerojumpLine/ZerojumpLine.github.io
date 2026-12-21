@@ -22,9 +22,10 @@ format:
     template-partials: 
       - ../_partials/title-block-link-buttons/title-block.html
       
-# Use the paper's image or this shared fallback in its title banner.
+# Use a paper's local pencil study for its banner and link preview.
+# The shared cover is the fallback for papers without a drawing yet.
 publication-page: true
-image: featured.jpg
+image: cover.webp
 
 # Enable comments
 comments:

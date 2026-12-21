@@ -27,7 +27,7 @@ date: '2021-03-29'
 categories:
   - 2021
 slug: federated-covid-19-lung-abnormalities
-image: featured.png
+image: cover.webp
 description: 'NPJ Digital Medicine'
 subtitle: A privacy-preserving federated learning approach for detecting COVID-19 lung abnormalities across multiple institutions.
 links:

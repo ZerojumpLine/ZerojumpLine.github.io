@@ -13,7 +13,7 @@ categories:
   - First or corresponding author
   - 2017
 slug: low-grade-glioma-segmentation
-image: featured.png
+image: cover.webp
 description: 'Journal of Healthcare Engineering'
 subtitle: A novel CNN-based approach with fully connected CRF for accurate low-grade glioma segmentation in brain MRI.
 links:

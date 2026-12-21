@@ -13,7 +13,7 @@ categories:
   - highlights
   - 2019
 slug: encoding-ct-anatomy-knowledge
-image: featured.png
+image: cover.webp
 description: 'MICCAI 2019'
 subtitle: A novel approach for encoding CT anatomy knowledge to guide unpaired chest X-ray image decomposition.
 links:

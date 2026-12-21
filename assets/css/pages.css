@@ -388,12 +388,17 @@ body.zl-team .quarto-grid-item .listing-date::before { content: "From "; }
 .zl-group-photo figcaption span:first-child { color: var(--zl-accent); }
 body.quarto-dark .zl-group-photo__frame { background: var(--zl-surface); }
 .zl-group-photo__intro {
-  max-width: 44rem;
+  container-type: inline-size;
   margin: 0 0 1.75rem;
   font-family: var(--zl-serif);
   font-size: 1.35rem;
   line-height: 1.5;
   color: var(--zl-ink);
+  text-wrap: pretty;
+}
+/* The second sentence fits on one line at this width, including the sidebar layout. */
+@container (min-width: 43rem) {
+  .zl-group-photo__intro > span { display: block; }
 }
 .zl-team-code {
   display: flex;

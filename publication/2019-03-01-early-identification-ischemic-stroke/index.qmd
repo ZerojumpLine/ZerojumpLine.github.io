@@ -12,7 +12,7 @@ date: '2019-03-01'
 categories:
   - 2019
 slug: early-identification-ischemic-stroke
-image: featured.png
+image: cover.webp
 description: 'Biomedical Signal Processing and Control'
 subtitle: A novel approach for early identification of ischemic stroke in noncontrast CT images.
 links:

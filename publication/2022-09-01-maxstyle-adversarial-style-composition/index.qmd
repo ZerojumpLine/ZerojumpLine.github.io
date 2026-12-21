@@ -11,7 +11,7 @@ date: '2022-09-01'
 categories:
   - 2022
 slug: maxstyle-adversarial-style-composition
-image: featured.png
+image: cover.webp
 description: 'MICCAI 2022'
 subtitle: An adversarial style composition approach for robust medical image segmentation.
 links:

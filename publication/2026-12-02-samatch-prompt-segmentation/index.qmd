@@ -13,6 +13,7 @@ date: '2026-12-02'
 categories:
   - First or corresponding author
   - 2026
+image: cover.webp
 slug: samatch-prompt-segmentation
 description: "IEEE Transactions on Image Processing"
 subtitle: "SAMatch adapts the Segment Anything Model to medical images with a limited set of labelled examples."

@@ -11,7 +11,7 @@ date: '2018-07-01'
 categories:
   - 2018
 slug: multi-scope-cnn-left-ventricle-segmentation
-image: featured.png
+image: cover.webp
 description: 'CISP-BMEI 2018'
 subtitle: A multi-scope convolutional neural network approach for automatic left ventricle segmentation from MRI.
 links:

@@ -33,7 +33,7 @@ title-block-banner: false
         <div class="zl-copy">
           <p class="zl-kicker">Associate Professor <span>·</span> Fudan University</p>
           <h1>Zeju Li<span class="zl-signature" lang="zh">李泽榉</span></h1>
-          <p class="zl-lead">I study how AI can help us read medical images and map the connections in the brain.</p>
+          <p class="zl-lead">I develop trustworthy AI for medical imaging, with the ultimate goal of understanding how the brain works.</p>
           <nav class="zl-links" aria-label="Profile and contact">
             <a href="about/index.qmd">About me</a>
             <a href="https://scholar.google.com/citations?user=zeuflXEAAAAJ&amp;hl=en">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>

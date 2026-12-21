@@ -13,7 +13,7 @@ date: '2022-10-01'
 categories:
   - 2022
 slug: tackling-long-tailed-category-distribution
-image: featured.png
+image: cover.webp
 description: 'ECCV 2022'
 subtitle: A novel approach for handling long-tailed category distribution under domain shifts in medical imaging.
 links:

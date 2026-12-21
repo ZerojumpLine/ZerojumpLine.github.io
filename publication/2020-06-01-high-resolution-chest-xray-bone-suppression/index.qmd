@@ -12,7 +12,7 @@ date: '2020-06-01'
 categories:
   - 2020
 slug: high-resolution-chest-xray-bone-suppression
-image: featured.png
+image: cover.webp
 description: 'IEEE Transactions on Medical Imaging'
 subtitle: A novel approach for high-resolution chest X-ray bone suppression using unpaired CT structural priors.
 links:

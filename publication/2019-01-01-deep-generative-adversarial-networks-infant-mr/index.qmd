@@ -11,7 +11,7 @@ date: '2019-01-01'
 categories:
   - 2019
 slug: deep-generative-adversarial-networks-infant-mr
-image: featured.png
+image: cover.webp
 description: 'IEEE Access'
 subtitle: A novel GAN-based approach for reconstructing high-quality infant MR images from thin-section scans.
 links:

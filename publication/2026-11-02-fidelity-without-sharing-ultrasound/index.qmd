@@ -17,6 +17,7 @@ listing-date-label: "Nov 2026"
 categories:
   - First or corresponding author
   - 2026
+image: cover.webp
 slug: fidelity-without-sharing-ultrasound
 description: "Neurocomputing"
 subtitle: "UNIT adapts an ultrasound super-resolution model to a new imaging setting without access to the original training scans."

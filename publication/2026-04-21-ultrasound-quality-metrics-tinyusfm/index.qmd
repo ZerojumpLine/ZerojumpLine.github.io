@@ -15,7 +15,7 @@ categories:
   - First or corresponding author
   - 2026
 slug: ultrasound-quality-metrics-tinyusfm
-image: featured.png
+image: cover.webp
 description: 'MICCAI 2026'
 subtitle: Ultrasound-native full-reference and no-reference quality metrics built on TinyUSFM representations.
 links:

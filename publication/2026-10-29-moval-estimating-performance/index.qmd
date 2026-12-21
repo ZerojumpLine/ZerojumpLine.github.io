@@ -11,6 +11,7 @@ author:
 date: '2026-10-29'
 categories:
   - 2026
+image: cover.webp
 slug: moval-estimating-performance
 description: "Medical Image Analysis"
 subtitle: "MOVAL estimates how well a trained model performs on a new dataset before reference labels are available."

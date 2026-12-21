@@ -15,7 +15,7 @@ date: '2022-01-15'
 categories:
   - 2022
 slug: breast-tumor-classification-mri-us
-image: featured.png
+image: cover.webp
 description: 'IEEE Journal of Biomedical and Health Informatics'
 subtitle: A novel multi-modal approach for breast tumor classification using MRI and ultrasound images with modality feature disentanglement.
 links:

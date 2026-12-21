@@ -11,6 +11,7 @@ date: '2026-09-04'
 categories:
   - First or corresponding author
   - 2026
+image: cover.webp
 slug: promptmatch-visual-prompt-tuning
 description: "Medical Image Analysis"
 subtitle: "PromptMatch uses unlabelled medical images to train visual prompts for classification."

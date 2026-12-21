@@ -16,6 +16,7 @@ author:
 date: '2026-12-18'
 categories:
   - 2026
+image: cover.webp
 slug: generalist-mri
 description: "arXiv:2612.30321"
 subtitle: "Can a general-purpose model analyse a 3D MRI scan without training on labelled examples?"

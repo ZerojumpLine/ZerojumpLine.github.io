@@ -12,7 +12,7 @@ categories:
   - First or corresponding author
   - 2026
 slug: cipher-healthcare-equity-robustness
-image: featured.png
+image: cover.webp
 description: 'MICCAI 2026'
 subtitle: A causal multi-pathway intervention framework for fair and robust medical image synthesis and diagnosis.
 links:

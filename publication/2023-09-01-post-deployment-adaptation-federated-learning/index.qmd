@@ -9,7 +9,7 @@ date: '2023-09-01'
 categories:
   - 2023
 slug: post-deployment-adaptation-federated-learning
-image: featured.png
+image: cover.webp
 description: 'MICCAI-MLMI 2023'
 subtitle: A federated learning approach for post-deployment adaptation with source-target remote gradient alignment.
 links:

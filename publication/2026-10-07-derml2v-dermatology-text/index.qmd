@@ -10,6 +10,7 @@ author:
 date: '2026-10-07'
 categories:
   - 2026
+image: cover.webp
 slug: derml2v-dermatology-text
 description: "IEEE Journal of Biomedical and Health Informatics"
 subtitle: "DermL2V learns representations of clinical descriptions drawn from diverse dermatology texts."

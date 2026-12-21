@@ -13,6 +13,7 @@ author:
 date: '2026-10-13'
 categories:
   - 2026
+image: cover.webp
 slug: lifuse-liver-noncontrast-ct
 description: "arXiv:2610.18243"
 subtitle: "LiFUSE uses unlabelled non-contrast CT scans to learn features for liver disease analysis."

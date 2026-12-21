@@ -11,7 +11,7 @@ date: '2024-07-01'
 categories:
   - 2024
 slug: fedfdd-federated-frequency-domain-decomposition
-image: featured.png
+image: cover.webp
 description: 'MIDL 2024'
 subtitle: A federated learning approach with frequency domain decomposition for low-dose CT denoising.
 links:

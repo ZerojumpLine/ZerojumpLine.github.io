@@ -12,6 +12,7 @@ date: '2026-10-10'
 categories:
   - First or corresponding author
   - 2026
+image: cover.webp
 slug: intrinsic-dimension-medical-segmentation
 description: "Computer Methods and Programs in Biomedicine"
 subtitle: "Can the geometry of a network’s internal representations help us assess segmentation quality without labels?"

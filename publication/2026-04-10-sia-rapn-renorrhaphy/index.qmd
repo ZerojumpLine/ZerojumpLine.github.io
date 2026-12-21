@@ -14,6 +14,7 @@ author:
 date: '2026-04-10'
 categories:
   - 2026
+image: cover.webp
 slug: sia-rapn-renorrhaphy
 description: "arXiv:2604.09051"
 subtitle: "The SIA-RAPN benchmark examines how well video models distinguish the steps of suturing during robotic kidney surgery."

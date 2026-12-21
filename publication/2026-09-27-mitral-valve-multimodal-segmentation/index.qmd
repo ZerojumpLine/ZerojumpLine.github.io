@@ -11,6 +11,7 @@ author:
 date: '2026-09-27'
 categories:
   - 2026
+image: cover.webp
 slug: mitral-valve-multimodal-segmentation
 description: "MICCAI 2026 · Mitral Valve Anatomy Analysis (MVAA)"
 subtitle: "The MVAA challenge evaluates mitral valve segmentation in CT, echocardiography and surgical video."

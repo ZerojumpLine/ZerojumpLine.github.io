@@ -13,7 +13,7 @@ date: '2026-01-01'
 categories:
   - 2026
 slug: tinyusfm-ultrasound-foundation-models
-image: featured.png
+image: cover.webp
 description: 'IEEE Journal of Biomedical and Health Informatics'
 subtitle: A lightweight ultrasound foundation model that preserves USFM performance with far fewer parameters and FLOPs.
 links:

@@ -10,6 +10,7 @@ author:
 date: '2026-11-11'
 categories:
   - 2026
+image: cover.webp
 slug: pancreatic-tumor-counterfactual-generation
 description: "IEEE Journal of Biomedical and Health Informatics"
 subtitle: "Counterfactual images help distinguish pancreatic cystic neoplasms with similar appearances."

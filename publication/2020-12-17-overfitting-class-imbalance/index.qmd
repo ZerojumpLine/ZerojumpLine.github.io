@@ -10,7 +10,7 @@ categories:
   - highlights
   - 2020
 slug: overfitting-class-imbalance
-image: featured.png
+image: cover.webp
 description: 'IEEE Transactions on Medical Imaging'
 subtitle: A comprehensive analysis of overfitting behavior in neural networks under class imbalance conditions for medical image segmentation.
 links:

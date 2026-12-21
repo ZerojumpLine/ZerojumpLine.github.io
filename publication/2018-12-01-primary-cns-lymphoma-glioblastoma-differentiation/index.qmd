@@ -15,7 +15,7 @@ categories:
   - First or corresponding author
   - 2018
 slug: primary-cns-lymphoma-glioblastoma-differentiation
-image: featured.png
+image: cover.webp
 description: 'International Journal of Neuroscience'
 subtitle: A high-throughput SIFT feature-based approach for differentiating primary CNS lymphoma from glioblastoma using conventional MRI.
 links:

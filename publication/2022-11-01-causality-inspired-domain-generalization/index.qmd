@@ -12,7 +12,7 @@ date: '2022-11-01'
 categories:
   - 2022
 slug: causality-inspired-domain-generalization
-image: featured.png
+image: cover.webp
 description: 'IEEE Transactions on Medical Imaging'
 subtitle: A causality-inspired approach for single-source domain generalization in medical image segmentation.
 links:

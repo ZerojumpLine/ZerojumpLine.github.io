@@ -8,6 +8,7 @@ author:
 date: '2025-03-12'
 categories:
   - 2025
+image: cover.webp
 slug: generative-machine-learning-medical-image-computing
 description: "Springer Nature · Edited book"
 subtitle: "A collection on generative models for medical imaging, co-edited by Le Zhang, Chen Chen, Zeju Li and Greg Slabaugh."

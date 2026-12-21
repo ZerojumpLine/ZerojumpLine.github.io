@@ -10,7 +10,7 @@ date: '2019-01-01'
 categories:
   - 2019
 slug: super-resolution-reconstruction-ultrasound
-image: featured.png
+image: cover.webp
 description: 'Journal of Medical Imaging and Health Informatics'
 subtitle: A novel multi-angle parallel U-Net approach with maxout units for ultrasound image super-resolution reconstruction.
 links:

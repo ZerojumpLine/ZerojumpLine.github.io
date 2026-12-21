@@ -9,7 +9,7 @@ categories:
   - First or corresponding author
   - 2017
 slug: brain-tumor-segmentation-adversarial-network
-image: featured.png
+image: cover.webp
 description: 'MICCAI-Brainlesion 2017'
 subtitle: A novel adversarial network approach for brain tumor segmentation in MRI.
 links:

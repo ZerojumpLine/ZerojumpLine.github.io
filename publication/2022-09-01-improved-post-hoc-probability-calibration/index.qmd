@@ -12,7 +12,7 @@ date: '2022-09-14'
 categories:
   - 2022
 slug: improved-post-hoc-probability-calibration
-image: featured.png
+image: cover.webp
 description: 'MICCAI-UNSURE 2022'
 subtitle: Calibrating segmentation confidence for MRI scans with unfamiliar imaging protocols or artefacts.
 links:

@@ -9,7 +9,7 @@ categories:
   - First or corresponding author
   - 2017
 slug: reconstruction-thin-slice-medical-images-gan
-image: featured.png
+image: cover.webp
 description: 'MICCAI-MLMI 2017'
 subtitle: A generative adversarial network approach for reconstructing high-quality thin-slice medical images.
 links:

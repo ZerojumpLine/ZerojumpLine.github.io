@@ -9,7 +9,7 @@ categories:
   - First or corresponding author
   - 2019
 slug: overfitting-neural-nets-class-imbalance
-image: featured.png
+image: cover.webp
 description: 'MICCAI 2019'
 subtitle: Analysis and improvements for overfitting under class imbalance in neural networks for medical image segmentation.
 links:

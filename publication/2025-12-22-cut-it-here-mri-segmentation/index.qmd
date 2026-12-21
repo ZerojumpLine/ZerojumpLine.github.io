@@ -8,6 +8,7 @@ date-format: "MMMM YYYY"
 listing-date-label: "Dec 2025"
 categories:
   - 2025
+image: cover.webp
 slug: cut-it-here-mri-segmentation
 description: "Advances in Magnetic Resonance Technology and Applications · Book chapter"
 subtitle: "A guide to image segmentation for MRI, from defining the regions of interest to evaluating a trained model."

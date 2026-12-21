@@ -14,7 +14,7 @@ categories:
   - First or corresponding author
   - 2026
 slug: apical-trajectory-rocking-echocardiography
-image: featured.png
+image: cover.webp
 description: 'Biomedical Signal Processing and Control'
 subtitle: A dual-branch network for self-supervised apical trajectory learning and apical rocking classification in echo videos.
 links:

@@ -18,7 +18,7 @@ date: '2022-09-01'
 categories:
   - 2022
 slug: fetal-cortex-segmentation-topology-thickness
-image: featured.png
+image: cover.webp
 description: 'MICCAI-TDA 2022'
 subtitle: A novel approach for fetal cortex segmentation using topology and thickness loss constraints.
 links:

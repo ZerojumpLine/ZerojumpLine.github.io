@@ -14,7 +14,7 @@ date: '2017-12-01'
 categories:
   - 2017
 slug: noninvasive-idh1-mutation-estimation
-image: featured.png
+image: cover.webp
 description: 'European Radiology'
 subtitle: A quantitative radiomics approach for noninvasive estimation of IDH1 mutation status in grade II gliomas.
 links:

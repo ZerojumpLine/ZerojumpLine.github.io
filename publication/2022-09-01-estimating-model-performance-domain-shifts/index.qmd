@@ -12,7 +12,7 @@ categories:
   - highlights
   - 2022
 slug: estimating-model-performance-domain-shifts
-image: featured.png
+image: cover.webp
 description: 'MICCAI 2022'
 subtitle: A novel approach for estimating model performance under domain shifts using class-specific confidence scores.
 links:

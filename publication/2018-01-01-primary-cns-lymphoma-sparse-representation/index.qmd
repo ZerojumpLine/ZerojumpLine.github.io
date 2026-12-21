@@ -11,7 +11,7 @@ date: '2018-01-01'
 categories:
   - 2018
 slug: primary-cns-lymphoma-sparse-representation
-image: featured.png
+image: cover.webp
 description: 'Journal of Biomedical Engineering'
 subtitle: A sparse representation-based system for differentiating primary CNS lymphoma from glioblastoma using brain MRI.
 links:

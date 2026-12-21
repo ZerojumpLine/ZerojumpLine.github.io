@@ -21,7 +21,7 @@ date: '2021-04-01'
 categories:
   - 2021
 slug: novel-image-signature-radiomics
-image: featured.png
+image: cover.webp
 description: 'Laboratory Investigation'
 subtitle: A novel radiomics approach using image signatures for precise glioma diagnosis and prognostic stratification.
 links:

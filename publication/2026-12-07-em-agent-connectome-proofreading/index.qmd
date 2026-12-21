@@ -11,6 +11,7 @@ author:
 date: '2026-12-07'
 categories:
   - 2026
+image: cover.webp
 slug: em-agent-connectome-proofreading
 description: "arXiv:2612.10489"
 subtitle: "EM-Agent follows structures across electron microscopy sections to check how neurons were segmented."

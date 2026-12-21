@@ -432,6 +432,7 @@ author:
 date: '2018-11-05'
 categories:
   - 2018
+image: cover.webp
 slug: brats-challenge-segmentation-survival
 description: "arXiv:1811.02629"
 subtitle: "The BraTS challenge compares approaches to tumour segmentation, progression assessment and survival prediction."

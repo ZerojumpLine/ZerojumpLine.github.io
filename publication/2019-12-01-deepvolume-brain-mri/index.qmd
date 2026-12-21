@@ -13,7 +13,7 @@ categories:
   - highlights
   - 2019
 slug: deepvolume-brain-mri
-image: featured.png
+image: cover.webp
 description: 'IEEE Transactions on Cybernetics'
 subtitle: A novel deep learning approach for brain MRI super-resolution that incorporates brain structure and spatial connection awareness.
 links:

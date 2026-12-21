@@ -6,7 +6,7 @@
 <!-- <header id="title-block-header" class="quarto-title-block default page-columns"> -->
 <!-- <div class="quarto-title page-columns page-full featured-image p-4" style="background-image: url(featured.png), url(featured.jpg), url(../featured.jpg);"> -->
 <header id="title-block-header" class="quarto-title-block default page-columns">
-<div id="title-block-header-title" class="quarto-title page-columns page-full page-layout-full featured-image p-4" style="background-image: $if(publication-page)$url('$image$')$else$url(featured.png), url(featured.jpg), url(../featured.jpg)$endif$;">
+<div id="title-block-header-title" class="quarto-title page-columns page-full page-layout-full featured-image p-4"$if(publication-page)$$else$ style="background-image: url(featured.png), url(featured.jpg), url(../featured.jpg);"$endif$>
 <h1 class="title">$title$</h1>
 $if(subtitle)$
 <p class="subtitle lead">$subtitle$</p>
@@ -19,6 +19,11 @@ $if(categories)$
     $endfor$
   </div>
   $endif$
+$endif$
+$if(publication-page)$
+$if(slug)$
+<img class="zl-paper-cover" src="$image$" alt="" fetchpriority="high">
+$endif$
 $endif$
 </div>
 

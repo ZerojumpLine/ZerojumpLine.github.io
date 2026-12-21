@@ -11,7 +11,7 @@ categories:
   - First or corresponding author
   - 2017
 slug: age-groups-glioblastoma
-image: featured.png
+image: cover.webp
 description: 'Computer Assisted Surgery'
 subtitle: A radiomics-based study investigating age-related differences in glioblastoma characteristics and outcomes.
 links:

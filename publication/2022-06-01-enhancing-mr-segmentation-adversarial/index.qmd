@@ -14,7 +14,7 @@ date: '2022-06-01'
 categories:
   - 2022
 slug: enhancing-mr-segmentation-adversarial
-image: featured.png
+image: cover.webp
 description: 'Medical Image Analysis'
 subtitle: A novel approach for enhancing MR image segmentation through realistic adversarial data augmentation techniques.
 links:

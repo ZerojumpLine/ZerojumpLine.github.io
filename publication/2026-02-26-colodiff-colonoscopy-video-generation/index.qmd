@@ -18,7 +18,7 @@ categories:
   - First or corresponding author
   - 2026
 slug: colodiff-colonoscopy-video-generation
-image: featured.png
+image: cover.webp
 description: 'IEEE Transactions on Medical Imaging'
 subtitle: A diffusion-based framework for dynamic-consistent and content-aware colonoscopy video generation.
 links:

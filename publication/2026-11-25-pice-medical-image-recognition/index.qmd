@@ -9,6 +9,7 @@ author:
 date: '2026-11-25'
 categories:
   - 2026
+image: cover.webp
 slug: pice-medical-image-recognition
 description: "arXiv:2611.33626"
 subtitle: "PICE adapts an image classifier to new disease categories without retaining earlier patient images."

@@ -12,7 +12,7 @@ categories:
   - highlights
   - 2023
 slug: context-label-learning
-image: featured.png
+image: cover.webp
 description: 'IEEE Transactions on Medical Imaging'
 subtitle: A novel approach for improving background class representations in semantic segmentation through context label learning.
 links:
