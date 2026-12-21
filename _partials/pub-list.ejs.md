@@ -19,7 +19,8 @@
 ```{=html}
 <div class="listing-categories">
 <% for (const category of item.categories) { %>
-<div class="listing-category" onclick="window.quartoListingCategory('<%= utils.b64encode(category) %>'); return false;"><%= category %></div>
+<% const highlight = String(category).toLowerCase() === "highlights"; %>
+<div class="listing-category<%= highlight ? ' zl-highlight-tag' : '' %>" onclick="window.quartoListingCategory('<%= utils.b64encode(category) %>'); return false;"><%= highlight ? "Highlight" : category %></div>
 <% } %>
 </div>
 ```
@@ -65,7 +66,9 @@
 <% } %>
 
 <% if (item.author) { %>
-<div class="listing-author"><%= item.author %></div>
+<div class="listing-author"><%= item.categories?.includes("First or corresponding author")
+  ? item.author.replace(/(^|, )Zeju Li(?=,|$)/, "$1**Zeju Li**")
+  : item.author %></div>
 <% } %>
 
 ```{=html}

@@ -9,6 +9,7 @@ author:
 - name: Shaohua Kervin Zhou
 date: '2019-10-01'
 categories:
+  - First or corresponding author
   - highlights
   - 2019
 slug: encoding-ct-anatomy-knowledge

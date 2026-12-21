@@ -3,6 +3,7 @@ title: "Primary Central Nervous System Lymphoma and Glioblastoma Differentiation
 author: 
 - name: Yinsheng Chen
 - name: Zeju Li
+  co-first: true
 - name: Guoqing Wu
 - name: Jinhua Yu
 - name: Yuanyuan Wang
@@ -11,6 +12,7 @@ author:
 - name: Zhongping Chen
 date: '2018-12-01'
 categories:
+  - First or corresponding author
   - 2018
 slug: primary-cns-lymphoma-glioblastoma-differentiation
 image: featured.png
@@ -35,17 +37,19 @@ The proposed framework represents a significant advancement in brain tumor class
 ## BibTeX
 
 ```{=html}
-<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{Wu2018PrimaryCN,
-  title={Primary central nervous system lymphoma and glioblastoma image differentiation based on sparse representation system},
-  author={Guoqing Wu and Zeju Li and Yuanyuan Wang and Jinhua Yu and Yinsheng Chen and Zhongping Chen},
-  journal={Journal of Biomedical Engineering},
+<pre class="quarto-appendix-bibtex" data-clipboard-text="@article{chen2018primary,
+  title={Primary central nervous system lymphoma and glioblastoma differentiation based on conventional magnetic resonance imaging by high-throughput SIFT features},
+  author={Chen, Yinsheng and Li, Zeju and Wu, Guoqing and Yu, Jinhua and Wang, Yuanyuan and Lv, Xiaofei and Ju, Xue and Chen, Zhongping},
+  journal={International Journal of Neuroscience},
   year={2018},
-  doi={10.7507/1001-5515.201705061}
-}"><code>@article{Wu2018PrimaryCN,
-  title={Primary central nervous system lymphoma and glioblastoma image differentiation based on sparse representation system},
-  author={Guoqing Wu and Zeju Li and Yuanyuan Wang and Jinhua Yu and Yinsheng Chen and Zhongping Chen},
-  journal={Journal of Biomedical Engineering},
+  publisher={Taylor \& Francis},
+  doi={10.1080/00207454.2017.1408613}
+}"><code>@article{chen2018primary,
+  title={Primary central nervous system lymphoma and glioblastoma differentiation based on conventional magnetic resonance imaging by high-throughput SIFT features},
+  author={Chen, Yinsheng and Li, Zeju and Wu, Guoqing and Yu, Jinhua and Wang, Yuanyuan and Lv, Xiaofei and Ju, Xue and Chen, Zhongping},
+  journal={International Journal of Neuroscience},
   year={2018},
-  doi={10.7507/1001-5515.201705061}
+  publisher={Taylor \& Francis},
+  doi={10.1080/00207454.2017.1408613}
 }</code></pre>
 ``` 

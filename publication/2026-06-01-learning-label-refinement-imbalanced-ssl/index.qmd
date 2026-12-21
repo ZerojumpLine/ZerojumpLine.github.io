@@ -7,6 +7,7 @@ author:
 - name: Saad Jbabdi
 date: '2026-06-01'
 categories:
+  - First or corresponding author
   - 2026
 slug: learning-label-refinement-imbalanced-ssl
 image: featured.png

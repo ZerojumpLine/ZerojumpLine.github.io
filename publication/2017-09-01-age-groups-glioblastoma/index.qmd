@@ -8,6 +8,7 @@ author:
 - name: Qi Zhang
 date: '2017-09-01'
 categories:
+  - First or corresponding author
   - 2017
 slug: age-groups-glioblastoma
 image: featured.png

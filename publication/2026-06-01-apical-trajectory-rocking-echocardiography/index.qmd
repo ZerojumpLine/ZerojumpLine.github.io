@@ -5,11 +5,13 @@ author:
 - name: Fangyan Tian
 - name: Qin Wang
 - name: Zeju Li
+  corresponding: true
 - name: Xianhong Shu
 - name: Yi Guo
 - name: Yuanyuan Wang
 date: '2026-06-01'
 categories:
+  - First or corresponding author
   - 2026
 slug: apical-trajectory-rocking-echocardiography
 image: featured.png

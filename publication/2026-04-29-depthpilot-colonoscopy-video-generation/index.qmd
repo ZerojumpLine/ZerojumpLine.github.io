@@ -15,6 +15,7 @@ author:
 - name: Shuo Li
 date: '2026-04-29'
 categories:
+  - First or corresponding author
   - 2026
 slug: depthpilot-colonoscopy-video-generation
 image: featured.png

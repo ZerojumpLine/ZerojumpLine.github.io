@@ -6,6 +6,7 @@ author:
 - name: Ben Glocker
 date: '2020-12-17'
 categories:
+  - First or corresponding author
   - highlights
   - 2020
 slug: overfitting-class-imbalance

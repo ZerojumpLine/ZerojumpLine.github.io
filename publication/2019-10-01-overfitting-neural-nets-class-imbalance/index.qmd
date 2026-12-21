@@ -6,6 +6,7 @@ author:
 - name: Ben Glocker
 date: '2019-10-01'
 categories:
+  - First or corresponding author
   - 2019
 slug: overfitting-neural-nets-class-imbalance
 image: featured.png

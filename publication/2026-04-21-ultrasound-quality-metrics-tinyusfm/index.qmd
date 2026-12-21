@@ -12,6 +12,7 @@ author:
 - name: Yuanyuan Wang
 date: '2026-04-21'
 categories:
+  - First or corresponding author
   - 2026
 slug: ultrasound-quality-metrics-tinyusfm
 image: featured.png

@@ -8,6 +8,7 @@ author:
 - name: Wei Cao
 date: '2017-12-01'
 categories:
+  - First or corresponding author
   - 2017
 slug: deep-learning-radiomics-idh1
 image: featured.png

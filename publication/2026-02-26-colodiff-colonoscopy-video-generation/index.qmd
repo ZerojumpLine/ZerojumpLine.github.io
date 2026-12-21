@@ -15,6 +15,7 @@ author:
 - name: Yi Guo
 date: '2026-02-26'
 categories:
+  - First or corresponding author
   - 2026
 slug: colodiff-colonoscopy-video-generation
 image: featured.png

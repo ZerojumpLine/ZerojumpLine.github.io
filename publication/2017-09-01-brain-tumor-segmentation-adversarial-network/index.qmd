@@ -6,6 +6,7 @@ author:
 - name: Jinhua Yu
 date: '2017-09-01'
 categories:
+  - First or corresponding author
   - 2017
 slug: brain-tumor-segmentation-adversarial-network
 image: featured.png

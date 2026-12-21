@@ -10,6 +10,7 @@ author:
 - name: Ying Mao
 date: '2017-10-01'
 categories:
+  - First or corresponding author
   - 2017
 slug: low-grade-glioma-segmentation
 image: featured.png

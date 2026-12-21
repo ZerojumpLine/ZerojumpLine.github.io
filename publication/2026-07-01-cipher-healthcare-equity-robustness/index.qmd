@@ -9,6 +9,7 @@ author:
 - name: Yuanyuan Wang
 date: '2026-07-01'
 categories:
+  - First or corresponding author
   - 2026
 slug: cipher-healthcare-equity-robustness
 image: featured.png

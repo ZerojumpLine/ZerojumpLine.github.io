@@ -8,6 +8,7 @@ author:
 - name: Yuanyuan Wang
 date: '2026-06-24'
 categories:
+  - First or corresponding author
   - 2026
 slug: brain-mri-anomaly-roi-rethink
 image: featured.png

@@ -8,6 +8,7 @@ author:
 - name: Ben Glocker
 date: '2023-06-27'
 categories:
+  - First or corresponding author
   - highlights
   - 2023
 slug: joint-optimization-segmentation

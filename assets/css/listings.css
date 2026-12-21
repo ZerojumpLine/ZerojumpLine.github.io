@@ -107,24 +107,60 @@
   text-align: right;
 }
 
-/* thumbnails: News on the left, Blog on the right */
+/* Blog and News share a layout. The category sidebar changes the available
+   width, so choose the number of columns from the list itself. */
+.quarto-listing-default:has(.thumbnail) { container: posts / inline-size; }
+.quarto-listing-default .quarto-post:has(.thumbnail) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "thumb" "meta" "body";
+  gap: 0.75rem 1.5rem;
+}
 .quarto-listing-default .quarto-post .thumbnail {
-  flex: none;
-  width: 15rem;
+  grid-area: thumb;
+  width: 100%;
   margin: 0;
+  overflow: hidden;
 }
-.quarto-listing-default .quarto-post.image-left:has(.thumbnail) {
-  grid-template-columns: 15rem minmax(0, 1fr) auto;
+.quarto-listing-default .quarto-post:has(.thumbnail) .body { grid-area: body; }
+.quarto-listing-default .quarto-post:has(.thumbnail) .metadata {
+  grid-area: meta;
+  min-width: 0;
+  max-width: none;
+  text-align: left;
 }
-.quarto-listing-default .quarto-post.image-left:has(.thumbnail) .thumbnail { grid-column: 1; grid-row: 1; }
-.quarto-listing-default .quarto-post.image-left:has(.thumbnail) .body { grid-column: 2; }
-.quarto-listing-default .quarto-post.image-left:has(.thumbnail) .metadata { grid-column: 3; }
-.quarto-listing-default .quarto-post.image-right:has(.thumbnail) {
-  grid-template-columns: 9rem minmax(0, 1fr) 15rem;
+
+@container posts (min-width: 520px) {
+  .quarto-listing-default .quarto-post:has(.thumbnail) {
+    --thumb: min(33cqi, 13rem);
+    grid-template-rows: auto 1fr;
+    row-gap: 0.4rem;
+  }
+  .quarto-listing-default .quarto-post.image-left:has(.thumbnail) {
+    grid-template-columns: var(--thumb) minmax(0, 1fr);
+    grid-template-areas: "thumb meta" "thumb body";
+  }
+  .quarto-listing-default .quarto-post.image-right:has(.thumbnail) {
+    grid-template-columns: minmax(0, 1fr) var(--thumb);
+    grid-template-areas: "meta thumb" "body thumb";
+  }
 }
-.quarto-listing-default .quarto-post.image-right:has(.thumbnail) .metadata { grid-column: 1; text-align: left; }
-.quarto-listing-default .quarto-post.image-right:has(.thumbnail) .body { grid-column: 2; }
-.quarto-listing-default .quarto-post.image-right:has(.thumbnail) .thumbnail { grid-column: 3; grid-row: 1; }
+
+@container posts (min-width: 870px) {
+  .quarto-listing-default .quarto-post:has(.thumbnail) {
+    --thumb: min(31cqi, 15rem);
+    grid-template-rows: auto;
+    column-gap: 2.5rem;
+  }
+  .quarto-listing-default .quarto-post.image-left:has(.thumbnail) {
+    grid-template-columns: var(--thumb) minmax(0, 1fr) 9rem;
+    grid-template-areas: "thumb body meta";
+  }
+  .quarto-listing-default .quarto-post.image-left:has(.thumbnail) .metadata { text-align: right; }
+  .quarto-listing-default .quarto-post.image-right:has(.thumbnail) {
+    grid-template-columns: 9rem minmax(0, 1fr) var(--thumb);
+    grid-template-areas: "meta body thumb";
+  }
+}
 
 /* no thumbnail (Publications): date + authors as a quiet line under the entry */
 .quarto-listing-default .quarto-post:not(:has(.thumbnail)) { grid-template-columns: minmax(0, 1fr); }
@@ -153,7 +189,6 @@
   border-radius: 0;
   transition: transform 0.6s cubic-bezier(.2, .7, .2, 1);
 }
-.quarto-listing-default .thumbnail { overflow: hidden; }
 .quarto-listing-default .quarto-post:hover .thumbnail-image { transform: scale(1.03); }
 
 .quarto-listing-default .listing-title {
@@ -197,47 +232,10 @@
 }
 .quarto-listing-default .metadata a { text-decoration: none; }
 
-/* mid widths (small laptops, iPad landscape): the date column moves above the
-   title so the title keeps the full text column */
-@media (max-width: 1199.98px) and (min-width: 768px) {
-  .quarto-listing-default .quarto-post.image-left:has(.thumbnail) {
-    grid-template-columns: 12rem minmax(0, 1fr);
-    grid-template-areas: "thumb meta" "thumb body";
-    grid-template-rows: auto 1fr;
-  }
-  .quarto-listing-default .quarto-post.image-right:has(.thumbnail) {
-    grid-template-columns: minmax(0, 1fr) 12rem;
-    grid-template-areas: "meta thumb" "body thumb";
-    grid-template-rows: auto 1fr;
-  }
-  /* same selectors as the desktop rules above, so these win */
-  .quarto-listing-default .quarto-post.image-left:has(.thumbnail) .thumbnail,
-  .quarto-listing-default .quarto-post.image-right:has(.thumbnail) .thumbnail { grid-area: thumb; width: 100%; }
-  .quarto-listing-default .quarto-post.image-left:has(.thumbnail) .body,
-  .quarto-listing-default .quarto-post.image-right:has(.thumbnail) .body { grid-area: body; }
-  .quarto-listing-default .quarto-post.image-left:has(.thumbnail) .metadata,
-  .quarto-listing-default .quarto-post.image-right:has(.thumbnail) .metadata {
-    grid-area: meta;
-    grid-area: meta;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    max-width: none;
-    margin-bottom: 0.4rem;
-    text-align: left;
-  }
-}
-
 @media (max-width: 767.98px) {
-  .quarto-listing-default .quarto-post,
-  .quarto-listing-default .quarto-post.image-left,
-  .quarto-listing-default .quarto-post.image-right {
-    grid-template-columns: 1fr;
-    row-gap: 0.75rem;
-  }
-  .quarto-listing-default .quarto-post > * { grid-column: 1 !important; grid-row: auto !important; }
-  .quarto-listing-default .quarto-post .metadata { order: -1; max-width: none; text-align: left; }
-  .quarto-listing-default .quarto-post .thumbnail { width: 100%; order: -2; }
+  .quarto-listing-default .quarto-post:not(:has(.thumbnail)) { row-gap: 0.75rem; }
+  .quarto-listing-default .quarto-post:not(:has(.thumbnail)) > * { grid-row: auto !important; }
+  .quarto-listing-default .quarto-post:not(:has(.thumbnail)) .metadata { order: -1; }
 }
 
 /* ---------- grid cards: Team, Teaching ---------- */
@@ -322,20 +320,47 @@ body.zl-pubs .quarto-listing-default .quarto-post.zl-year-start::before {
 body.zl-pubs .quarto-listing-default .quarto-post.zl-year-start:first-child::before { margin-top: 0; }
 body.zl-pubs .quarto-listing-default .quarto-post.zl-year-start .body { grid-row: 2; }
 body.zl-pubs .quarto-listing-default .quarto-post.zl-year-start .metadata { grid-row: 3; }
-body.zl-pubs #quarto-margin-sidebar .category { text-transform: capitalize; }
+body.zl-pubs #quarto-margin-sidebar .category::first-letter { text-transform: uppercase; }
+body.zl-pubs .zl-pub-filter { font-size: 16px; }
+body.zl-pubs .zl-pub-archive {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body.zl-pubs .zl-pub-archive > summary {
+  padding: 1.25rem 0;
+  color: var(--zl-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+body.zl-pubs #quarto-margin-sidebar .zl-pub-archive > summary {
+  padding: 0.3rem 0 0.3rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+body.zl-pubs .zl-pub-archive > summary:hover { color: var(--zl-ink); }
+body.zl-pubs .zl-pub-archive > .quarto-post.zl-year-start:nth-child(2) {
+  padding-top: 0;
+}
 /* the year is already the section heading */
 body.zl-pubs .listing-category.zl-year-tag { display: none; }
 /* highlighted papers: filled terracotta tag, listed first in the tag row */
 body.zl-pubs .listing-category.zl-highlight-tag {
   order: -1;
-  font-size: 0;                 /* replace the text "highlights" with "Highlight" */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   color: var(--zl-bg);
   background: var(--zl-accent);
   border-color: var(--zl-accent);
 }
 body.zl-pubs .listing-category.zl-highlight-tag::before {
-  content: "★ Highlight";
-  font-size: 0.68rem;
+  content: "";
+  width: 0.95em;
+  height: 0.95em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 35%, 100% 36%, 70% 59%, 81% 96%, 50% 74%, 19% 96%, 30% 59%, 0 36%, 38% 35%);
 }
 body.zl-pubs .listing-category.zl-highlight-tag:hover { opacity: 0.85; color: var(--zl-bg); }
 

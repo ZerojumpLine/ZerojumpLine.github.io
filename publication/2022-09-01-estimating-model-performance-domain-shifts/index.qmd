@@ -8,6 +8,7 @@ author:
 - name: Ben Glocker
 date: '2022-09-01'
 categories:
+  - First or corresponding author
   - highlights
   - 2022
 slug: estimating-model-performance-domain-shifts

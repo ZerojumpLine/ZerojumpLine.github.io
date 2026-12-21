@@ -9,6 +9,7 @@ author:
 - name: Zhuowei Qiao
 date: '2019-12-01'
 categories:
+  - First or corresponding author
   - highlights
   - 2019
 slug: deepvolume-brain-mri

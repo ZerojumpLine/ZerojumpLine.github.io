@@ -8,6 +8,10 @@ title-block-banner: true
 # Default fields for citation
 citation: false
 
+# Use the same category as the publication listing to style the paper byline.
+filters:
+  - ../_partials/publication-author.lua
+
 # Wrap overflow code
 format: 
   html: 
