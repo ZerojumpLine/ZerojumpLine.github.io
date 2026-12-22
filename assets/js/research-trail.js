@@ -5,6 +5,12 @@
 function createFlight(image, makeCanvas, views = {}) {
   const tau = Math.PI * 2;
   const { sin, cos } = Math;
+  // The page uses upright Petrona. Request its variable italic face before
+  // the first canvas caption, which would otherwise trigger the download.
+  const captionFace = 'italic 600 21px "Petrona"';
+  let usePetrona;
+  document.fonts?.load(captionFace, "Estimated").catch(() => { usePetrona = false; });
+
   const clamp = x => Math.max(0, Math.min(1, x));
   const mix = (a, b, u) => a + (b - a) * u;
   function ease(p, a, b) {
@@ -269,12 +275,18 @@ function createFlight(image, makeCanvas, views = {}) {
 
     // Keep captions at reading size as the map zooms underneath them.
     function write(text, x, y, color, align = "center", size = smallType ? 15 : 18, weight = 500) {
+      // Stick with one face if the visitor scrolls faster than the font loads.
+      usePetrona ??= document.fonts?.check(captionFace, "Estimated") ?? false;
       ctx.save();
-      ctx.font = `italic ${weight} ${size/z}px "Petrona", Georgia, serif`;
+      ctx.translate(x, y);
+      ctx.scale(1/z, 1/z);
+      ctx.font = usePetrona
+        ? `italic ${weight} ${size}px "Petrona", Georgia, serif`
+        : `italic ${size}px Georgia, serif`;
       ctx.textAlign = align;
       ctx.textBaseline = "middle";
       ctx.fillStyle = color;
-      ctx.fillText(text, x, y);
+      ctx.fillText(text, 0, 0);
       ctx.restore();
     }
     function caption(text, color) {
