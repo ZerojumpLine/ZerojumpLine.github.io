@@ -378,6 +378,7 @@ body.zl-home main.content .zl-scene .zl-copy h2:not(#toc-title):not(.quarto-appe
   .zl-home main .zl-copy :is(.zl-links, .zl-read) { margin-top: 0.85rem; }
 }
 @media (max-height: 630px) and (max-width: 729px) {
+  .is-ready .zl-scenes { grid-template-rows: minmax(max(164px, 24svh), 1fr) auto; }
   .zl-scene:not(.zl-cover) .zl-lead { line-height: 1.35; }
   body.zl-home main.content .zl-scene .zl-copy h2:not(#toc-title):not(.quarto-appendix-heading) {
     margin-block: 0.5rem;

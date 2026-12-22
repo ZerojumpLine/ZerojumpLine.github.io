@@ -39,14 +39,14 @@ function createFlight(image, makeCanvas, views = {}) {
   const day = tint("#272628");
   let night;
 
-  // The path of the lens: over the western hills, up the river to the survey
-  // site, along the fibre, then out to the east. The last leg closes the loop.
+  // Start offshore, then follow the river and the fibre. The last leg
+  // brings the balloon back to the same patch of water on replay.
   const legs = [
-    [[330,520], [400,560], [470,650], [560,640]],
-    [[560,640], [610,690], [760,600], [757,486]],
+    [[189,882], [337,906], [452,764], [560,640]],
+    [[560,640], [628,562], [682,495], [757,486]],
     [[757,486], [790,482], [830,474], [865,470]],
     [[865,470], [980,440], [1120,470], [1210,500]],
-    [[1210,500], [1180,900], [500,900], [330,520]]
+    [[1210,500], [1340,866], [569,1020], [189,882]]
   ];
   function lensAt(p) {
     if (p < 1) return cubic(legs[0], ease(p, 0, 0.42));
@@ -102,7 +102,7 @@ function createFlight(image, makeCanvas, views = {}) {
   ];
 
   // A smooth confidence field over the hills that the lens crosses first.
-  const field = { x: 60, y: 260, w: 700, h: 600 };
+  const field = { x: 180, y: 300, w: 740, h: 650 };
   function confidence(x, y) {
     const dip = (a, b, r) => Math.exp(-((x-a)**2 + (y-b)**2) / (r*r));
     return clamp(0.8 + 0.1*sin(x*0.021 + 1.7*sin(y*0.013)) + 0.08*cos(y*0.027 - x*0.009)
@@ -111,13 +111,13 @@ function createFlight(image, makeCanvas, views = {}) {
   function confidenceMap() {
     const c = makeCanvas(field.w, field.h), g = c.getContext("2d");
     const map = g.createImageData(field.w, field.h);
-    const stops = [[0.2,[190,72,28]], [0.5,[233,158,96]], [0.68,[236,220,176]], [0.84,[92,166,158]], [1,[20,104,102]]];
+    const stops = [[0.2,[186,95,53]], [0.5,[224,165,117]], [0.68,[238,222,188]], [0.84,[140,184,171]], [1,[57,128,123]]];
     for (let y = 0, i = 0; y < field.h; y++) for (let x = 0; x < field.w; x++, i += 4) {
       const v = confidence(x + field.x, y + field.y);
       let k = 1;
       while (k < 4 && v > stops[k][0]) k++;
       const f = clamp((v - stops[k-1][0]) / (stops[k][0] - stops[k-1][0]));
-      const contour = Math.abs((v*12.5) % 1 - 0.5) > 0.465 ? 0.76 : 1;
+      const contour = 1 - 0.21*ease(Math.abs((v*10) % 1 - 0.5), 0.45, 0.5);
       for (let j = 0; j < 3; j++) map.data[i+j] = mix(stops[k-1][1][j], stops[k][1][j], f) * contour;
       map.data[i+3] = 255;
     }
@@ -126,16 +126,16 @@ function createFlight(image, makeCanvas, views = {}) {
   }
   const heat = confidenceMap();
 
-  // Expert labels: 12 of these 16 agree with the model, so the measured mark
-  // on the dial (12/16) follows from what is shown. Errors sit in doubtful areas.
-  const labels = Array.from({length: 16}, (_, i) => {
-    const r = 108 * Math.sqrt((i + 0.6) / 16), a = i * 2.39996;
-    return { x: 560 + r*cos(a), y: 640 + r*sin(a), order: (i * 7) % 16 };
+  // An illustrative sample. Make the estimate from the field before
+  // adding the expert labels, with disagreements in the uncertain areas.
+  const labels = Array.from({length: 10}, (_, i) => {
+    const r = 88 * Math.sqrt((i + 0.6) / 10), a = i * 2.39996;
+    return { x: 560 + r*cos(a), y: 640 + r*sin(a), order: (i * 7) % 10 };
   });
+  const estimated = labels.reduce((sum,d) => sum + confidence(d.x,d.y), 0) / labels.length;
   [...labels].sort((a,b) => confidence(a.x,a.y) - confidence(b.x,b.y))
-    .forEach((d, i) => { d.right = i > 3; });
+    .forEach((d, i) => { d.right = i >= 3; });
   const measured = labels.filter(d => d.right).length / labels.length;
-  const estimated = measured + 0.03;
 
   function draw(ctx, w, h, p, seconds, dark, stacked) {
     p = Math.max(0, Math.min(4, p));
@@ -143,23 +143,35 @@ function createFlight(image, makeCanvas, views = {}) {
     const ink = dark ? "#f4e8d2" : "#332f2b";
     const copper = dark ? "#ff9b60" : "#b44418";
     const teal = dark ? "#91d7cf" : "#116765";
-    const scale = Math.min(w * (stacked ? 0.96 : 0.558) / 1536, h * 0.94 / 1024);
     const [cx, cy, zoom] = interpolate(camera, p);
+    // On shallow stages, reserve room above the lens for the balloon
+    // and below it for two lines of type. Keep the wide island view intact.
+    const closeup = ease(zoom, 1, 2.35);
+    const compact = 1 - ease(h, 175, 300);
+    const mapHeight = h * mix(0.94, 0.72 - compact*0.12, closeup);
+    const scale = Math.min(w * (stacked ? 0.96 : 0.558) / 1536, mapHeight / 1024);
     const z = scale * zoom;
-    const [px,py] = [w * (stacked ? 0.5 : 0.72), h * 0.505];
+    // Match the wider copy column on landscape phones.
+    const inset = stacked ? 0 : Math.max(w <= 920 ? 0.04 : 0, 0.10*(1-ease(h,255,365)));
+    const px = w * (stacked ? 0.5 : 0.72 + inset/2);
+    const py = h*0.505 - 9*compact*closeup;
     const radius = 57 / Math.pow(zoom, 0.79);
     const phase = seconds*tau/24;
     const vanish = 1 - ease(p, 3.1, 3.6);
-    // Before the visitor starts, the lens wanders over the hills.
-    const wander = 1 - ease(p, 0, 0.2) + ease(p, 3.8, 4);
-    let [lx, ly] = lensAt(p);
-    lx += wander * (52*sin(phase*2) + 14*sin(phase*5));
-    ly += wander * (-34 + 34*cos(phase*3));
-    const lens = 190 / Math.pow(zoom, 0.44);
-    const widen = p < 3 ? ease(p, 2.75, 2.97) : 0;
-    const showing = p < 3 ? 1 - ease(p, 2.86, 2.97) : ease(p, 3.5, 3.92);
-    const [bx, by] = [lx, ly - lens*1.2 - radius*2.26];
+    // The opening is just the ink landscape. The lens unfolds as the
+    // balloon reaches land, then dissolves into the network on the way out.
+    const offshore = 1 - ease(p, 0, 0.28) + ease(p, 3.65, 4);
+    const [lx, ly] = lensAt(p);
+    const open = ease(p, 0.16, 0.39) * (1 - ease(p, 3.1, 3.8));
+    const lens = (stacked ? 188 : 172) / Math.pow(zoom, 0.44);
+    const widen = ease(p, 2.75, 2.97);
+    const showing = open * (1 - ease(p, 2.76, 2.91));
+    const bx = lx + offshore*14*sin(phase*2);
+    const lift = mix(radius*3.96, lens*1.17 + radius*2.26, open);
+    const by = ly - lift - offshore*7*sin(phase*4);
     const lineWidth = Math.max(1.1, 1.25 / z);
+    const smallType = stacked || h < 320;
+    const captionY = ly + lens + (smallType ? 19 : 28)/z;
     function line(path, color, width, opacity = 1, dash = []) {
       ctx.save();
       ctx.globalAlpha *= opacity;
@@ -204,12 +216,17 @@ function createFlight(image, makeCanvas, views = {}) {
     ctx.fillRect(0, 0, w, h);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.save();
-    ctx.translate(px,py);
-    ctx.scale(z,z);
-    ctx.translate(-cx,-cy);
+    function enterMap() {
+      ctx.save();
+      ctx.translate(px,py);
+      ctx.scale(z,z);
+      ctx.translate(-cx,-cy);
+    }
+    enterMap();
     if (dark && !night) night = tint("#b5b7bd");
+    ctx.globalAlpha = 1 - 0.23*closeup;
     ctx.drawImage(dark ? night : day, 0, 0);
+    ctx.globalAlpha = 1;
 
     // Drifting mist and thin glints on the water give the survey a sense of scale.
     for (const [x,y,rx,ry] of [[328,437,380,90],[887,320,460,95],[1111,571,360,77],[610,705,300,46],[338,760,300,48]]) {
@@ -223,6 +240,15 @@ function createFlight(image, makeCanvas, views = {}) {
       oval(x,y,l,0.7,ink,0.11);
     }
 
+    if (offshore) {
+      haze(bx, ly, radius*1.28, radius*0.37, ink, offshore*0.29);
+      for (let i = 0; i < 3; i++) {
+        const r = (phase*0.75/Math.PI + i/3) % 1;
+        const ripple = new Path2D();
+        ripple.ellipse(bx, ly, radius*(0.66 + r*1.8), radius*(0.1 + r*0.25), 0, 0, tau);
+        line(ripple, ink, 0.75/z, offshore*0.29*sin(r*Math.PI));
+      }
+    }
     // The course flown so far.
     ctx.save();
     ctx.globalAlpha = vanish * (1 - ease(p, 2.75, 2.95));
@@ -230,24 +256,31 @@ function createFlight(image, makeCanvas, views = {}) {
       if (p <= start) continue;
       const course = curve(legs[k], ease(p, start, end));
       line(course, paper, lineWidth*2, 0.7);
-      line(course, copper, lineWidth, 1, [lineWidth*2, lineWidth*3]);
+      line(course, copper, lineWidth*0.88, 0.8, [lineWidth*2, lineWidth*3.5]);
     }
     ctx.restore();
+    ctx.restore();
+    // Mist belongs to the landscape. Leave the annotations in clear air.
+    const edge = 0.06 + 0.11*closeup;
+    mist(ctx.createLinearGradient(0,0,0,h),[[0,"ff"],[edge,"00"],[1-edge,"00"],[1,"ff"]]);
+    enterMap();
     if (showing > 0) drawLens();
     if (p > 2.75 && vanish > 0) drawNetwork();
 
-    function write(text, x, y, color, align = "center", size = 16) {
-      const px = (stacked ? size*0.8 : size) / z;
+    // Keep captions at reading size as the map zooms underneath them.
+    function write(text, x, y, color, align = "center") {
+      const size = (smallType ? 15 : 18) / z;
       ctx.save();
-      ctx.font = `600 ${px}px "Red Hat Text", sans-serif`;
+      ctx.font = `italic 500 ${size}px "Petrona", Georgia, serif`;
       ctx.textAlign = align;
       ctx.textBaseline = "middle";
-      ctx.lineWidth = px*0.34;
-      ctx.strokeStyle = paper;
-      ctx.strokeText(text, x, y);
       ctx.fillStyle = color;
       ctx.fillText(text, x, y);
       ctx.restore();
+    }
+    function caption(text, color) {
+      haze(lx, captionY, 148/z, 34/z, paper, 0.97);
+      write(text, lx, captionY, color);
     }
     function faded(alpha, paintIt) {
       if (alpha <= 0) return;
@@ -256,24 +289,10 @@ function createFlight(image, makeCanvas, views = {}) {
       paintIt();
       ctx.restore();
     }
-    function tick(x, y, s, color, amount = 1) {
-      const path = new Path2D();
-      path.moveTo(x - s, y);
-      path.lineTo(x - s*0.25, y + s*0.7);
-      path.lineTo(x + s, y - s*0.75);
-      line(path, color, s*0.42, amount);
-    }
-    function cross(x, y, s, color) {
-      const path = new Path2D();
-      path.moveTo(x-s, y-s); path.lineTo(x+s, y+s);
-      path.moveTo(x+s, y-s); path.lineTo(x-s, y+s);
-      line(path, color, s*0.5);
-    }
-
     function drawLens() {
       // While the glass opens it stays centred on the corrected site, and the
       // section fades before its edges could show.
-      const R = lens + widen * 1150;
+      const R = lens*mix(0.12, 1, open) + widen*1150;
       const [gx, gy] = widen ? legs[2][3] : [lx, ly];
       const rim = new Path2D();
       rim.arc(gx, gy, R, 0, tau);
@@ -281,103 +300,105 @@ function createFlight(image, makeCanvas, views = {}) {
       view.arc(gx, gy, Math.min(R, 118), 0, tau);
       const mri = views.mri && views.mri.naturalWidth ? views.mri : null;
       const em = views.em && views.em.naturalWidth ? views.em : null;
-      const scan = ease(p, 1.12, 1.34) * (1 - ease(p, 2.02, 2.14));
-      const micro = p < 3 ? ease(p, 2.02, 2.14) : 0;
+      const scan = ease(p, 1.12, 1.34);
+      const micro = ease(p, 2.02, 2.14);
 
       ctx.save();
       ctx.globalAlpha *= showing;
-      // Two lines of light from the basket to the glass.
-      if (!widen) {
+      // A little light between basket and glass, with a fine brass rim.
+      const still = 1 - ease(p, 2.73, 2.79);
+      faded(still, () => {
+        haze(lx, ly, R*2.1, R*2.1, paper, 0.58);
         const beam = new Path2D();
         beam.moveTo(lx, by + radius*2.2);
-        beam.lineTo(lx - R*0.72, ly - R*0.69);
-        beam.lineTo(lx + R*0.72, ly - R*0.69);
+        beam.lineTo(lx - R*0.46, ly - R*0.88);
+        beam.lineTo(lx + R*0.46, ly - R*0.88);
         beam.closePath();
-        ctx.save();
-        ctx.globalAlpha *= 0.34;
-        ctx.fillStyle = dark ? "#ffbc7a" : "#f3a765";
+        ctx.fillStyle = dark ? "#ffbc7a29" : "#db98642b";
         ctx.fill(beam);
-        ctx.restore();
-        haze(lx + R*0.05, ly + R*0.12, R*1.22, R*1.18, "#191717", dark ? 0.6 : 0.3);
-      }
+        haze(lx, ly + R*0.12, R*1.16, R*1.14, "#231e1b", 0.28);
+      });
       ctx.save();
-      ctx.globalAlpha *= 1 - ease(p, 2.75, 2.81) * (p < 3 ? 1 : 0);
+      ctx.globalAlpha *= 1 - ease(p, 2.75, 2.81);
       ctx.clip(widen ? view : rim);
       ctx.fillStyle = paper;
       ctx.fillRect(gx-R, gy-R, R*2, R*2);
-      if (scan < 1 && micro < 1) {
+      if (scan < 1) {
         ctx.drawImage(heat, field.x, field.y);
-        if (dark) { ctx.fillStyle = "#14141466"; ctx.fillRect(field.x, field.y, field.w, field.h); }
+        if (dark) { ctx.fillStyle = "#14141445"; ctx.fillRect(field.x, field.y, field.w, field.h); }
         ctx.save();
-        ctx.globalAlpha *= 0.82;
+        ctx.globalAlpha *= 0.69;
         ctx.drawImage(day, 0, 0);
         ctx.restore();
       }
-      faded(p < 1.2 ? 1 - ease(p, 1, 1.12) : 0, drawLabels);
-      faded(scan, () => drawScan(mri));
+      faded(1 - ease(p, 1, 1.12), drawLabels);
+      if (micro < 1) faded(scan, () => drawScan(mri));
       faded(micro, () => drawCells(em, gx, gy));
-      if (!widen) {
+      faded(still, () => {
         const glass = ctx.createRadialGradient(lx, ly, R*0.8, lx, ly, R);
-        glass.addColorStop(0, "#1b120c00");
-        glass.addColorStop(1, "#1b120c66");
+        glass.addColorStop(0, paper + "00");
+        glass.addColorStop(0.72, paper + "12");
+        glass.addColorStop(1, paper + "9e");
         ctx.fillStyle = glass;
         ctx.fillRect(lx-R, ly-R, R*2, R*2);
-      }
+      });
       ctx.restore();
-      line(rim, paper, lineWidth*5.5);
-      line(rim, copper, lineWidth*2.2);
-      if (p < 1.2) faded(1 - ease(p, 1, 1.12), drawDial);
+      const rimInk = dark ? "#f0bb88" : "#99562f";
+      line(rim, paper, 3.4/z, 0.83);
+      line(rim, rimInk, 1.1/z, 0.92);
+      if (p < 1.12) faded(1 - ease(p, 1, 1.12), drawComparison);
       if (p > 1.3 && p < 2.1) drawScanNote();
       if (p > 2.13 && p < 2.85) drawCellNote();
       ctx.restore();
     }
 
-    // 1. The estimate comes first; labels arrive later and land close to it.
+    // 1. The estimate precedes the labels. Compare both marks on one scale.
     function drawLabels() {
       for (const d of labels) {
-        const a = ease(p, 0.60 + d.order*0.011, 0.66 + d.order*0.011);
+        const a = ease(p, 0.60 + d.order*0.016, 0.66 + d.order*0.016);
         if (!a) continue;
-        const y = d.y - (1-a)*16;
-        ctx.save();
-        ctx.globalAlpha *= a;
-        oval(d.x, y, 8.4, 8.4, "#fffaf0");
-        if (d.right) tick(d.x, y, 4.2, "#116765");
-        else cross(d.x, y, 3.2, "#b44418");
-        ctx.restore();
+        const r = (stacked ? 2.75 : 3.6) / z;
+        const y = d.y - (1-a)*8;
+        faded(a, () => {
+          if (d.right) {
+            oval(d.x, y, r+1/z, r+1/z, "#fff7e9");
+            oval(d.x, y, r, r, "#195c58");
+          } else {
+            const cross = new Path2D();
+            cross.moveTo(d.x-r, y-r); cross.lineTo(d.x+r, y+r);
+            cross.moveTo(d.x+r, y-r); cross.lineTo(d.x-r, y+r);
+            line(cross, "#fff7e9", 3.8/z);
+            line(cross, "#9d401a", 1.8/z);
+          }
+        });
       }
     }
-    function drawDial() {
-      const from = Math.PI*0.88, sweep = -Math.PI*0.76, r = lens*1.13;
-      const arc = (f, r0 = r) => {
-        const path = new Path2D();
-        path.arc(lx, ly, r0, from, from + sweep*f, true);
-        return path;
-      };
-      const mark = (f, color, text, out) => {
-        const a = from + sweep*f, [c, d] = [cos(a), sin(a)];
-        const path = new Path2D();
-        path.moveTo(lx + c*r*0.965, ly + d*r*0.965);
-        path.lineTo(lx + c*r*(1.03+out), ly + d*r*(1.03+out));
-        line(path, paper, lineWidth*5);
-        line(path, color, lineWidth*2.2);
-        write(text, lx + c*r*(1.06+out), ly + d*r*(1.06+out) + 7/z, color, "left");
-      };
-      faded(ease(p, 0.36, 0.44), () => {
-        line(arc(1), paper, lineWidth*8);
-        line(arc(1), ink, lineWidth*3, 0.24);
-      });
-      const e = ease(p, 0.42, 0.56), m = ease(p, 0.80, 0.94);
-      if (e) {
-        line(arc(estimated*e), copper, lineWidth*3.4);
-        mark(estimated*e, copper, "Estimated", 0);
+    function drawComparison() {
+      const row = (smallType ? 19 : 24)/z;
+      const width = Math.max(76/z, Math.min(lens*1.18, 160/z));
+      const x = lx + (smallType ? 40 : 48)/z - width/2;
+      const estimate = ease(p, 0.42, 0.56), measure = ease(p, 0.80, 0.94);
+      haze(lx, captionY+row/2, width + 100/z, row*2.8, paper, estimate);
+      function mark(text, baseline, value, color, amount) {
+        faded(amount, () => {
+          write(text, x - 12/z, baseline, ink, "right");
+          const rule = new Path2D();
+          rule.moveTo(x, baseline);
+          rule.lineTo(x+width, baseline);
+          line(rule, ink, 1/z, 0.28);
+          const end = x + width*value*amount;
+          const bar = new Path2D();
+          bar.moveTo(x, baseline);
+          bar.lineTo(end, baseline);
+          line(bar, color, 1.65/z);
+          oval(end, baseline, 3.2/z, 3.2/z, color);
+        });
       }
-      if (m) {
-        line(arc(measured*m, r*1.035), teal, lineWidth*3.4);
-        mark(measured*m, teal, "Measured", 0.13);
-      }
+      mark("Estimated", captionY, estimated, copper, estimate);
+      mark("Measured", captionY+row, measured, teal, measure);
     }
 
-    // 2. Mark a suspicious area, move in for a second look, then confirm it.
+    // 2. Mark a suspicious area and inspect it again at higher magnification.
     function drawScan(mri) {
       ctx.fillStyle = "#070707";
       ctx.fillRect(lx-lens, ly-lens, lens*2, lens*2);
@@ -388,45 +409,48 @@ function createFlight(image, makeCanvas, views = {}) {
       const [ox, oy] = [lx - u*near, ly - v*near];
       ctx.drawImage(mri, ox - s/2, oy - s/2, s, s);
       const [ax, ay] = [ox + u, oy + v];
-      const first = ease(p, 1.38, 1.47), second = ease(p, 1.66, 1.82), sure = ease(p, 1.8, 1.86);
-      const fit = (1 + 0.55*(1-first)) * mix(1, 0.9, second);
+      const first = ease(p, 1.38, 1.49), second = ease(p, 1.66, 1.82);
+      const fit = (1 + 0.4*(1-first)) * mix(1, 0.9, second);
       const [bw, bh] = [s*0.045*fit, s*0.098*fit];
-      if (first) faded(first, () => {
+      // Leave the tissue visible between the corners. Close the frame as
+      // the second pass finishes, without implying a confirmed diagnosis.
+      faded(first, () => {
         const frame = new Path2D();
-        frame.rect(ax-bw, ay-bh, bw*2, bh*2);
-        line(frame, sure > 0.5 ? "#7fe0d2" : "#ff9552", lineWidth*2.2, 1, sure > 0.5 ? [] : [lineWidth*4, lineWidth*3]);
+        const reach = mix(0.57, 1, second);
+        for (const i of [-1,1]) for (const j of [-1,1]) {
+          const x = ax + i*bw, y = ay + j*bh;
+          frame.moveTo(x-i*bw*reach, y);
+          frame.lineTo(x, y);
+          frame.lineTo(x, y-j*bh*reach);
+        }
+        line(frame, "#171818", 3.6/z, 0.72);
+        line(frame, "#ffbc82", 1.8/z);
+        line(frame, "#9de6d7", 1.8/z, second);
       });
       if (second > 0 && second < 1) {
         const y = ay - bh + bh*2*second;
-        ctx.fillStyle = "#ff955240";
-        ctx.fillRect(ax-bw, ay-bh, bw*2, bh*2*second);
         const beam = new Path2D();
-        beam.moveTo(ax-bw*1.3, y); beam.lineTo(ax+bw*1.3, y);
-        line(beam, "#ff9552", lineWidth*2);
-      }
-      if (sure) {
-        const k = Math.max(5, bw*0.3);
-        oval(ax+bw, ay-bh, k*1.6*sure, k*1.6*sure, "#116765");
-        tick(ax+bw, ay-bh, k*0.8, "#ffffff", sure);
+        beam.moveTo(ax-bw, y);
+        beam.lineTo(ax+bw, y);
+        line(beam, "#ffe9c6", 1.5/z, sin(second*Math.PI));
       }
     }
     function drawScanNote() {
-      const y = ly + lens*1.17;
-      faded(ease(p,1.4,1.46) * (1-ease(p,1.5,1.56)), () => write("Suspicious area", lx, y, copper));
-      faded(ease(p,1.6,1.66) * (1-ease(p,1.8,1.83)), () => write("Second look", lx, y, copper));
-      faded(ease(p,1.84,1.9) * (1-ease(p,2,2.05)), () => write("Confirmed", lx, y, teal));
+      faded(ease(p,1.38,1.46) * (1-ease(p,1.5,1.56)), () => caption("Suspicious area", copper));
+      faded(ease(p,1.56,1.64) * (1-ease(p,1.8,1.85)), () => caption("Second look", copper));
+      faded(ease(p,1.85,1.92) * (1-ease(p,2,2.05)), () => caption("Region rechecked", teal));
     }
 
     // 3. One traced object, a membrane inside it, and so two cells.
     function drawCells(em, gx, gy) {
       const spread = ease(p, 2.12, 2.24), found = ease(p, 2.36, 2.46);
-      const arrows = ease(p, 2.43, 2.48), parted = ease(p, 2.54, 2.63);
+      const parted = ease(p, 2.52, 2.63);
       ctx.save();
       ctx.translate(gx, gy);
       ctx.scale(0.705, 0.705);
       ctx.translate(-240, -232);
       if (em) ctx.drawImage(em, 0, 0, 467, 470);
-      const unit = lineWidth / 0.705;
+      const unit = 1 / (z*0.705);
       const trace = (points, closed) => {
         const path = new Path2D();
         points.forEach((q, i) => i ? path.lineTo(...q) : path.moveTo(...q));
@@ -439,9 +463,9 @@ function createFlight(image, makeCanvas, views = {}) {
       ctx.beginPath();
       ctx.arc(240, 150, 340*spread, 0, tau);
       ctx.clip();
-      for (const [shape, color, amount] of [[upper,"#12a39b",1], [lower,"#12a39b",1-parted], [lower,"#f08a24",parted]]) {
+      for (const [shape, color, amount] of [[upper,"#278e82",1], [lower,"#278e82",1-parted], [lower,"#d98847",parted]]) {
         if (!amount) continue;
-        ctx.globalAlpha = opacity * 0.25 * amount;
+        ctx.globalAlpha = opacity * 0.32 * amount;
         ctx.fillStyle = color;
         ctx.fill(shape);
       }
@@ -449,33 +473,27 @@ function createFlight(image, makeCanvas, views = {}) {
       // The outline of the object as it was segmented, open at the seam.
       const rim = [cells[0].slice(0,15), cells[0].slice(20), cells[1].slice(0,14), cells[1].slice(19)];
       rim.forEach((part, i) => {
-        line(trace(part), "#0e8f89", unit*2.2, spread);
-        if (i > 1) line(trace(part), "#d8690f", unit*2.2, parted);
+        const edge = trace(part);
+        line(edge, "#12645e", unit*1.55, spread);
+        if (i > 1) line(edge, "#aa5427", unit*1.55, parted);
       });
       if (found) {
         const n = seam.length - 1, reach = found*n, k = Math.min(n-1, Math.floor(reach));
         const tip = seam[k].map((v, j) => mix(v, seam[k+1][j], reach-k));
         const path = trace([...seam.slice(0, k+1), tip]);
-        line(path, "#ffffff", unit*5.4);
-        line(path, "#d8480f", unit*2.8);
-      }
-      if (arrows) for (const [x, from, to] of [[247,166,222], [250,306,250]]) {
-        const s = Math.sign(to-from), y = from - s*14*(1-arrows);
-        const arrow = trace([[x-3.5,y],[x-3.5,to-s*22],[x-12,to-s*22],[x,to],[x+12,to-s*22],[x+3.5,to-s*22],[x+3.5,y]], true);
-        line(arrow, "#ffffff", unit*3.4, arrows);
-        ctx.save();
-        ctx.globalAlpha *= arrows;
-        ctx.fillStyle = "#e07a1c";
-        ctx.fill(arrow);
-        ctx.restore();
+        line(path, "#4f2b1c", unit*3.6, 0.72);
+        line(path, "#ffe5ab", unit*1.9);
+        // A single point leads the eye along the membrane.
+        const light = sin(found*Math.PI);
+        haze(...tip, unit*14, unit*14, "#ffba77", light*0.7);
+        oval(...tip, unit*3.2, unit*3.2, "#fff3d9", light);
       }
       ctx.restore();
     }
     function drawCellNote() {
-      const y = ly + lens*1.17;
-      faded(ease(p,2.22,2.27) * (1-ease(p,2.34,2.38)), () => write("One cell?", lx, y, teal));
-      faded(ease(p,2.40,2.45) * (1-ease(p,2.54,2.57)), () => write("A membrane inside", lx, y, copper));
-      faded(ease(p,2.60,2.64) * (1-ease(p,2.75,2.8)), () => write("Two cells", lx, y, teal));
+      faded(ease(p,2.19,2.24) * (1-ease(p,2.33,2.37)), () => caption("One cell?", teal));
+      faded(ease(p,2.37,2.42) * (1-ease(p,2.51,2.56)), () => caption("A dividing membrane", copper));
+      faded(ease(p,2.56,2.62) * (1-ease(p,2.73,2.77)), () => caption("Two cells", teal));
     }
 
     // 4. The glass opens over the whole island and the network lights up.
@@ -485,18 +503,19 @@ function createFlight(image, makeCanvas, views = {}) {
       const all = [[2.76,2.82,trunk], ...fibres].filter(([a]) => p > a);
       for (const [a, b, points] of all) {
         const path = curve(points, ease(p,a,b));
-        line(path, dark ? "#46b8ad" : "#2aa69b", lineWidth*9, 0.17);
-        line(path, paper, lineWidth*3.6, 0.88);
-        line(path, teal, lineWidth*1.7);
+        line(path, paper, lineWidth*2.9, 0.8);
+        line(path, teal, lineWidth*1.2, 0.94);
       }
-      for (const [a, b, points] of all) node(...cubic(points, ease(p,a,b)), lineWidth*3, teal);
-      node(757, 486, lineWidth*4, teal);
+      for (const [a, b, points] of all) node(...cubic(points, ease(p,a,b)), lineWidth*2.4, teal);
+      node(757, 486, lineWidth*3.2, teal);
       const lit = ease(p, 2.95, 3);
       all.forEach(([,,points], i) => {
-        const f = (seconds*0.22 + i*0.37) % 1;
-        const [x, y] = cubic(points, f), a = lit * sin(f*Math.PI);
-        haze(x, y, lineWidth*17, lineWidth*17, "#ff8a3c", a*0.8);
-        oval(x, y, lineWidth*2.8, lineWidth*2.8, copper, a);
+        const t = (seconds*0.09 + i*0.37) % 1;
+        if (t >= 0.32 || !lit) return;
+        const f = t/0.32, a = lit * sin(f*Math.PI);
+        const [x, y] = cubic(points, f);
+        haze(x, y, lineWidth*11, lineWidth*11, "#ed9a58", a*0.65);
+        oval(x, y, lineWidth*2, lineWidth*2, copper, a);
       });
       ctx.restore();
     }
@@ -585,10 +604,8 @@ function createFlight(image, makeCanvas, views = {}) {
       ctx.fillRect(0,0,w,h);
     }
     if (!stacked) {
-      mist(ctx.createLinearGradient(0,0,w,0),[[0,"ff"],[0.35,"ff"],[0.407,"ec"],[0.459,"7d"],[0.526,"00"]]);
+      mist(ctx.createLinearGradient(inset*w,0,(1+inset)*w,0),[[0,"ff"],[0.35,"ff"],[0.407,"ec"],[0.459,"7d"],[0.526,"00"]]);
     }
-    const edge = 0.06 + 0.11*ease(zoom,1,2.35);
-    mist(ctx.createLinearGradient(0,0,0,h),[[0,"ff"],[edge,"00"],[1-edge,"00"],[1,"ff"]]);
     ctx.restore();
   }
   return draw;
