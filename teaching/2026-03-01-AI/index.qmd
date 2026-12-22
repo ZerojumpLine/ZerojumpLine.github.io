@@ -4,6 +4,7 @@ author: Zeju Li
 date: 2026-03-01
 slug: AI-2026
 image: featured.jpg
+image-alt: "AI Fundamentals: a brain built from coloured polygons"
 categories:
   - B.S.
   - General Education

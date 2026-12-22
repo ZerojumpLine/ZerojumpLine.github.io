@@ -451,6 +451,9 @@ body.zl-index #title-block-header.quarto-title-block.default .description {
   text-wrap: pretty;
 }
 body.zl-index #title-block-header .description p { margin: 0; }
+@media (max-width: 767.98px) {
+  body.zl-index #title-block-header .description br { display: none; }
+}
 body.zl-index #title-block-header.quarto-title-block.default .quarto-title-meta { display: none; }
 
 /* ---------- article headers (posts, publications, news and courses) ----------

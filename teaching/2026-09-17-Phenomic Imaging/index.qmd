@@ -4,6 +4,7 @@ author: Zeju Li
 date: 2026-09-17
 slug: Phenomic-Imaging-2026
 image: featured.jpg
+image-alt: "Phenomic Imaging: layered brain, lung and abdominal scans"
 categories:
   - M.S.
   - General Education
@@ -19,7 +20,7 @@ I team-teach a course on medical imaging and related topics designed for a broad
 
 ## Description
 
-It is mainly delivered by with [Prof. Chengyan Wang](https://hupi.fudan.edu.cn/d3/cb/c53324a775115/page.htm). I will be giving lectures on ultrasound imaging and its clinical applications on the following date.
+It is mainly delivered with [Prof. Chengyan Wang](https://hupi.fudan.edu.cn/d3/cb/c53324a775115/page.htm). I will be giving lectures on ultrasound imaging and its clinical applications on the following date.
 
 This course takes place in Room 302 in the Second Teaching Building of the Fudan Zhangjiang campus every Thursday afternoon (15:25–17:05) during the first semester of the 2026–2027 academic year.
 
@@ -27,7 +28,7 @@ This course takes place in Room 302 in the Second Teaching Building of the Fudan
 
 | Week | Date | Plan |
 |:----:|:----:|:--------:|
-| **2** | 9/17/2025 | [Slides](https://zerojumpline.github.io/Phenomic-Imaging-2026-slides/Lecture_Ultrasound.pdf), [Download Slides with Illustration Videos](https://drive.usercontent.google.com/download?id=1a1GQGES8je_y3UPJMQDozEqg58JhMkgD&export=download&authuser=0) |
+| **2** | 9/17/2026 | [Slides](https://zerojumpline.github.io/Phenomic-Imaging-2026-slides/Lecture_Ultrasound.pdf), [Download Slides with Illustration Videos](https://drive.usercontent.google.com/download?id=1a1GQGES8je_y3UPJMQDozEqg58JhMkgD&export=download&authuser=0) |
 
 ## Recommended Reading Materials
 

@@ -1,6 +1,7 @@
 ---
 title: "Research Vacancies at Fudan University"
 subtitle: "Join us"
+description-meta: "Master's, PhD, postdoc and research intern positions in medical imaging AI with Zeju Li at the College of Biomedical Engineering, Fudan University, Shanghai."
 format:
   html:
     page-layout: full

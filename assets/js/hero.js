@@ -28,6 +28,7 @@
   let transition;
   let requested = false;
   let previousTime = 0;
+  let painted = 0;
   let elapsed = 0;
   let ownScroll = -1;
   let inView = true;
@@ -121,7 +122,12 @@
       position += (target - position) * (1 - Math.exp(-dt / 104));
       if (Math.abs(position-target) < 0.001) position = target;
     }
-    paint();
+    // Drift at rest needs only half the frames; keep full rate for the flight.
+    const moving = playing || transition || position !== target;
+    if (moving || time - painted > 30) {
+      painted = time;
+      paint();
+    }
     if (playing || transition || position !== target || (inView && !motion.matches)) request();
   }
 
