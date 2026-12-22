@@ -55,7 +55,7 @@ body.zl-home main.content :is(.zl-scene, .zl-section) h2:not(#toc-title):not(.qu
   padding-block: 1.25rem;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s 260ms;
+  transition: visibility 0s 120ms;
 }
 .is-ready .zl-scene.is-current {
   z-index: 1;
@@ -154,11 +154,11 @@ body.zl-home main.content .zl-scene .zl-copy h2:not(#toc-title):not(.quarto-appe
 @media (prefers-reduced-motion: no-preference) {
   .is-ready .zl-copy {
     opacity: 0;
-    transition: opacity 250ms;
+    transition: opacity 120ms ease-out;
   }
   .is-ready .is-current .zl-copy {
     opacity: 1;
-    transition: opacity 460ms 190ms;
+    transition: opacity 180ms ease-out 85ms;
   }
 }
 /* Player */

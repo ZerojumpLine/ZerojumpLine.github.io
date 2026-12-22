@@ -18,7 +18,11 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const last = scenes.length - 1;
   const duration = 8100;
+  // Start the copy as the lens opens and during the two image crossfades.
+  // The last entry closes the progress bar for EM-Agent.
+  const cues = [0, 0.16, 1.20, 2.06, last];
   let current = -1;
+  let visible = -1;
   let stride = 0;
   let top = 0;
   let width, height, stacked, draw;
@@ -66,14 +70,24 @@
       target >= last ? "Replay" : current ? "Continue" : "Play intro";
   }
 
-  function show(index) {
-    if (index === current) return;
-    current = index;
+  function showCopy(index) {
+    if (index === visible) return;
+    visible = index;
     scenes.forEach((scene, i) => {
       scene.inert = i !== index;
       scene.classList.toggle("is-current", i === index);
-      if (i === index) steps[i].setAttribute("aria-current", "step");
-      else steps[i].removeAttribute("aria-current");
+    });
+    if (transition && transition.focus && transition.to === index) {
+      scenes[index].querySelector(".zl-read").focus({ preventScroll: true });
+    }
+  }
+
+  function select(index) {
+    if (index === current) return;
+    current = index;
+    steps.forEach((step, i) => {
+      if (i === index) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
     });
     prev.disabled = !index;
     next.setAttribute("aria-label", index === last ? "Continue to biography" : "Next chapter");
@@ -97,6 +111,11 @@
     requestAnimationFrame(tick);
   }
 
+  function chapterAt(p) {
+    if (p >= last) return last;
+    return cues.findIndex(t => t > p) - 1;
+  }
+
   function tick(time) {
     requested = false;
     const dt = Math.max(0, Math.min(time - previousTime, 80));
@@ -107,20 +126,26 @@
       // A frame's timestamp can precede the click that started the transition.
       const f = Math.max(0, Math.min(1, (time - transition.start) / transition.ms));
       position = transition.from + (transition.to-transition.from) * f;
-      if (f >= 1) {
-        position = target;
-        transition = null;
-      }
+      if (f >= 1) position = target;
     } else if (playing) {
       position = target = Math.min(last, position + dt / duration);
       syncScroll();
-      show(Math.min(last, Math.floor(position) + 1));
-      steps[current].style.setProperty("--elapsed", (1 + position - current) * 100 + "%");
-      if (position >= last) pause();
     } else {
       // Smooth wheel increments without taking control of native scrolling.
       position += (target - position) * (1 - Math.exp(-dt / 104));
       if (Math.abs(position-target) < 0.001) position = target;
+    }
+    // Follow the drawn frame in both directions. During a button jump the
+    // controls select the destination immediately, while the copy travels.
+    const replay = transition && transition.to > last;
+    const index = replay ? 0 : chapterAt(position);
+    showCopy(index);
+    if (transition && position === target) transition = null;
+    if (!transition) select(index);
+    if (playing && !transition) {
+      const fraction = (position - cues[index]) / (cues[index+1] - cues[index]);
+      steps[index].style.setProperty("--elapsed", fraction * 100 + "%");
+      if (position >= last) pause();
     }
     // Drift at rest needs only half the frames; keep full rate for the flight.
     const moving = playing || transition || position !== target;
@@ -147,11 +172,13 @@
     const from = position;
     target = index;
     transition = null;
-    show(index);
+    select(index);
     label();
     syncScroll();
-    if (motion.matches || from === index) position = index;
-    else {
+    if (motion.matches || from === index) {
+      position = index;
+      showCopy(index);
+    } else {
       const distance = Math.abs(index - from);
       transition = {from, to:index, start:performance.now(), ms: 700+distance*1250};
     }
@@ -167,7 +194,6 @@
     pause();
     transition = null;
     target = progress;
-    show(Math.min(last, Math.floor(target + 0.55)));
     label();
     request();
   }
@@ -207,7 +233,8 @@
       }
       target = 0;
       if (!transition) position = 0;
-      show(0);
+      select(0);
+      showCopy(0);
       syncScroll();
     }
     label();
@@ -229,7 +256,8 @@
   next.addEventListener("click", () => go(current + 1));
   controls.querySelector(".zl-scroll").addEventListener("click", () => {
     go(1);
-    scenes[1].querySelector(".zl-read").focus({ preventScroll: true });
+    if (transition) transition.focus = true;
+    else scenes[1].querySelector(".zl-read").focus({ preventScroll: true });
   });
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -247,7 +275,8 @@
 
   controls.hidden = false;
   story.classList.add("is-ready");
-  show(0);
+  select(0);
+  showCopy(0);
   layout();
   new ResizeObserver(layout).observe(stage);
   // The lens drifts and the network pulses only while the hero is on screen.

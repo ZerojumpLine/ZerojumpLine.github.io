@@ -268,10 +268,9 @@ function createFlight(image, makeCanvas, views = {}) {
     if (p > 2.75 && vanish > 0) drawNetwork();
 
     // Keep captions at reading size as the map zooms underneath them.
-    function write(text, x, y, color, align = "center") {
-      const size = (smallType ? 15 : 18) / z;
+    function write(text, x, y, color, align = "center", size = smallType ? 15 : 18, weight = 500) {
       ctx.save();
-      ctx.font = `italic 500 ${size}px "Petrona", Georgia, serif`;
+      ctx.font = `italic ${weight} ${size/z}px "Petrona", Georgia, serif`;
       ctx.textAlign = align;
       ctx.textBaseline = "middle";
       ctx.fillStyle = color;
@@ -374,28 +373,31 @@ function createFlight(image, makeCanvas, views = {}) {
       }
     }
     function drawComparison() {
-      const row = (smallType ? 19 : 24)/z;
-      const width = Math.max(76/z, Math.min(lens*1.18, 160/z));
-      const x = lx + (smallType ? 40 : 48)/z - width/2;
+      const size = smallType ? 17 : 21;
+      const row = (smallType ? 22 : 28)/z;
+      const width = Math.max(98/z, Math.min(lens*1.34, 184/z));
+      const x = lx + (size*2.55/z - width/2);
+      const r = (smallType ? 4.2 : 5)/z;
       const estimate = ease(p, 0.42, 0.56), measure = ease(p, 0.80, 0.94);
       haze(lx, captionY+row/2, width + 100/z, row*2.8, paper, estimate);
-      function mark(text, baseline, value, color, amount) {
+      function mark(text, baseline, value, color, amount, hollow) {
         faded(amount, () => {
-          write(text, x - 12/z, baseline, ink, "right");
+          write(text, x - 14/z, baseline, ink, "right", size, 600);
           const rule = new Path2D();
           rule.moveTo(x, baseline);
           rule.lineTo(x+width, baseline);
-          line(rule, ink, 1/z, 0.28);
+          line(rule, ink, 1.4/z, 0.33);
           const end = x + width*value*amount;
           const bar = new Path2D();
           bar.moveTo(x, baseline);
           bar.lineTo(end, baseline);
-          line(bar, color, 1.65/z);
-          oval(end, baseline, 3.2/z, 3.2/z, color);
+          line(bar, color, 2.4/z);
+          oval(end, baseline, r, r, color);
+          if (hollow) oval(end, baseline, r*0.55, r*0.55, paper);
         });
       }
-      mark("Estimated", captionY, estimated, copper, estimate);
-      mark("Measured", captionY+row, measured, teal, measure);
+      mark("Estimated", captionY, estimated, copper, estimate, true);
+      mark("Measured", captionY+row, measured, teal, measure, false);
     }
 
     // 2. Mark a suspicious area and inspect it again at higher magnification.
@@ -443,8 +445,8 @@ function createFlight(image, makeCanvas, views = {}) {
 
     // 3. One traced object, a membrane inside it, and so two cells.
     function drawCells(em, gx, gy) {
-      const spread = ease(p, 2.12, 2.24), found = ease(p, 2.36, 2.46);
-      const parted = ease(p, 2.52, 2.63);
+      const spread = ease(p, 2.12, 2.22), found = ease(p, 2.31, 2.41);
+      const parted = ease(p, 2.43, 2.54);
       ctx.save();
       ctx.translate(gx, gy);
       ctx.scale(0.705, 0.705);
@@ -463,9 +465,9 @@ function createFlight(image, makeCanvas, views = {}) {
       ctx.beginPath();
       ctx.arc(240, 150, 340*spread, 0, tau);
       ctx.clip();
-      for (const [shape, color, amount] of [[upper,"#278e82",1], [lower,"#278e82",1-parted], [lower,"#d98847",parted]]) {
+      for (const [shape, color, amount] of [[upper,"#278e82",0.32 + 0.12*parted], [lower,"#278e82",0.32*(1-parted)], [lower,"#c6622a",0.5*parted]]) {
         if (!amount) continue;
-        ctx.globalAlpha = opacity * 0.32 * amount;
+        ctx.globalAlpha = opacity * amount;
         ctx.fillStyle = color;
         ctx.fill(shape);
       }
@@ -481,19 +483,27 @@ function createFlight(image, makeCanvas, views = {}) {
         const n = seam.length - 1, reach = found*n, k = Math.min(n-1, Math.floor(reach));
         const tip = seam[k].map((v, j) => mix(v, seam[k+1][j], reach-k));
         const path = trace([...seam.slice(0, k+1), tip]);
-        line(path, "#4f2b1c", unit*3.6, 0.72);
-        line(path, "#ffe5ab", unit*1.9);
+        line(path, "#36241c", unit*4.8, 0.78);
+        line(path, "#ffedc4", unit*2.4);
         // A single point leads the eye along the membrane.
         const light = sin(found*Math.PI);
         haze(...tip, unit*14, unit*14, "#ffba77", light*0.7);
         oval(...tip, unit*3.2, unit*3.2, "#fff3d9", light);
       }
       ctx.restore();
+      // Label each region in place, keeping the membrane visible between them.
+      faded(ease(p, 2.48, 2.55) * (1-ease(p, 2.73, 2.77)), () => {
+        const size = Math.max(14, Math.min(22, lens*z*0.22));
+        const offset = lens*0.47;
+        haze(gx, gy-offset, size*3/z, size*1.55/z, "#beebe0", 0.88);
+        haze(gx, gy+offset, size*3/z, size*1.55/z, "#59250f", 0.85);
+        write("Cell A", gx, gy-offset, "#103c37", "center", size, 600);
+        write("Cell B", gx, gy+offset, "#fff2d9", "center", size, 600);
+      });
     }
     function drawCellNote() {
-      faded(ease(p,2.19,2.24) * (1-ease(p,2.33,2.37)), () => caption("One cell?", teal));
-      faded(ease(p,2.37,2.42) * (1-ease(p,2.51,2.56)), () => caption("A dividing membrane", copper));
-      faded(ease(p,2.56,2.62) * (1-ease(p,2.73,2.77)), () => caption("Two cells", teal));
+      faded(ease(p,2.16,2.21) * (1-ease(p,2.29,2.33)), () => caption("One cell?", teal));
+      faded(ease(p,2.33,2.38) * (1-ease(p,2.46,2.51)), () => caption("A dividing membrane", copper));
     }
 
     // 4. The glass opens over the whole island and the network lights up.
