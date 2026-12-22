@@ -23,9 +23,20 @@ links:
   url: https://doi.org/10.1016/j.bspc.2026.109728
 ---
 
-## Abstract
+## Summary
 
-Apical Rocking (AR) is an echocardiography-observable marker of the interventricular dyssynchrony. In clinical routine, it serves as a critical indicator to determine whether the treatment via cardiac resynchronization therapy would be effective for heart failure. However, AR classification based on visual assessment by cardiologists requires clinical expertise and is subject to inter-observer variability, and we find that existing end-to-end machine learning methods are suboptimal on AR classification as they fail to model apical motion – a local but non-trivial key factor for AR. In this study, we propose ARNet for automatic AR classification by explicitly learning apical trajectories from echocardiographic videos. The architecture incorporates a branch that autonomously generates labels for self-supervised apical trajectory learning, eliminating dependency on costly manual annotations. In parallel, ARNet contains another branch which processes echocardiographic frame sequences to capture apical coordinate regression information, thereby enhancing temporal consistency in trajectory estimation. ARNet facilitates knowledge transfer between its dual branches and performs cross-fusion on their features to generate the final predictions. Extensive experiments demonstrate that ARNet achieves superior performance (area under the receiver operating characteristic curve (AUC) = 0.981) compared to state-of-the-art action recognition algorithms (AUC = 0.927) and even cardiologists (AUC = 0.918), highlighting its potential to enhance clinical decision-making and resource allocation in heart failure management.
+The tip of the heart can rock from side to side as it contracts. ARNet learns to track that movement across ultrasound frames without manual trajectory labels and uses the resulting path to classify apical rocking.
+
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Apical Rocking (AR) is an echocardiography-observable marker of the interventricular dyssynchrony. In clinical routine, it serves as a critical indicator to determine whether the treatment via cardiac resynchronization therapy would be effective for heart failure. However, AR classification based on visual assessment by cardiologists requires clinical expertise and is subject to inter-observer variability, and we find that existing end-to-end machine learning methods are suboptimal on AR classification as they fail to model apical motion – a local but non-trivial key factor for AR. In this study, we propose ARNet for automatic AR classification by explicitly learning apical trajectories from echocardiographic videos.
+
+The architecture incorporates a branch that autonomously generates labels for self-supervised apical trajectory learning, eliminating dependency on costly manual annotations. In parallel, ARNet contains another branch which processes echocardiographic frame sequences to capture apical coordinate regression information, thereby enhancing temporal consistency in trajectory estimation. ARNet facilitates knowledge transfer between its dual branches and performs cross-fusion on their features to generate the final predictions. Extensive experiments demonstrate that ARNet achieves superior performance (area under the receiver operating characteristic curve (AUC) = 0.981) compared to state-of-the-art action recognition algorithms (AUC = 0.927) and even cardiologists (AUC = 0.918), highlighting its potential to enhance clinical decision-making and resource allocation in heart failure management.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1016/j.bspc.2026.109728">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

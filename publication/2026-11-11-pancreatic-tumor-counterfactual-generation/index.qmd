@@ -24,6 +24,17 @@ links:
 
 The method iteratively changes features of a scan to explore how it would look under another subtype. The differences between the original and generated examples help the classifier identify which features distinguish the subtypes.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Non-invasively predicting the preoperative pathological subtype of pancreatic cystic neoplasms (PCNs) is crucial for surgical planning and prognosis. Early-stage PCN subtypes exhibit similar imaging representation, posing great challenges for current classification methods. Our goal is to enhance the subtype-specific characteristics of PCNs at both the latent feature representation level and the original resolution image level, improving both statistical and visual differentiation between subtypes. To this end, we propose an iterative counterfactual generation (ICG) method to enhance PCN subtype classification performance while ensuring strong interpretability.
+
+Inspired by Pearl's causality theory, ICG implement the counterfactual framework in three steps. 1) Abduction: A pretrained classifier identifies discriminative features relevant to PCN classification. 2) Action: ICG synthesizes more discriminative images by amplifying latent discriminative features. 3) Prediction: The synthesized images are fed back into the pretrained classifier to produce subtype predictions. At test time, ICG iteratively refines classification accuracy without modifying the pretrained classifier. Visualizations demonstrate that ICG accentuates differences in ambiguous PCNs at both latent feature and image levels. On large-scale public and private datasets, ICG achieves state-of-the-art performance, with an accuracy of 87.73% and sensitivity of 80.00%. Compared to clinical experts, it improves accuracy and specificity by 18.18% and 64.00%, respectively, demonstrating its potential to reduce unnecessary overtreatment.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/43013435">Abstract on Europe PMC</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

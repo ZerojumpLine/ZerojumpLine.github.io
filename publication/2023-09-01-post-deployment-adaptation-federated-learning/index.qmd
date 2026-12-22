@@ -18,15 +18,20 @@ links:
   url: https://doi.org/10.1007/978-3-031-45676-3_26
 ---
 
-## Abstract
+## Summary
 
-Post-deployment adaptation is crucial for maintaining model performance when deployed in new environments or with changing data distributions. However, traditional adaptation approaches often require direct access to source data, which may not be available due to privacy or logistical constraints. In this work, we propose a federated learning approach for post-deployment adaptation that enables effective adaptation while preserving data privacy.
+After deployment, a hospital may have few labelled examples for updating its model. StarAlign lets the model use training signals from the original site while keeping the source images there and tailoring the update to the new hospital.
 
-Our method introduces a source-target remote gradient alignment framework that enables adaptation without sharing raw data. The framework consists of three key components: (1) a federated learning protocol that enables collaborative adaptation, (2) a remote gradient alignment mechanism that synchronizes adaptation across domains, and (3) a privacy-preserving adaptation module that maintains data security.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical imaging datasets with domain shifts, including cross-scanner and cross-institution scenarios. Experimental results demonstrate that our federated adaptation approach significantly improves model performance in new environments compared to traditional methods. The method shows robust performance while maintaining strict privacy standards.
+Deployment of Deep Neural Networks in medical imaging is hindered by distribution shift between training data and data processed after deployment, causing performance degradation. Post-Deployment Adaptation (PDA) addresses this by tailoring a pre-trained, deployed model to the target data distribution using limited labelled or entirely unlabelled target data, while assuming no access to source training data as they cannot be deployed with the model due to privacy concerns and their large size. This makes reliable adaptation challenging due to limited learning signal. This paper challenges this assumption and introduces FedPDA, a novel adaptation framework that brings the utility of learning from remote data from Federated Learning into PDA.
 
-The proposed framework represents a significant advancement in privacy-preserving model adaptation, providing effective post-deployment adaptation that could improve model performance in clinical settings.
+FedPDA enables a deployed model to obtain information from source data via remote gradient exchange, while aiming to optimize the model specifically for the target domain. Tailored for FedPDA, we introduce a novel optimization method StarAlign (Source-Target Remote Gradient Alignment) that aligns gradients between source-target domain pairs by maximizing their inner product, to facilitate learning a target-specific model. We demonstrate the method’s effectiveness using multi-center databases for the tasks of cancer metastases detection and skin lesion classification, where our method compares favourably to previous work. Code is available at: <https://github.com/FelixWag/StarAlign>.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-031-45676-3_26">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

@@ -19,15 +19,20 @@ links:
   url: https://doi.org/10.1007/978-3-030-00937-3_70
 ---
 
-## Abstract
+## Summary
 
-Cardiac MRI segmentation requires maintaining temporal coherence across the cardiac cycle, which is crucial for accurate assessment of cardiac function. Traditional segmentation methods often process each frame independently, failing to capture the temporal relationships that are essential for cardiac analysis. In this work, we propose a novel optical-flow-based approach for left ventricle segmentation that preserves temporal coherence.
+Optical flow tracks how the heart moves between neighbouring MRI frames. Feeding this motion into a segmentation network helps it follow the left ventricle throughout the cardiac cycle, particularly near the apex and base.
 
-Our method introduces an optical-flow network that captures motion patterns across the cardiac cycle to guide segmentation. The framework consists of three key components: (1) an optical-flow estimation module that learns cardiac motion patterns, (2) a temporal coherence module that ensures smooth segmentation across frames, and (3) a segmentation network that leverages motion information for accurate delineation.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on short-axis cine MRI datasets with expert annotations. Experimental results demonstrate that our optical-flow-based approach significantly improves segmentation accuracy compared to frame-independent methods. The method shows excellent performance in maintaining temporal coherence and capturing cardiac motion patterns.
+Quantitative assessment of left ventricle (LV) function from cine MRI has significant diagnostic and prognostic value for cardiovascular disease patients. The temporal movement of LV provides essential information on the contracting/relaxing pattern of heart, which is keenly evaluated by clinical experts in clinical practice. Inspired by the expert way of viewing Cine MRI, we propose a new CNN module that is able to incorporate the temporal information into LV segmentation from cine MRI. In the proposed CNN, the optical flow (OF) between neighboring frames is integrated and aggregated at feature level, such that temporal coherence in cardiac motion can be taken into account during segmentation.
 
-The proposed framework represents a significant advancement in cardiac motion analysis, providing more accurate segmentation that could improve cardiac function assessment and patient outcomes.
+The proposed module is integrated into the U-net architecture without need of additional training. Furthermore, dilated convolution is introduced to improve the spatial accuracy of segmentation. Trained and tested on the Cardiac Atlas database, the proposed network resulted in a Dice index of 95% and an average perpendicular distance of 0.9 pixels for the middle LV contour, significantly outperforming the original U-net that processes each frame individually. Notably, the proposed method improved the temporal coherence of LV segmentation results, especially at the LV apex and base where the cardiac motion is difficult to follow.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-030-00937-3_70">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

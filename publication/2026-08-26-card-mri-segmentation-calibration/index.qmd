@@ -28,6 +28,17 @@ links:
 
 CARD compares a segmentation with the predictions made at successive steps of a reverse diffusion process. Persistent disagreement provides a signal for adjusting confidence at each pixel when the image contains artefacts or comes from an unfamiliar protocol.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Probability calibration aligns model confidence with predictive accuracy, enabling clinicians to identify unreliable segmentation regions. This alignment breaks down under domain shift, where artifacts and unseen protocols produce confident errors. Existing post-hoc methods adapt the correction at test time, conditioning on predictive entropy, the logit pattern, or augmentation response, but each proxy is read from the terminal prediction, the very quantity that shift corrupts. This motivates reliability evidence beyond the terminal prediction, which categorical diffusion provides in two ways. First, a generative shape prior keeps a capacity-limited reference intact when appearance is corrupted, so its disagreement with the primary segmentor highlights primary-model errors.
+
+Second, every reverse step yields a class distribution, separating persistent disagreement from transient discrepancy. Aggregated over the trajectory, this disagreement correlates with Dice at 0.788, against 0.521 for a matched discriminative control. We therefore propose CARD (Calibration via Agreement in Reverse Diffusion), which maps the temporal aggregate of this disagreement to a temperature field applied per pixel across all classes, so that confidence changes while the segmentation does not. Across cardiac, prostate and brain MRI shifts, CARD lowers calibration error in 45 of 49 comparisons against the strongest baseline in each setting.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2608.28681">Abstract on arXiv</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

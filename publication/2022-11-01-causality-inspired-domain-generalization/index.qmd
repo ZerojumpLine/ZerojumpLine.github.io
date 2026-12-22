@@ -21,15 +21,20 @@ links:
   url: https://doi.org/10.1109/TMI.2022.3224067
 ---
 
-## Abstract
+## Summary
 
-Domain generalization is a critical challenge in medical image segmentation, where models trained on one domain often fail to generalize to unseen domains. Traditional approaches typically require multiple source domains, which may not always be available in clinical settings. In this work, we propose a causality-inspired approach for single-source domain generalization in medical image segmentation.
+A model trained at one hospital can learn accidental associations between the appearance of different organs. Changing each organ’s appearance independently during training helped the model segment scans from unfamiliar settings.
 
-Our method leverages causal inference principles to identify and preserve domain-invariant features while learning domain-specific representations. The framework consists of three main components: (1) a causal feature extraction module that identifies stable causal relationships, (2) a domain-invariant learning module that preserves causal features across domains, and (3) a domain-specific adaptation module that handles domain-specific variations.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical image segmentation datasets with domain shifts, including cross-scanner and cross-institution scenarios. Experimental results demonstrate that our causality-inspired approach significantly outperforms existing domain generalization methods, particularly in single-source scenarios. The method shows robust performance across different types of domain shifts and maintains segmentation accuracy in unseen domains.
+Deep learning models usually suffer from the domain shift issue, where models trained on one source domain do not generalize well to other unseen domains. In this work, we investigate the single-source domain generalization problem: training a deep network that is robust to unseen domains, under the condition that training data are only available from one source domain, which is common in medical imaging applications. We tackle this problem in the context of cross-domain medical image segmentation. In this scenario, domain shifts are mainly caused by different acquisition processes. We propose a simple causality-inspired data augmentation approach to expose a segmentation model to synthesized domain-shifted training examples. Specifically, 1) to make the deep model robust to discrepancies in image intensities and textures, we employ a family of randomly-weighted shallow networks.
 
-The proposed framework represents a significant advancement in domain generalization for medical imaging, providing a more principled approach that could improve the deployment of segmentation models across different clinical settings.
+They augment training images using diverse appearance transformations. 2) Further we show that spurious correlations among objects in an image are detrimental to domain robustness. These correlations might be taken by the network as domain-specific clues for making predictions, and they may break on unseen domains. We remove these spurious correlations via causal intervention. This is achieved by resampling the appearances of potentially correlated objects independently. The proposed approach is validated on three cross-domain segmentation scenarios: cross-modality (CT-MRI) abdominal image segmentation, cross-sequence (bSSFP-LGE) cardiac MRI segmentation, and cross-site prostate MRI segmentation. The proposed approach yields consistent performance gains compared with competitive methods when tested on unseen domains.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/36417741">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

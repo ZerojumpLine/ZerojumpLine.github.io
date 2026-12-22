@@ -30,15 +30,20 @@ links:
   url: https://doi.org/10.1038/s41374-020-0472-x
 ---
 
-## Abstract
+## Summary
 
-Glioma diagnosis and prognosis prediction remain challenging due to the heterogeneity of these tumors and the limitations of current diagnostic approaches. Traditional methods often rely on subjective visual assessment, which can lead to inconsistent results. In this work, we propose a novel image signature-based radiomics method for precise glioma diagnosis and prognostic stratification.
+The study combines MRI features into an image signature for classifying gliomas by tissue type and molecular subtype. An independent cohort tests whether the signature can also help separate patients into groups with different survival outcomes.
 
-Our approach introduces a comprehensive radiomics framework that extracts quantitative imaging features from multiple MRI sequences. The method consists of three key components: (1) an image signature extraction module that identifies distinctive imaging patterns, (2) a feature selection mechanism that identifies the most predictive biomarkers, and (3) a prognostic stratification model that provides personalized risk assessment.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our method on a large cohort of glioma patients with comprehensive clinical follow-up data. Experimental results demonstrate that our image signature-based approach significantly improves diagnostic accuracy and prognostic prediction compared to traditional methods. The method shows robust performance across different glioma subtypes and provides valuable insights into tumor biology.
+Radiomics has potential advantages in the noninvasive histopathological and molecular diagnosis of gliomas. We aimed to develop a novel image signature (IS)-based radiomics model to achieve multilayered preoperative diagnosis and prognostic stratification of gliomas. Herein, we established three separate case cohorts, consisting of 655 glioma patients, and carried out a retrospective study. Image and clinical data of three cohorts were used for training (N = 188), cross-validation (N = 411), and independent testing (N = 56) of the IS model. All tumors were segmented from magnetic resonance (MR) images by the 3D U-net, followed by extraction of high-throughput network features, which were referred to as IS. IS was then used to perform noninvasive histopathological diagnosis and molecular subtyping.
 
-The proposed framework represents a significant advancement in glioma characterization, providing more precise diagnosis and personalized prognostic information that could improve patient management and treatment planning.
+Moreover, a new IS-based clustering method was applied for prognostic stratification in IDH-wild-type lower-grade glioma (IDHwt LGG) and triple-negative glioblastoma (1p19q retain/IDH wild-type/TERTp-wild-type GBM). The average accuracies of histological diagnosis and molecular subtyping were 89.8 and 86.1% in the cross-validation cohort, while these numbers reached 83.9 and 80.4% in the independent testing cohort. IS-based clustering method was demonstrated to successfully divide IDHwt LGG into two subgroups with distinct median overall survival time (48.63 vs 38.27 months respectively, P = 0.023), and two subgroups in triple-negative GBM with different median OS time (36.8 vs 18.2 months respectively, P = 0.013). Our findings demonstrate that our novel IS-based radiomics model is an effective tool to achieve noninvasive histo-molecular pathological diagnosis and prognostic stratification of gliomas. This IS model shows potential for future routine use in clinical practice.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/32829381">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

@@ -20,7 +20,20 @@ links:
 
 ## Summary
 
-This chapter of *Machine Learning in MRI* explains how segmentation turns anatomical boundaries into measurements such as volume and shape. It covers model design, training, evaluation and practical software for analysing MRI scans.
+An outline on an MRI scan can become a measurement of volume or shape. This chapter examines how to train segmentation models when labels are scarce, with examples from brain scans with missing sequences and cardiac scans affected by motion.
+
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+<p class="zl-abstract-source">Adapted for this page. <a href="https://doi.org/10.1016/b978-0-443-14109-6.00012-2">Read the original abstract</a></p>
+
+MRI segmentation assigns an anatomical or pathological label to each part of a scan. The resulting regions can be used to measure organ volume, describe the shape of a lesion or compare structures across patients. Drawing these regions by hand takes time, and observers can disagree about where a boundary lies.
+
+This chapter traces how automated segmentation has developed from methods that rely on manually chosen features to networks that learn image representations from data. It examines how convolutional networks, transformers and hybrid designs combine local detail with information from a wider field of view. It also considers how the choice of training method depends on the annotations available, from complete outlines to partial labels and unlabelled scans.
+
+Examples from brain and cardiac MRI illustrate two practical problems. A model may have to work with an incomplete set of brain MRI sequences, or it may have to follow a moving heart despite image artefacts. The chapter explores how limited and unrepresentative training data affect these applications and what that means for evaluating segmentation tools in practice.
+
+</details>
 
 ## BibTeX
 

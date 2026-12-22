@@ -22,9 +22,20 @@ links:
   url: https://doi.org/10.1101/2024.03.18.584979
 ---
 
-## Abstract
+## Summary
 
-The ventral intermediate nucleus of the thalamus (Vim) is a well-established surgical target in functional neurosurgery for the treatment of tremor. As the structure lacks intrinsic contrast on conventional MRI sequences, targeting the Vim has predominantly relied on standardised Vim atlases which can fail to account for individual anatomical variability. To overcome this limitation, recent studies define the Vim using its structural connectivity profile generated via tractography. Although successful in accounting for individual variability, these connectivity-based methods are sensitive to variations in image acquisition and processing, and require high-quality diffusion imaging protocols which are usually not available in clinical settings. Here, we propose a novel transfer learning approach to accurately target the Vim particularly on clinical-quality data. The approach transfers anatomical information from publicly-available high-quality datasets to a wide range of white matter connectivity features in low-quality data to augment inference on the Vim. We demonstrate that the approach can robustly and reliably identify Vim even with compromised data quality. Furthermore, it can generalise to unseen clinical data acquired with different protocols with severe quality issues such as incomplete coverage common in clinical settings. The approach is not limited to targeting Vim and can be adapted to other deep brain structures.
+Locating a target for deep brain stimulation can be difficult when a diffusion MRI scan has limited coverage. This study transfers anatomical information from high-quality research scans to help locate the ventral intermediate nucleus in clinical scans.
+
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+The ventral intermediate nucleus of the thalamus (Vim) is a well-established surgical target in functional neurosurgery for the treatment of tremor. As the structure lacks intrinsic contrast on conventional MRI sequences, targeting the Vim has predominantly relied on standardised Vim atlases which can fail to account for individual anatomical variability. To overcome this limitation, recent studies define the Vim using its structural connectivity profile generated via tractography. Although successful in accounting for individual variability, these connectivity-based methods are sensitive to variations in image acquisition and processing, and require high-quality diffusion imaging protocols which are usually not available in clinical settings.
+
+Here, we propose a novel transfer learning approach to accurately target the Vim particularly on clinical-quality data. The approach transfers anatomical information from publicly-available high-quality datasets to a wide range of white matter connectivity features in low-quality data to augment inference on the Vim. We demonstrate that the approach can robustly and reliably identify Vim even with compromised data quality. Furthermore, it can generalise to unseen clinical data acquired with different protocols with severe quality issues such as incomplete coverage common in clinical settings. The approach is not limited to targeting Vim and can be adapted to other deep brain structures.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/41245368">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

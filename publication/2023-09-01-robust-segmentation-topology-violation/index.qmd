@@ -25,15 +25,20 @@ links:
   url: https://doi.org/10.1007/978-3-031-43901-8_7
 ---
 
-## Abstract
+## Summary
 
-Medical image segmentation often requires maintaining anatomical topology and structural consistency, which can be challenging when dealing with complex or noisy data. Traditional segmentation methods may produce topologically incorrect results that violate anatomical constraints. In this work, we propose a novel approach for robust segmentation that combines topology violation detection with feature synthesis.
+A segmentation can overlap closely with an expert’s outline yet contain an extra hole or a broken connection. The method locates these errors and uses a second network component to repair the predicted shape.
 
-Our method introduces a topology-aware framework that detects and corrects topological violations during segmentation. The framework consists of three key components: (1) a topology violation detection module that identifies structural inconsistencies, (2) a feature synthesis module that generates corrective features, and (3) a robust segmentation network that maintains anatomical topology.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical imaging datasets, including brain MRI and fetal ultrasound. Experimental results demonstrate that our topology-aware approach significantly improves segmentation robustness compared to traditional methods. The method shows excellent performance in maintaining anatomical consistency and reducing topological errors.
+Despite recent progress of deep learning-based medical image segmentation techniques, fully automatic results often fail to meet clinically acceptable accuracy, especially when topological constraints should be observed, e.g., closed surfaces. Although modern image segmentation methods show promising results when evaluated based on conventional metrics such as the Dice score or Intersection-over-Union, these metrics do not reflect the correctness of a segmentation in terms of a required topological genus. Existing approaches estimate and constrain the topological structure via persistent homology (PH).
 
-The proposed framework represents a significant advancement in medical image segmentation, providing more anatomically accurate results that could improve clinical applications and research studies.
+However, these methods are not computationally efficient as calculating PH is not differentiable. To overcome this problem, we propose a novel approach for topological constraints based on the multi-scale Euler Characteristic (EC). To mitigate computational complexity, we propose a fast formulation for the EC that can inform the learning process of arbitrary segmentation networks via topological violation maps. Topological performance is further facilitated through a corrective convolutional network block. Our experiments on two datasets show that our method can significantly improve topological correctness.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-031-43901-8_7">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

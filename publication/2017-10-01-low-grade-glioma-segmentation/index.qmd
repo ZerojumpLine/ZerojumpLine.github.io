@@ -22,15 +22,20 @@ links:
   url: https://doi.org/10.1155/2017/9283480
 ---
 
-## Abstract
+## Summary
 
-Accurate segmentation of low-grade gliomas is crucial for treatment planning and patient management, but remains challenging due to the subtle appearance differences between tumor and normal brain tissue. Traditional segmentation methods often struggle with the complex boundaries and heterogeneous appearance of gliomas. In this work, we propose a novel approach that combines Convolutional Neural Networks (CNN) with Fully Connected Conditional Random Fields (CRF) for low-grade glioma segmentation.
+The model uses information across MRI slices to find low-grade gliomas, then refines the boundary using nearby image features. On 101 test scans, the method achieved a Dice score of 0.85 against manual outlines.
 
-Our framework consists of two main components: (1) a deep CNN that learns discriminative features for glioma detection and initial segmentation, and (2) a fully connected CRF that refines the segmentation boundaries by incorporating spatial consistency and appearance constraints. The CNN provides robust feature learning capabilities, while the CRF ensures smooth and anatomically plausible segmentation results.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our method on a comprehensive dataset of low-grade glioma patients with expert annotations. Experimental results demonstrate that our approach significantly outperforms traditional segmentation methods and CNN-only approaches. The method shows excellent performance in handling the challenging aspects of glioma segmentation, including boundary ambiguity and tissue heterogeneity.
+This work proposed a novel automatic three-dimensional (3D) magnetic resonance imaging (MRI) segmentation method which would be widely used in the clinical diagnosis of the most common and aggressive brain tumor, namely, glioma. The method combined a multipathway convolutional neural network (CNN) and fully connected conditional random field (CRF). Firstly, 3D information was introduced into the CNN which makes more accurate recognition of glioma with low contrast. Then, fully connected CRF was added as a postprocessing step which purposed more delicate delineation of glioma boundary.
 
-The proposed framework represents a significant advancement in brain tumor segmentation, providing more accurate results that could improve treatment planning and patient outcomes. 
+The method was applied to T2flair MRI images of 160 low-grade glioma patients. With 59 cases of data training and manual segmentation as the ground truth, the Dice similarity coefficient (DSC) of our method was 0.85 for the test set of 101 MRI images. The results of our method were better than those of another state-of-the-art CNN method, which gained the DSC of 0.76 for the same dataset. It proved that our method could produce better results for the segmentation of low-grade gliomas.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/29065666">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

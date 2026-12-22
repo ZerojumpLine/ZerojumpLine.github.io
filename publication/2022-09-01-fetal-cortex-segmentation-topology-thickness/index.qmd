@@ -27,15 +27,20 @@ links:
   url: https://doi.org/10.1007/978-3-031-23223-7_11
 ---
 
-## Abstract
+## Summary
 
-Fetal cortex segmentation is crucial for understanding brain development and detecting developmental abnormalities. However, the complex and rapidly developing nature of the fetal brain presents unique challenges for segmentation. In this work, we propose a novel approach for fetal cortex segmentation that incorporates topology and thickness loss constraints.
+Outlining the developing cortex by hand is difficult, and automated labels can contain mistakes. The method uses the shape and thickness of the cortical ribbon to guide a model trained on these imperfect labels.
 
-Our method introduces anatomical constraints that ensure the segmented cortex maintains proper topological structure and realistic thickness measurements. The framework consists of three key components: (1) a topology-aware segmentation module that preserves cortical structure, (2) a thickness estimation module that measures cortical thickness, and (3) a combined loss function that optimizes both topology and thickness constraints.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on fetal brain MRI datasets with expert annotations. Experimental results demonstrate that our topology and thickness-constrained approach significantly improves segmentation accuracy compared to traditional methods. The method shows excellent performance in maintaining anatomical consistency and providing reliable thickness measurements.
+The segmentation of the fetal cerebral cortex from magnetic resonance imaging (MRI) is an important tool for neurobiological research about the developing human brain. Manual segmentation is difficult and time-consuming. Limited image resolution and partial volume effects introduce errors and labeling noise when attempting to automate the process through machine learning. The significant morphological changes observed during brain growth pose additional challenges for learning-based image segmentation methods, which may drastically increase the amount of necessary training data.
 
-The proposed framework represents a significant advancement in fetal brain analysis, providing more accurate segmentation that could improve our understanding of brain development and early detection of developmental disorders.
+In this paper, we propose a framework to learn from noisy labels by using additional regularization via shape priors for the accurate segmentation of the cortical gray matter (CGM) in 3D. Firstly, we introduce a novel structure consistency loss based on persistent homology analysis of the cortical topology. Secondly, a regularization loss term is proposed by integrating assumptions about the cortical thickness within each sample. Our experiments on the developing human connectome project (dHCP) dataset show that our method can predict accurate CGM segmentation learned from noisy labels.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-031-23223-7_11">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

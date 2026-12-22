@@ -20,15 +20,20 @@ links:
   url: https://doi.org/10.1080/24699322.2017.1378722
 ---
 
-## Abstract
+## Summary
 
-Glioblastoma exhibits different characteristics and outcomes across different age groups, making age-specific analysis crucial for personalized treatment strategies. Traditional approaches often treat glioblastoma as a homogeneous disease, failing to capture the age-related variations in tumor biology and patient outcomes. In this work, we present a comprehensive radiomics-based study investigating age-related differences in glioblastoma characteristics.
+The study compares tumour features on scans from 96 people with glioblastoma. It examines which features distinguish patients under 45 from those aged 45 or older and whether the same patterns emerge when the scans are grouped without age labels.
 
-Our approach leverages quantitative imaging features to characterize glioblastoma across different age groups, from young adults to elderly patients. The study analyzes multiple radiomics features including texture, shape, and intensity-based descriptors extracted from brain MRI scans. We investigate how these features vary across age groups and their correlation with clinical outcomes.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on a large cohort of glioblastoma patients stratified by age groups. Results demonstrate significant differences in radiomics features across age groups, with distinct patterns emerging for young, middle-aged, and elderly patients. These differences correlate with variations in survival outcomes and treatment responses.
+Glioblastoma is the most aggressive malignant brain tumor with poor prognosis. Radiomics is a newly emerging and promising technique to reveal the complex relationships between high-throughput medical image features and deep information of disease including pathology, biomarkers and genomics. An approach was developed to investigate the internal relationship between magnetic resonance imaging (MRI) features and the age-related origins of glioblastomas based on a quantitative radiomics method. A fully automatic image segmentation method was applied to segment the tumor regions from three dimensional MRI images. 555 features were then extracted from the image data.
 
-The findings from this study provide valuable insights into age-related glioblastoma characteristics and could inform the development of age-specific treatment strategies and prognostic models.
+By analyzing large numbers of quantitative image features, some predictive and prognostic information could be obtained by the radiomics approach. 96 patients diagnosed with glioblastoma pathologically have been divided into two age groups (&lt;45 and ≥45 years old). As expected, there are 101 features showing the consistency with the age groups (T test, p &lt; .05), and unsupervised clustering results of those features also show coherence with the age difference (T test, p= .006). In conclusion, glioblastoma in different age groups present different radiomics-feature patterns with statistical significance, which indicates that glioblastoma in different age groups should have different pathologic, protein, or genic origins.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/28914549">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

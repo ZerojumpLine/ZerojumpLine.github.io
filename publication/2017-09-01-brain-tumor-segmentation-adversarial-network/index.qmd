@@ -18,15 +18,20 @@ links:
   url: https://doi.org/10.1007/978-3-319-75238-9_11
 ---
 
-## Abstract
+## Summary
 
-Brain tumor segmentation is a critical task in medical image analysis, with applications ranging from treatment planning to outcome prediction. Traditional segmentation methods often struggle with the complex and heterogeneous nature of brain tumors. In this work, we propose a novel adversarial network approach for brain tumor segmentation that leverages the power of generative adversarial networks to improve segmentation accuracy.
+One network draws a tumour mask and a second learns to distinguish its predictions from expert annotations. Feedback from the second network helped produce more connected tumour regions on the BraTS 2017 dataset.
 
-Our method introduces an adversarial training framework that consists of a segmentation network and a discriminator network. The segmentation network learns to produce accurate tumor masks, while the discriminator network ensures that the generated masks are realistic and consistent with expert annotations. The framework consists of three main components: (1) a segmentation generator that produces tumor masks, (2) a discriminator that evaluates mask quality, and (3) an adversarial training mechanism that improves both networks.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on the BraTS challenge dataset with expert annotations. Experimental results demonstrate that our adversarial network approach significantly improves segmentation accuracy compared to traditional methods. The method shows excellent performance in handling the challenging aspects of brain tumor segmentation, including boundary ambiguity and tissue heterogeneity.
+Recently, the convolutional neural network (CNN) has been successfully applied to the task of brain tumor segmentation. However, the effectiveness of a CNN-based method is limited by the small receptive field, and the segmentation results don’t perform well in the spatial contiguity. Therefore, many attempts have been made to strengthen the spatial contiguity of the network output. In this paper, we proposed an adversarial training approach to train the CNN network. A discriminator network is trained along with a generator network which produces the synthetic segmentation results.
 
-The proposed framework represents a significant advancement in brain tumor segmentation, providing more accurate results that could improve treatment planning and patient outcomes.
+The discriminator network is encouraged to discriminate the synthetic labels from the ground truth labels. Adversarial adjustments provided by the discriminator network are fed back to the generator network to help reduce the differences between the synthetic labels and the ground truth labels and reinforce the spatial contiguity with high-order loss terms. The presented method is evaluated on the Brats2017 training dataset. The experiment results demonstrate that the presented method could enhance the spatial contiguity of the segmentation results and improve the segmentation accuracy.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-319-75238-9_11">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

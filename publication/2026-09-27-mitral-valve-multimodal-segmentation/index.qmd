@@ -25,6 +25,17 @@ links:
 
 The team trained models for each imaging modality. For the CT and surgical video tasks, an ensemble generated labels for unannotated examples. Estimates of uncertainty helped the team decide which predictions to use for further training.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Mitral valve segmentation is clinically important for quantitative valve assessment, intervention planning, and computer-assisted mitral valve repair. This challenge addresses mitral valve segmentation across three heterogeneous imaging settings: semi-supervised 3D cardiac CT segmentation, fully supervised 3D transesophageal echocardiography (TEE) segmentation, and semi-supervised frame-level surgical video segmentation. In this work, we present a practical competition solution tailored to these three tracks. For the semi-supervised tracks, we adopt an offline pseudo-labeling strategy to provide stable supervision for unlabeled data.
+
+Supervised models are first trained on limited annotations and then ensembled to generate pseudo labels. To reduce the effect of noisy predictions, we further apply uncertainty-based sample selection and task-specific pseudo-label refinement before semi-supervised retraining. For the fully supervised 3D TEE track, we build a robust Auto3DSeg-based pipeline with five-fold cross-validation, ensemble inference, test-time augmentation, and connected-component post-processing. Across all tracks, our design focuses on maximizing supervision from limited annotations while effectively exploiting unlabeled data when available. At the time of submission, our solution achieved the top performance on the validation leaderboard.
+
+<p class="zl-abstract-source"><a href="https://papers.miccai.org/miccai-2026-sat/MVAA_022.html">Abstract on MICCAI</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

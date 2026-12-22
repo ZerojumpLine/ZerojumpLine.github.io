@@ -68,15 +68,20 @@ links:
   url: https://doi.org/10.1109/TMI.2022.3213983
 ---
 
-## Abstract
+## Summary
 
-Medical image registration is a fundamental task in medical image analysis, with applications ranging from image-guided surgery to longitudinal studies. However, the field lacks standardized benchmarks and evaluation frameworks, making it difficult to compare different approaches. In this work, we present Learn2Reg, a comprehensive multi-task medical image registration challenge that provides standardized datasets and evaluation metrics.
+Learn2Reg compares how well algorithms align medical images across different organs and scan types. The challenge assesses accuracy, robustness, anatomical plausibility and speed, showing where conventional methods can compete with deep learning.
 
-Our challenge encompasses multiple registration tasks including inter-patient, intra-patient, and multi-modal registration scenarios. The framework consists of three main components: (1) a diverse dataset collection covering various anatomical regions and imaging modalities, (2) standardized evaluation metrics that assess both accuracy and robustness, and (3) a comprehensive leaderboard system that enables fair comparison of different approaches.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate the challenge on a large-scale dataset involving multiple institutions and imaging protocols. Results demonstrate the effectiveness of deep learning approaches in medical image registration while highlighting the importance of standardized evaluation frameworks. The challenge provides valuable insights into the current state of the field and identifies areas for future improvement.
+Image registration is a fundamental medical image analysis task, and a wide variety of approaches have been proposed. However, only a few studies have comprehensively compared medical image registration approaches on a wide range of clinically relevant tasks. This limits the development of registration methods, the adoption of research advances into practice, and a fair benchmark across competing approaches. The Learn2Reg challenge addresses these limitations by providing a multi-task medical image registration data set for comprehensive characterisation of deformable registration algorithms. A continuous evaluation will be possible at <https://learn2reg.grand-challenge.org>. Learn2Reg covers a wide range of anatomies (brain, abdomen, and thorax), modalities (ultrasound, CT, MR), availability of annotations, as well as intra- and inter-patient registration evaluation.
 
-Learn2Reg represents a significant contribution to the medical image registration community, providing a standardized platform for method comparison and advancement of the field.
+We established an easily accessible framework for training and validation of 3D registration methods, which enabled the compilation of results of over 65 individual method submissions from more than 20 unique teams. We used a complementary set of metrics, including robustness, accuracy, plausibility, and runtime, enabling unique insight into the current state-of-the-art of medical image registration. This paper describes datasets, tasks, evaluation methods and results of the challenge, as well as results of further analysis of transferability to new datasets, the importance of label supervision, and resulting bias. While no single approach worked best across all tasks, many methodological aspects could be identified that push the performance of medical image registration to new state-of-the-art performance. Furthermore, we demystified the common belief that conventional registration methods have to be much slower than deep-learning-based methods.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/36264729">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

@@ -20,15 +20,20 @@ links:
   url: https://doi.org/10.1038/s41598-017-05848-2
 ---
 
-## Abstract
+## Summary
 
-Isocitrate dehydrogenase 1 (IDH1) mutation status is a critical prognostic factor in low-grade gliomas, traditionally requiring invasive biopsy for determination. Noninvasive prediction of IDH1 status could significantly improve patient management and treatment planning. In this work, we propose Deep Learning based Radiomics (DLR), a novel approach that combines deep learning with traditional radiomics for noninvasive IDH1 prediction.
+Can a network trained to outline a glioma also reveal its molecular characteristics? The study collects features from inside the network and compares them with conventional imaging measurements for predicting IDH1 mutation status.
 
-Our DLR framework integrates convolutional neural networks with radiomics features to capture both high-level image patterns and quantitative imaging biomarkers. The approach consists of three main components: (1) a deep learning module that extracts hierarchical features from brain MRI scans, (2) a radiomics feature extraction module that computes quantitative imaging descriptors, and (3) a fusion module that combines both feature types for final prediction.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our method on a comprehensive dataset of low-grade glioma patients with known IDH1 mutation status. Experimental results demonstrate that DLR significantly outperforms traditional radiomics approaches and deep learning methods alone, achieving high accuracy in IDH1 prediction. The method shows robust performance across different MRI sequences and patient populations.
+Deep learning-based radiomics (DLR) was developed to extract deep information from multiple modalities of magnetic resonance (MR) images. The performance of DLR for predicting the mutation status of isocitrate dehydrogenase 1 (IDH1) was validated in a dataset of 151 patients with low-grade glioma. A modified convolutional neural network (CNN) structure with 6 convolutional layers and a fully connected layer with 4096 neurons was used to segment tumors. Instead of calculating image features from segmented images, as typically performed for normal radiomics approaches, image features were obtained by normalizing the information of the last convolutional layers of the CNN.
 
-DLR represents a significant advancement in noninvasive glioma characterization, providing a more accurate and clinically practical approach to IDH1 prediction that could reduce the need for invasive procedures and improve patient outcomes.
+Fisher vector was used to encode the CNN features from image slices of different sizes. High-throughput features with dimensionality greater than 1.6 × 10⁴ were obtained from the CNN. Paired t-tests and F-scores were used to select CNN features that were able to discriminate IDH1. With the same dataset, the area under the operating characteristic curve (AUC) of the normal radiomics method was 86% for IDH1 estimation, whereas for DLR the AUC was 92%. The AUC of IDH1 estimation was further improved to 95% using DLR based on multiple-modality MR images. DLR could be a powerful way to extract deep information from medical images.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/28710497">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

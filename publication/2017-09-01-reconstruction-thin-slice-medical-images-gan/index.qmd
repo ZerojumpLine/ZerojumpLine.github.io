@@ -18,15 +18,20 @@ links:
   url: https://doi.org/10.1007/978-3-319-67389-9_38
 ---
 
-## Abstract
+## Summary
 
-Thin-slice medical image reconstruction is crucial for improving diagnostic accuracy, particularly when high-resolution scans are unavailable or costly to acquire. Traditional reconstruction methods often struggle with maintaining image quality and anatomical accuracy. In this work, we propose a generative adversarial network approach for reconstructing high-quality thin-slice medical images.
+The network estimates the missing slices between acquired medical images. Training rewards agreement with the reference image and continuity across slices, while a second network checks whether the reconstructed detail looks realistic.
 
-Our method leverages the power of generative adversarial networks to produce high-resolution images from limited or noisy data. The framework consists of three key components: (1) a generator network that learns to reconstruct high-quality images, (2) a discriminator network that ensures realistic output, and (3) a specialized loss function that preserves anatomical details and structural integrity.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical imaging datasets, including brain MRI and chest CT scans. Experimental results demonstrate that our GAN-based method significantly improves reconstruction quality compared to traditional approaches. The method shows excellent performance in preserving fine anatomical details and reducing artifacts commonly found in thin-slice imaging.
+Slice thickness is a very important parameter for medical imaging such as magnetic resonance (MR) imaging or computed tomography (CT). Thinner slice imaging obviously provides higher spatial resolution and more diagnostic information, however also involves higher imaging cost both in time and expense. For the sake of efficiency, a relatively thick slice interval is usually used in the daily routine medical imaging. A novel generative adversarial network was proposed in this paper to reconstruct medical images with thinner slice thickness from regular thick slice images. A fully convolutional network with three-dimensional convolutional kernels and residual blocks was firstly applied to generate the slices between the imaging intervals.
 
-The proposed framework represents a significant advancement in medical image reconstruction, providing more accurate results that could improve diagnostic quality and patient outcomes.
+A novel perceptual loss function was proposed to guarantee both the pixel similarity and the spatial coherence in 3D. Moreover, a discriminator network with a sustained adversarial loss was utilized to push the solution to be more realistic. 43 pairs of MR images were used to validate the performance of the proposed method. The presented method is able to recover preoperative t2flair MR images with slice thickness of 2 mm from routine t2flair MR images with thickness of 6 mm. The reconstruction results on two datasets show the superiority of the presented method over other competitive image reconstruction methods.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-319-67389-9_38">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

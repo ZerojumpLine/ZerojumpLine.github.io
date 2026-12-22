@@ -30,15 +30,20 @@ links:
   url: https://github.com/ZerojumpLine/Robust-Skin-Lesion-Classification
 ---
 
-## Abstract
+## Summary
 
-Domain shifts pose significant challenges for deploying medical image analysis models in clinical settings, where performance degradation can have serious consequences. Traditional approaches for estimating model performance under domain shifts often rely on global confidence scores, which may not accurately reflect performance across different classes. In this work, we propose a novel approach for estimating model performance under domain shifts using class-specific confidence scores.
+A single confidence correction can hide errors in rare classes. Calibrating each class separately helped estimate classification accuracy and segmentation Dice scores on new datasets without access to their reference labels.
 
-Our method introduces a class-specific confidence estimation framework that provides more granular performance predictions for each class. The approach consists of two main components: (1) a class-specific confidence estimator that learns to predict performance for individual classes, and (2) a domain shift detector that identifies when the model is operating in a shifted domain.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical image segmentation datasets with known domain shifts, including cross-scanner and cross-institution scenarios. Experimental results demonstrate that our class-specific confidence scores provide more accurate performance estimates compared to global confidence measures. The method shows particular effectiveness for minority classes, which are often most affected by domain shifts.
+Machine learning models are typically deployed in a test setting that differs from the training setting, potentially leading to decreased model performance because of domain shift. If we could estimate the performance that a pre-trained model would achieve on data from a specific deployment setting, for example a certain clinic, we could judge whether the model could safely be deployed or if its performance degrades unacceptably on the specific data. Existing approaches estimate this based on the confidence of predictions made on unlabeled test data from the deployment's domain. We find existing methods struggle with data that present class imbalance, because the methods used to calibrate confidence do not account for bias induced by class imbalance, consequently failing to estimate class-wise accuracy.
 
-The proposed framework represents a significant advancement in domain shift detection and performance estimation, providing more reliable confidence measures that could improve the safe deployment of medical AI systems.
+Here, we introduce class-wise calibration within the framework of performance estimation for imbalanced datasets. Specifically, we derive class-specific modifications of state-of-the-art confidence-based model evaluation methods including temperature scaling (TS), difference of confidences (DoC), and average thresholded confidence (ATC). We also extend the methods to estimate Dice similarity coefficient (DSC) in image segmentation. We conduct experiments on four tasks and find the proposed modifications consistently improve the estimation accuracy for imbalanced datasets. Our methods improve accuracy estimation by 18% in classification under natural domain shifts, and double the estimation accuracy on segmentation tasks, when compared with prior methods.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2207.09957">Abstract on arXiv</a></p>
+
+</details>
 
 ## BibTeX
 

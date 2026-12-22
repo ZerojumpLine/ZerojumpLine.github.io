@@ -27,15 +27,20 @@ links:
   url: https://github.com/ZerojumpLine/JCSAugment
 ---
 
-## Abstract
+## Summary
 
-Data augmentation is a crucial technique for improving the performance and robustness of deep learning models in medical image segmentation. Traditional approaches apply the same augmentation strategy to all classes, which may not be optimal since different anatomical structures have varying characteristics and challenges. In this work, we propose a novel framework for joint optimization of class-specific training- and test-time data augmentation in segmentation tasks.
+The image transformations that help a model recognise one anatomical structure may hinder another. This study learns which transformations to apply for each class and jointly optimises their use during training and prediction.
 
-Our approach introduces class-specific augmentation policies that are learned during training and can be adapted at test time. The framework consists of two main components: (1) a class-specific augmentation module that learns optimal augmentation strategies for each class, and (2) a test-time adaptation mechanism that fine-tunes these strategies based on the input data.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our method on multiple medical image segmentation datasets, including brain tumor segmentation and multi-organ segmentation. Experimental results demonstrate that our class-specific augmentation approach significantly outperforms standard augmentation techniques, achieving improved segmentation accuracy and robustness across different anatomical structures.
+This paper presents an effective and general data augmentation framework for medical image segmentation. We adopt a computationally efficient and data-efficient gradient-based meta-learning scheme to explicitly align the distribution of training and validation data which is used as a proxy for unseen test data. We improve the current data augmentation strategies with two core designs. First, we learn class-specific training-time data augmentation (TRA) effectively increasing the heterogeneity within the training subsets and tackling the class imbalance common in segmentation.
 
-The proposed framework provides a more principled approach to data augmentation in medical image segmentation, offering better performance while maintaining interpretability and clinical relevance.
+Second, we jointly optimize TRA and test-time data augmentation (TEA), which are closely connected as both aim to align the training and test data distribution but were so far considered separately in previous works. We demonstrate the effectiveness of our method on four medical image segmentation tasks across different scenarios with two state-of-the-art segmentation models, DeepMedic and nnU-Net. Extensive experimentation shows that the proposed data augmentation framework can significantly and consistently improve the segmentation performance when compared to existing solutions. Code is publicly available at <https://github.com/ZerojumpLine/JCSAugment>.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/37276115">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

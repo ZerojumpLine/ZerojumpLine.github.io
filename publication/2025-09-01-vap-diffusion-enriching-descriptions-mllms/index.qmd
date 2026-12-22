@@ -23,15 +23,20 @@ links:
   url: https://github.com/YiBaiHP/VAP-Diffusion
 ---
 
-## Abstract
+## Summary
 
-Medical image generation has significant potential for data augmentation, training, and educational purposes. However, generating realistic and anatomically accurate medical images remains challenging, particularly when using text descriptions that may lack detailed anatomical information. In this work, we propose VAP-Diffusion, a novel approach that leverages multimodal large language models (MLLMs) to enrich descriptions for enhanced medical image generation.
+The same diagnostic label can describe images with very different appearances. VAP-Diffusion adds visual details to training prompts and checks new combinations of attributes against examples the model has seen.
 
-Our method introduces a description enrichment framework that uses MLLMs to enhance text prompts with detailed anatomical and pathological information. The framework consists of three key components: (1) an MLLM-based description enrichment module that adds anatomical details to input prompts, (2) a diffusion-based image generation module that produces high-quality medical images, and (3) an anatomical consistency module that ensures generated images maintain clinical relevance.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical imaging datasets, including brain MRI and chest X-ray images. Experimental results demonstrate that our MLLM-enriched approach significantly improves image quality and anatomical accuracy compared to traditional text-to-image generation methods. The method shows excellent performance in generating diverse and clinically relevant medical images.
+As the appearance of medical images is influenced by multiple underlying factors, generative models require rich attribute information beyond labels to produce realistic and diverse images. For instance, generating an image of skin lesion with specific patterns demands descriptions that go beyond diagnosis, such as shape, size, texture, and color. However, such detailed descriptions are not always accessible. To address this, we explore a framework, termed Visual Attribute Prompts (VAP)-Diffusion, to leverage external knowledge from pre-trained Multi-modal Large Language Models (MLLMs) to improve the quality and diversity of medical image generation.
 
-The proposed framework represents a significant advancement in medical image generation, providing more accurate and useful synthetic data that could improve AI model training and clinical education.
+First, to derive descriptions from MLLMs without hallucination, we design a series of prompts following Chain-of-Thoughts for common medical imaging tasks, including dermatologic, colorectal, and chest X-ray images. Generated descriptions are utilized during training and stored across different categories. During testing, descriptions are randomly retrieved from the corresponding category for inference. Moreover, to make the generator robust to unseen combination of descriptions at the test time, we propose a Prototype Condition Mechanism that restricts test embeddings to be similar to those from training. Experiments on three common types of medical imaging across four datasets verify the effectiveness of VAP-Diffusion.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2506.23641">Abstract on arXiv</a></p>
+
+</details>
 
 ## BibTeX
 

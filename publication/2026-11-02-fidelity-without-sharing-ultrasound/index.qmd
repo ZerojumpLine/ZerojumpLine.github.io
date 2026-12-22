@@ -31,6 +31,19 @@ links:
 
 A change in scanner or acquisition conditions can affect the detail recovered by a super-resolution model. UNIT translates incoming images towards the appearance expected by the trained model, using information retained in that model to guide the translation.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+<p class="zl-abstract-source">Adapted for this page. <a href="https://doi.org/10.1016/j.neucom.2026.135567">Read the original abstract</a></p>
+
+Ultrasound super-resolution models learn from images acquired with particular scanners and settings. A different acquisition protocol can change the appearance of tissue as well as the way fine detail is lost. When a hospital cannot access the scans used to train a model, it needs a way to adapt the model to those changes using only the incoming images.
+
+UNIT uses the trained model itself as a record of the original image characteristics. It draws on features from intermediate layers to adjust the appearance of the new scans before reconstruction. During this process, it checks that anatomical structures remain consistent across different forms of degradation. A final matching step helps the reconstructed image retain the appearance of the input scan.
+
+The evaluation covered two public datasets and two hospital datasets. Across three transfers between imaging settings, the average gain in peak signal-to-noise ratio was 1.60 dB over the comparison methods. The study also assessed how well the reconstruction preserved anatomical structure and fine detail.
+
+</details>
+
 ## BibTeX
 
 ```{=html}

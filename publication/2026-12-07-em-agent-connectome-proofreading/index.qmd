@@ -28,6 +28,17 @@ links:
 
 The agent chooses which views to inspect as it follows a potential segmentation error through a volume. It links each decision to the sections that support it. The study compares this approach with trained detectors on mouse and fly brain data.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Proofreading, the correction of segmentation errors, is essential for reconstructing connectomes from electron microscopy (EM) and thus for understanding neural circuits. Existing methods classify fixed views of each candidate site with detectors trained on annotated errors, whereas expert proofreaders navigate the EM volume and weigh the evidence they find. We therefore formulate proofreading as evidence gathering and introduce EM-Agent and its environment EM-Arena. EM-Agent is a frozen vision-language model (VLM) that selects its own views of the raw EM volume in EM-Arena and assesses them against written evidence criteria. For example, a membrane separating two parts of an object is admissible evidence of two cells only if it persists across consecutive EM sections.
+
+Each decision is returned as an evidence chain, with every claim linked to the views it cites. On merge errors in mouse visual cortex, EM-Agent achieves an AUROC (×100) of 88.1, compared with 82.7 for the best of five trained detectors and 69.1 for the same VLM given that detector's fixed views. It also surpasses the detectors on a fly brain, on another mouse-cortex volume and on split errors. These observations challenge the reliance on detectors trained on annotated errors, and we expect them to encourage a rethinking of proofreading as evidence gathering. EM-Arena is available at <https://github.com/fdu-farm/EM-Agent>; the test sets built from public data and their evidence chains will be released.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2612.10489">Abstract on arXiv</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

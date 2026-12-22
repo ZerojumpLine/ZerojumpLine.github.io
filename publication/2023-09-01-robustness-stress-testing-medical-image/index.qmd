@@ -17,15 +17,20 @@ links:
   url: https://doi.org/10.1007/978-3-031-44336-7_17
 ---
 
-## Abstract
+## Summary
 
-Robustness stress testing is crucial for ensuring the reliability of medical image classification models in clinical settings, where performance degradation can have serious consequences. Traditional evaluation approaches often focus on average performance metrics, failing to identify potential failure modes and vulnerabilities. In this work, we propose a comprehensive framework for robustness stress testing in medical image classification.
+How quickly does a classifier lose accuracy as an image degrades? The study applies five types of changes at six severity levels to chest X-rays and skin images, revealing differences in robustness across models and patient groups.
 
-Our method introduces systematic stress testing procedures that evaluate model performance under various challenging conditions. The framework consists of three key components: (1) a stress test generator that creates challenging scenarios, (2) a robustness evaluation module that assesses model performance under stress, and (3) a failure mode analysis system that identifies potential vulnerabilities.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical image classification datasets with various stress conditions, including noise, artifacts, and domain shifts. Experimental results demonstrate that our stress testing framework effectively identifies model vulnerabilities and provides insights into failure modes. The method shows particular effectiveness in detecting robustness issues that may not be apparent through standard evaluation procedures.
+Deep neural networks have shown impressive performance for image-based disease detection. Performance is commonly evaluated through clinical validation on independent test sets to demonstrate clinically acceptable accuracy. Reporting good performance metrics on test sets, however, is not always a sufficient indication of the generalizability and robustness of an algorithm. In particular, when the test data is drawn from the same distribution as the training data, the iid test set performance can be an unreliable estimate of the accuracy on new data. In this paper, we employ stress testing to assess model robustness and subgroup performance disparities in disease detection models.
 
-The proposed framework represents a significant advancement in medical AI evaluation, providing more comprehensive assessment that could improve the safe deployment of medical image classification systems.
+We design progressive stress testing using five different bidirectional and unidirectional image perturbations with six different severity levels. As a use case, we apply stress tests to measure the robustness of disease detection models for chest X-ray and skin lesion images, and demonstrate the importance of studying class and domain-specific model behaviour. Our experiments indicate that some models may yield more robust and equitable performance than others. We also find that pretraining characteristics play an important role in downstream robustness. We conclude that progressive stress testing is a viable and important tool and should become standard practice in the clinical validation of image-based disease detection models.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-031-44336-7_17">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

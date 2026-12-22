@@ -28,6 +28,15 @@ links:
 
 The benchmark uses 50 surgical recordings with frame-level annotations for 12 action classes. Four temporal models are evaluated on both the actions they identify and the boundaries they place between successive actions.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Fine-grained action segmentation during renorrhaphy in robot-assisted partial nephrectomy requires frame-level recognition of visually similar suturing gestures with variable duration and substantial class imbalance. The SIA-RAPN benchmark defines this problem on 50 clinical videos acquired with the da Vinci Xi system and annotated with 12 frame-level labels. The benchmark compares four temporal models built on I3D features: MS-TCN++, AsFormer, TUT, and DiffAct. Evaluation uses balanced accuracy, edit score, segmental F1 at overlap thresholds of 10, 25, and 50, frame-wise accuracy, and frame-wise mean average precision. In addition to the primary evaluation across five released split configurations on SIA-RAPN, the benchmark reports cross-domain results on a separate single-port RAPN dataset. Across the strongest reported values over those five runs on the primary dataset, DiffAct achieves the highest F1, frame-wise accuracy, edit score, and frame mAP, while MS-TCN++ attains the highest balanced accuracy.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2604.09051">Abstract on arXiv</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

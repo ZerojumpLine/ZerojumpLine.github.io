@@ -24,15 +24,20 @@ links:
   url: https://doi.org/10.1109/JBHI.2022.3140236
 ---
 
-## Abstract
+## Summary
 
-Breast cancer diagnosis often requires information from multiple imaging modalities, with MRI and ultrasound providing complementary information about tumor characteristics. However, effectively combining information from different modalities remains challenging due to their inherent differences in image characteristics and feature representations. In this work, we propose a novel approach for breast tumor classification that disentangles modality-specific features while leveraging complementary information.
+MUM-Net separates features shared by breast MRI and ultrasound from those specific to each scan type. It combines both views to predict lymph node involvement, tumour grade and Ki-67 levels.
 
-Our framework introduces a modality disentanglement module that separates modality-specific and modality-invariant features from MRI and ultrasound images. The approach consists of three key components: (1) a modality-specific encoder that extracts unique features from each modality, (2) a modality-invariant encoder that captures shared characteristics, and (3) a fusion module that combines both feature types for final classification.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our method on a comprehensive dataset of breast tumor cases with both MRI and ultrasound imaging. Experimental results demonstrate that our modality disentanglement approach significantly improves classification accuracy compared to traditional multi-modal fusion methods. The method shows robust performance across different tumor types and imaging conditions.
+Dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI) and ultrasound (US), which are two common modalities for clinical breast tumor diagnosis besides Mammograms, can provide different and complementary information for the same tumor regions. Although many machine learning methods have been proposed for breast tumor classification based on either single modality, it remains unclear how to further boost the classification performance by utilizing paired multi-modality information with different dimensions. In this paper, we propose MRI-US multi-modality network (MUM-Net) to classify breast tumor into different subtypes based on 3D MR and 2D US images. The key insight of MUM-Net is that we explicitly distill modality-agnostic features for tumor classification.
 
-The proposed framework represents a significant advancement in multi-modal breast cancer diagnosis, providing more accurate classification while maintaining interpretability of modality-specific contributions.
+Specifically, we first adopt a discrimination-adaption module to decompose features into modality-agnostic and modality-specific ones with min-max training strategies. Then, we propose a feature fusion module to increase the compactness of the modality-agnostic features by utilizing an affinity matrix with nearest neighbour selection. We build a paired MRI-US breast tumor classification dataset containing 502 cases with three clinical indicators to validate the proposed method. In three tasks including lymph node metastasis, histological grade and Ki-67 level, MUM-Net achieves AUC scores of 0.8581, 0.8965 and 0.8577, outperforming other counterparts which are based on single task or single modality by a wide margin. In addition, we find that the extracted modality-agnostic features can help the network focus on the tumor regions in both modalities.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/34982706">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

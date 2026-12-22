@@ -26,6 +26,17 @@ links:
 
 US-Seg learns to recover missing parts of masks across pairs of ultrasound images. At inference, it uses a labelled reference to find the same structure in another image without updating the model weights or asking for further prompts.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Recent ultrasound foundation models have demonstrated strong feature extraction capabilities across organs, tasks, and imaging conditions. However, converting these representations into segmentation still requires finetuning on annotated target data. To reduce reliance on task-specific finetuning, existing universal ultrasound segmentation methods typically adopt prompt-based target specification, mainly through spatial prompts in SAM-style models or task prompts exemplified by MOFO. Yet, directly segmenting targets unseen during training still requires repeated per-image interaction or target-specific adaptation. We propose US-Seg, a universal ultrasound segmentation framework that uses only a single annotated reference to specify the target and directly predicts its mask in query images without finetuning.
+
+The fundamental insight of US-Seg is to reformulate segmentation from direct image-to-label mapping for predefined targets into a shared structural recovery process learned from heterogeneous reference-query pairs through masked label reconstruction, thereby making a single reference sufficient for target specification. Boundary-centric label masking emphasizes ambiguous boundaries, encouraging transferable structural cues rather than target-specific appearance patterns. Using these structure-enriched representations, multi-level bidirectional reference-query interaction aligns the reference-defined target with the query. Finally, a prediction-aware iterative decoder uses intermediate predictions to progressively correct residual structural errors under reference guidance. Without repeated interaction or laborious annotation, US-Seg achieves an average Dice of 81.85% across six evaluations covering cross-site and cross-task generalization, outperforming the strongest label-reference method by 24.30%, while also delivering the best in-domain performance.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2611.28740">Abstract on arXiv</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

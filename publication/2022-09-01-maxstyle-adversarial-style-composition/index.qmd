@@ -20,15 +20,20 @@ links:
   url: https://doi.org/10.1007/978-3-031-16443-9_15
 ---
 
-## Abstract
+## Summary
 
-Medical image segmentation often faces challenges with domain shifts and style variations that can significantly impact model performance. Traditional approaches may struggle to maintain robustness across different imaging styles and protocols. In this work, we propose MaxStyle, an adversarial style composition approach for robust medical image segmentation.
+MaxStyle searches for changes in image appearance that make segmentation difficult. The model trains on these challenging examples to learn anatomical features that remain useful across scanners and imaging protocols.
 
-Our method introduces an adversarial training framework that generates diverse style variations to improve model robustness. The framework consists of three key components: (1) a style composition module that creates diverse imaging styles, (2) an adversarial training mechanism that challenges the segmentation model, and (3) a robust segmentation network that learns to handle style variations.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical imaging datasets with style variations, including cross-scanner and cross-institution scenarios. Experimental results demonstrate that our MaxStyle approach significantly improves segmentation robustness compared to traditional methods. The method shows excellent performance in handling style variations while maintaining segmentation accuracy.
+Convolutional neural networks (CNNs) have achieved remarkable segmentation accuracy on benchmark datasets where training and test sets are from the same domain, yet their performance can degrade significantly on unseen domains, which hinders the deployment of CNNs in many clinical scenarios. Most existing works improve model out-of-domain (OOD) robustness by collecting multi-domain datasets for training, which is expensive and may not always be feasible due to privacy and logistical issues. In this work, we focus on improving model robustness using a single-domain dataset only. We propose a novel data augmentation framework called MaxStyle, which maximizes the effectiveness of style augmentation for model OOD performance.
 
-The proposed framework represents a significant advancement in robust medical image segmentation, providing more reliable results that could improve clinical applications across different imaging protocols.
+It attaches an auxiliary style-augmented image decoder to a segmentation network for robust feature learning and data augmentation. Importantly, MaxStyle augments data with improved image style diversity and hardness, by expanding the style space with noise and searching for the worst-case style composition of latent features via adversarial training. With extensive experiments on multiple public cardiac and prostate MR datasets, we demonstrate that MaxStyle leads to significantly improved out-of-distribution robustness against unseen corruptions as well as common distribution shifts across multiple, different, unseen sites and unknown image sequences under both low- and high-training data settings. The code can be found at <https://github.com/cherise215/MaxStyle>.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-031-16443-9_15">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

@@ -28,15 +28,20 @@ links:
   url: https://github.com/ZerojumpLine/Robust-Medical-Segmentation
 ---
 
-## Abstract
+## Summary
 
-Class imbalance is a pervasive challenge in medical image segmentation, where certain anatomical structures or pathological regions may be significantly underrepresented in the training data. This imbalance often leads to overfitting, where neural networks memorize the training data rather than learning generalizable features. In this work, we present a comprehensive analysis of overfitting behavior under class imbalance conditions in medical image segmentation.
+A segmentation network can miss small structures in new scans even after fitting the training data closely. The study traces this behaviour to a shift in the model’s scores for rare classes and tests ways to counter it.
 
-Our study investigates the relationship between class imbalance ratios and overfitting patterns across different network architectures and training strategies. We identify key factors that contribute to overfitting, including the degree of class imbalance, network capacity, and regularization techniques. Through extensive experiments on multiple medical imaging datasets, we demonstrate that overfitting manifests differently across classes, with minority classes being particularly susceptible.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We propose several strategies to mitigate overfitting under class imbalance, including adaptive learning rates, class-specific regularization, and curriculum learning approaches. Our analysis provides insights into the fundamental mechanisms driving overfitting in imbalanced medical image segmentation tasks and offers practical guidelines for model development.
+Class imbalance poses a challenge for developing unbiased, accurate predictive models. In particular, in image segmentation neural networks may overfit to the foreground samples from small structures, which are often heavily under-represented in the training set, leading to poor generalization. In this study, we provide new insights on the problem of overfitting under class imbalance by inspecting the network behavior. We find empirically that when training with limited data and strong class imbalance, at test time the distribution of logit activations may shift across the decision boundary, while samples of the well-represented class seem unaffected. This bias leads to a systematic under-segmentation of small structures.
 
-The findings from this work contribute to a better understanding of neural network behavior under class imbalance conditions and provide a foundation for developing more robust segmentation models in medical imaging applications.
+This phenomenon is consistently observed for different databases, tasks and network architectures. To tackle this problem, we introduce new asymmetric variants of popular loss functions and regularization techniques including a large margin loss, focal loss, adversarial training, mixup and data augmentation, which are explicitly designed to counter logit shift of the under-represented classes. Extensive experiments are conducted on several challenging segmentation tasks. Our results demonstrate that the proposed modifications to the objective function can lead to significantly improved segmentation accuracy compared to baselines and alternative approaches.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/33351758">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

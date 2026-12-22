@@ -22,15 +22,20 @@ links:
   url: https://doi.org/10.1007/978-3-031-20050-2_42
 ---
 
-## Abstract
+## Summary
 
-Long-tailed category distribution combined with domain shifts presents significant challenges in medical image analysis, where rare conditions may be underrepresented and domain variations can further exacerbate the imbalance. Traditional approaches often struggle with both challenges simultaneously. In this work, we propose a novel approach for tackling long-tailed category distribution under domain shifts.
+Rare categories are particularly difficult to recognise when test images come from a different setting. The method uses relationships between categories to generate training examples and tests how well that knowledge transfers to new domains.
 
-Our method introduces a comprehensive framework that addresses both long-tailed distribution and domain shift challenges. The framework consists of three key components: (1) a balanced sampling strategy that addresses category imbalance, (2) a domain adaptation module that handles domain shifts, and (3) a unified training approach that optimizes for both challenges simultaneously.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple medical imaging datasets with long-tailed distributions and domain shifts. Experimental results demonstrate that our method significantly improves performance on rare categories while maintaining robustness across domains. The approach shows particular effectiveness in handling the challenging combination of long-tailed distribution and domain shifts.
+Machine learning models fail to perform well on real-world applications when 1) the category distribution P(Y) of the training dataset suffers from long-tailed distribution and 2) the test data is drawn from different conditional distributions P(X|Y). Existing approaches cannot handle the scenario where both issues exist, which however is common for real-world applications. In this study, we took a step forward and looked into the problem of long-tailed classification under domain shifts. We designed three novel core functional blocks including Distribution Calibrated Classification Loss, Visual-Semantic Mapping and Semantic-Similarity Guided Augmentation.
 
-The proposed framework represents a significant advancement in handling complex real-world scenarios in medical imaging, providing more robust and balanced performance across different categories and domains.
+Furthermore, we adopted a meta-learning framework which integrates these three blocks to improve domain generalization on unseen target domains. Two new datasets were proposed for this problem, named AWA2-LTS and ImageNet-LTS. We evaluated our method on the two datasets and extensive experimental results demonstrate that our proposed method can achieve superior performance over state-of-the-art long-tailed/domain generalization approaches and the combinations. Source codes and datasets can be found at our project page <https://xiaogu.site/LTDS>.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-031-20050-2_42">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

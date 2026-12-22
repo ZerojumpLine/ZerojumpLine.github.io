@@ -25,15 +25,20 @@ links:
   url: https://github.com/ZerojumpLine/DecGAN
 ---
 
-## Abstract
+## Summary
 
-Chest X-ray image decomposition is crucial for improving diagnostic accuracy by separating different anatomical structures. However, traditional approaches often struggle with maintaining anatomical accuracy, particularly when dealing with unpaired data. In this work, we propose a novel approach that encodes CT anatomy knowledge to guide unpaired chest X-ray image decomposition.
+DecGAN learns from CT how different anatomical structures overlap in a chest X-ray. It separates their contributions without requiring paired scans and tests whether suppressing bone improves the detection of lung disease.
 
-Our method leverages the rich anatomical information available in CT scans to guide the decomposition of chest X-ray images, even without paired training data. The framework consists of three key components: (1) an anatomy knowledge encoder that learns structural information from CT scans, (2) an unpaired learning framework that transfers anatomical knowledge to X-ray domain, and (3) a decomposition module that produces anatomically accurate component images.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on a large dataset of chest X-ray images with expert annotations. Experimental results demonstrate that our anatomy-guided approach significantly improves decomposition quality compared to existing methods. The method shows excellent performance in maintaining anatomical accuracy while providing clear separation of different tissue types.
+Although chest X-ray (CXR) offers a 2D projection with overlapped anatomies, it is widely used for clinical diagnosis. There is clinical evidence supporting that decomposing an X-ray image into different components (e.g., bone, lung and soft tissue) improves diagnostic value. We hereby propose a decomposition generative adversarial network (DecGAN) to anatomically decompose a CXR image but with unpaired data. We leverage the anatomy knowledge embedded in CT, which features a 3D volume with clearly visible anatomies. Our key idea is to embed CT priori decomposition knowledge into the latent space of unpaired CXR autoencoder.
 
-The proposed framework represents a significant advancement in chest X-ray analysis, providing more accurate decomposition that could improve diagnostic accuracy and clinical interpretation.
+Specifically, we train DecGAN with a decomposition loss, adversarial losses, cycle-consistency losses and a mask loss to guarantee that the decomposed results of the latent space preserve realistic body structures. Extensive experiments demonstrate that DecGAN provides superior unsupervised CXR bone suppression results and the feasibility of modulating CXR components by latent space disentanglement. Furthermore, we illustrate the diagnostic value of DecGAN and demonstrate that it outperforms the state-of-the-art approaches in terms of predicting 11 out of 14 common lung diseases.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1007/978-3-030-32226-7_31">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 

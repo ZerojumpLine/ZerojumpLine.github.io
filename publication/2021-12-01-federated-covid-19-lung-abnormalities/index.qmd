@@ -36,15 +36,20 @@ links:
   url: https://doi.org/10.1038/s41746-021-00431-6
 ---
 
-## Abstract
+## Summary
 
-The COVID-19 pandemic has highlighted the critical need for rapid and accurate diagnostic tools, with chest CT imaging playing a crucial role in detecting lung abnormalities. However, developing robust AI models for COVID-19 detection requires large, diverse datasets that are often distributed across multiple institutions, raising privacy and data sharing concerns. In this work, we present a federated learning approach for detecting COVID-19 lung abnormalities in CT images across multiple institutions while preserving data privacy.
+Hospitals trained a model to detect lung abnormalities on chest CT while keeping patient scans at each site. Independent datasets from mainland China and Germany tested how well the model generalised across healthcare systems.
 
-Our federated learning framework enables collaborative model training without sharing raw patient data between institutions. The approach consists of three key components: (1) a distributed training protocol that allows local model updates, (2) a secure aggregation mechanism that combines model parameters without exposing individual data, and (3) a validation framework that ensures model performance across diverse populations.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on a multinational dataset involving multiple institutions across different countries. Experimental results demonstrate that federated learning achieves comparable performance to centralized training while maintaining data privacy. The method shows robust performance across different populations and imaging protocols, providing a scalable solution for COVID-19 detection.
+Data privacy mechanisms are essential for rapidly scaling medical training databases to capture the heterogeneity of patient data distributions toward robust and generalizable machine learning systems. In the current COVID-19 pandemic, a major focus of artificial intelligence (AI) is interpreting chest CT, which can be readily used in the assessment and management of the disease. This paper demonstrates the feasibility of a federated learning method for detecting COVID-19 related CT abnormalities with external validation on patients from a multinational study.
 
-The proposed framework represents a significant advancement in privacy-preserving medical AI, demonstrating the potential for collaborative model development while maintaining strict privacy standards.
+We recruited 132 patients from seven multinational different centers, with three internal hospitals from Hong Kong for training and testing, and four external, independent datasets from Mainland China and Germany, for validating model generalizability. We also conducted case studies on longitudinal scans for automated estimation of lesion burden for hospitalized COVID-19 patients. We explore the federated learning algorithms to develop a privacy-preserving AI model for COVID-19 medical image diagnosis with good generalization capability on unseen multinational datasets. Federated learning could provide an effective mechanism during pandemics to rapidly develop clinically useful AI across institutions and countries overcoming the burden of central aggregation of large amounts of sensitive data.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/33782526">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

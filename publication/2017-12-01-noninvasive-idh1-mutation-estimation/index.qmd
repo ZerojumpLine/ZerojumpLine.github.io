@@ -23,17 +23,31 @@ links:
   url: https://doi.org/10.1007/s00330-016-4653-3
 ---
 
-## Abstract
+## Summary
 
-Isocitrate dehydrogenase 1 (IDH1) mutation status is a critical prognostic factor in grade II gliomas, traditionally requiring invasive biopsy for determination. Noninvasive prediction of IDH1 status could significantly improve patient management and treatment planning. In this work, we propose a quantitative radiomics approach for noninvasive estimation of IDH1 mutation status in grade II gliomas.
+The study uses features from T2-FLAIR MRI to estimate whether a grade II glioma carries an IDH1 mutation. The researchers compared predictions with DNA sequencing and tested the method in an independent group of 30 patients.
 
-Our method leverages quantitative imaging features extracted from conventional MRI sequences to predict IDH1 mutation status without requiring invasive procedures. The framework consists of three key components: (1) a comprehensive radiomics feature extraction module that captures quantitative imaging biomarkers, (2) a feature selection mechanism that identifies the most predictive features, and (3) a prediction model that provides noninvasive IDH1 estimation.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on a large cohort of grade II glioma patients with confirmed IDH1 mutation status. Experimental results demonstrate that our quantitative radiomics approach significantly improves prediction accuracy compared to traditional methods. The method shows robust performance across different MRI protocols and provides valuable insights into the relationship between imaging features and molecular characteristics.
+**Objective.** The status of isocitrate dehydrogenase 1 (IDH1) is highly correlated with the development, treatment and prognosis of glioma. We explored a noninvasive method to reveal IDH1 status by using a quantitative radiomics approach for grade II glioma.
 
-The proposed framework represents a significant advancement in noninvasive glioma characterization, providing more accurate IDH1 prediction that could reduce the need for invasive procedures and improve patient outcomes. 
+**Methods.** A primary cohort consisting of 110 patients pathologically diagnosed with grade II glioma was retrospectively studied. The radiomics method developed in this paper includes image segmentation, high-throughput feature extraction, radiomics sequencing, feature selection and classification. Using the leave-one-out cross-validation (LOOCV) method, the classification result was compared with the real IDH1 situation from Sanger sequencing. Another independent validation cohort containing 30 patients was utilised to further test the method.
 
-The findings from this study provide valuable insights into noninvasive glioma characterization and could inform the development of more accurate diagnostic tools for IDH1 mutation prediction.
+**Results.** A total of 671 high-throughput features were extracted and quantized. 110 features were selected by improved genetic algorithm. In LOOCV, the noninvasive IDH1 status estimation based on the proposed approach presented an estimation accuracy of 0.80, sensitivity of 0.83 and specificity of 0.74. Area under the receiver operating characteristic curve reached 0.86. Further validation on the independent cohort of 30 patients produced similar results.
+
+**Conclusions.** Radiomics is a potentially useful approach for estimating IDH1 mutation status noninvasively using conventional T2-FLAIR MRI images. The estimation accuracy could potentially be improved by using multiple imaging modalities.
+
+**Key points**
+
+- Noninvasive IDH1 status estimation can be obtained with a radiomics approach.
+- Automatic and quantitative processes were established for noninvasive biomarker estimation.
+- High-throughput MRI features are highly correlated to IDH1 states.
+- Area under the ROC curve of the proposed estimation method reached 0.86.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/28004160">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

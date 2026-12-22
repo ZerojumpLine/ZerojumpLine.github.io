@@ -23,15 +23,20 @@ links:
   url: https://doi.org/10.1016/j.media.2022.102597
 ---
 
-## Abstract
+## Summary
 
-Data augmentation is crucial for improving the robustness and generalization of deep learning models in medical image segmentation. However, traditional augmentation techniques often fail to capture the complex variations present in real medical images. In this work, we propose a novel approach for enhancing MR image segmentation through realistic adversarial data augmentation.
+A model learns to generate plausible changes to MR images that challenge a segmentation network during training. These examples helped the network generalise when only a small number of annotated scans were available.
 
-Our method introduces an adversarial training framework that generates realistic augmented samples by learning the underlying data distribution of medical images. The approach consists of two key components: (1) a realistic data generator that produces augmented samples that maintain anatomical plausibility, and (2) a segmentation network that learns robust features from both original and augmented data.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple MR image segmentation tasks, including brain tumor segmentation and cardiac structure segmentation. Experimental results demonstrate that our realistic adversarial augmentation significantly improves segmentation performance compared to traditional augmentation methods. The generated samples maintain anatomical consistency while introducing meaningful variations that enhance model robustness.
+The success of neural networks on medical image segmentation tasks typically relies on large labeled datasets for model training. However, acquiring and manually labeling a large medical image set is resource-intensive, expensive, and sometimes impractical due to data sharing and privacy issues. To address this challenge, we propose AdvChain, a generic adversarial data augmentation framework, aiming at improving both the diversity and effectiveness of training data for medical image segmentation tasks. AdvChain augments data with dynamic data augmentation, generating randomly chained photo-metric and geometric transformations to resemble realistic yet challenging imaging variations to expand training data.
 
-The proposed framework represents a significant advancement in medical image augmentation, providing more effective training data that leads to improved segmentation performance and better generalization to unseen data.
+By jointly optimizing the data augmentation model and a segmentation network during training, challenging examples are generated to enhance network generalizability for the downstream task. The proposed adversarial data augmentation does not rely on generative networks and can be used as a plug-in module in general segmentation networks. It is computationally efficient and applicable for both low-shot supervised and semi-supervised learning. We analyze and evaluate the method on two MR image segmentation tasks: cardiac segmentation and prostate segmentation with limited labeled data. Results show that the proposed approach can alleviate the need for labeled data while improving model generalization ability, indicating its practical value in medical imaging applications.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/36095907">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

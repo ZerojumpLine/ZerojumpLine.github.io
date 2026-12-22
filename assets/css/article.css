@@ -13,6 +13,36 @@ figcaption {
   color: var(--zl-muted);
 }
 
+/* Publication summaries and expandable abstracts */
+#summary:has(> .zl-abstract) > p,
+.zl-abstract {
+  max-width: 76ch;
+  overflow-wrap: anywhere;
+}
+.zl-abstract {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: 6rem;
+}
+.zl-abstract > summary {
+  width: fit-content;
+  padding: 0.5rem 0;
+  color: var(--zl-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.zl-abstract > summary:hover { color: var(--zl-ink); }
+.zl-abstract > summary:focus-visible {
+  outline: 2px solid var(--zl-accent);
+  outline-offset: 4px;
+}
+.zl-abstract[open] > summary { margin-bottom: 0.5rem; }
+.zl-abstract .zl-abstract-source {
+  font-size: 0.85rem;
+  color: var(--zl-muted);
+}
+
 /* ---------- appendix (Citation, Reuse) ---------- */
 #quarto-appendix.default {
   margin-top: 4rem;

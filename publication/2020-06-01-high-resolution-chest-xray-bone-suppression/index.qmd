@@ -21,15 +21,20 @@ links:
   url: https://doi.org/10.1109/TMI.2020.2986242
 ---
 
-## Abstract
+## Summary
 
-Chest X-ray bone suppression is crucial for improving the visibility of soft tissue structures and enhancing diagnostic accuracy. However, traditional approaches often struggle with maintaining high resolution and anatomical accuracy. In this work, we propose a novel approach for high-resolution chest X-ray bone suppression using unpaired CT structural priors.
+Ribs can obscure subtle findings on a chest X-ray. The method uses structure learned from CT to locate bone at low resolution, then estimates and subtracts its contribution from the original high-resolution image.
 
-Our method leverages the rich structural information available in CT scans to guide bone suppression in X-ray images, even without paired training data. The framework consists of three main components: (1) a structural prior extraction module that learns anatomical knowledge from CT scans, (2) an unpaired learning framework that transfers structural knowledge to X-ray domain, and (3) a high-resolution generation module that produces detailed bone-suppressed images.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on a large dataset of chest X-ray images with expert annotations. Experimental results demonstrate that our method significantly improves bone suppression quality compared to existing approaches, particularly in high-resolution scenarios. The method maintains anatomical accuracy while providing enhanced soft tissue visibility.
+There is clinical evidence that suppressing the bone structures in Chest X-rays (CXRs) improves diagnostic value, either for radiologists or computer-aided diagnosis. However, bone-free CXRs are not always accessible. We hereby propose a coarse-to-fine CXR bone suppression approach by using structural priors derived from unpaired computed tomography (CT) images. In the low-resolution stage, we use the digitally reconstructed radiograph (DRR) image that is computed from CT as a bridge to connect CT and CXR. We then perform CXR bone decomposition by leveraging the DRR bone decomposition model learned from unpaired CTs and domain adaptation between CXR and DRR. To further mitigate the domain differences between CXRs and DRRs and speed up the learning convergence, we perform all the aboved operations in Laplacian of Gaussian (LoG) domain.
 
-The proposed framework represents a significant advancement in chest X-ray processing, providing higher quality images that could improve diagnostic accuracy and clinical interpretation.
+After obtaining the bone decomposition result in DRR, we upsample it to a high resolution, based on which the bone region in the original high-resolution CXR is cropped and processed to produce a high-resolution bone decomposition result. Finally, such a produced bone image is subtracted from the original high-resolution CXR to obtain the bone suppression result. We conduct experiments and clinical evaluations based on two benchmarking CXR databases to show that (i) the proposed method outperforms the state-of-the-art unsupervised CXR bone suppression approaches; (ii) the CXRs with bone suppression are instrumental to radiologists for reducing their false-negative rate of lung diseases from 15% to 8%; and (iii) state-of-the-art disease classification performances are achieved by learning a deep network that takes the original CXR and its bone-suppressed image as inputs.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/32275586">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

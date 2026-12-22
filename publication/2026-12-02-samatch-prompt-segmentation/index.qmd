@@ -27,6 +27,17 @@ links:
 
 The method generates prompts for unlabelled images and varies those prompts during training. Consistency across the resulting masks helps the model learn from images for which no expert segmentation is available.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+The Segment Anything Model (SAM) represents a milestone in image segmentation by introducing a prompt-driven architecture, yet adapting it to medical imaging in a label-efficient manner remains challenging. Although semi-supervised learning (SSL) is a promising path forward, current SAM-based SSL methods frequently maintain an image-centric view, neglecting the model's prompt-based nature. Consequently, they fail to align with SAM's core architecture, leaving its powerful prompt-driven mechanism untapped in the SSL setting. We argue that bridging this gap requires addressing three critical problems centered on SAM's prompts: how to generate, augment, and regularize them effectively.
+
+Our proposed solution, SAMatch, is a prompt-centric framework that tackles the three identified problems through specialized modules: 1) Context-Aware Learnable Prompt (CALP) for automated prompt generation using context-aware embeddings; 2) Uncertainty-Guided Prompt Synthesis (UGPS) for prompt augmentation guided by segmentation uncertainty; and 3) Prompt Consistency Learning (PCL) for prompt regularization via consistency learning against prompt variations. Extensive evaluations on 8 public datasets (5 seen and 3 unseen) demonstrate that SAMatch outperforms existing methods, setting a new state-of-the-art for semi-supervised SAM adaptation without any added complexity. The code is available at <https://github.com/fdu-farm/SAMatch>.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/43123724">Abstract on Europe PMC</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

@@ -27,15 +27,20 @@ links:
   url: https://github.com/ZerojumpLine/CoLab
 ---
 
-## Abstract
+## Summary
 
-Semantic segmentation in medical imaging often faces challenges with background class representation, which can significantly impact segmentation accuracy. Traditional approaches treat background as a single class, failing to capture the rich contextual information present in medical images. In this work, we propose Context Label Learning, a novel framework that improves background class representations by learning context-aware labels.
+A segmentation model typically assigns everything outside the target organ to one background class. CoLab learns to split that background into meaningful groups so the model can distinguish the target from surrounding tissues.
 
-Our approach introduces a context-aware labeling mechanism that dynamically adapts background representations based on the surrounding anatomical structures. The framework consists of two key components: (1) a context encoder that captures spatial relationships between foreground and background regions, and (2) a label refinement module that generates context-specific background labels.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our method on multiple medical image segmentation datasets, including brain tumor segmentation and multi-organ segmentation. Experimental results demonstrate that Context Label Learning significantly improves segmentation accuracy, particularly for challenging cases where background context is crucial for accurate delineation.
+Background samples provide key contextual information for segmenting regions of interest (ROIs). However, they always cover a diverse set of structures, causing difficulties for the segmentation model to learn good decision boundaries with high sensitivity and precision. The issue concerns the highly heterogeneous nature of the background class, resulting in multi-modal distributions. Empirically, we find that neural networks trained with heterogeneous background struggle to map the corresponding contextual samples to compact clusters in feature space. As a result, the distribution over background logit activations may shift across the decision boundary, leading to systematic over-segmentation across different datasets and tasks.
 
-The proposed framework provides a more principled approach to handling background classes in medical image segmentation, leading to improved performance and better clinical interpretability.
+In this study, we propose context label learning (CoLab) to improve the context representations by decomposing the background class into several subclasses. Specifically, we train an auxiliary network as a task generator, along with the primary segmentation model, to automatically generate context labels that positively affect the ROI segmentation accuracy. Extensive experiments are conducted on several challenging segmentation tasks and datasets. The results demonstrate that CoLab can guide the segmentation model to map the logits of background samples away from the decision boundary, resulting in significantly improved segmentation accuracy. Code is available at <https://github.com/ZerojumpLine/CoLab>.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/37022408">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

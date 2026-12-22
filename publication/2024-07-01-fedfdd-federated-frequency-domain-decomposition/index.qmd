@@ -23,15 +23,20 @@ links:
   url: https://github.com/xuhang2019/FedFDD
 ---
 
-## Abstract
+## Summary
 
-Low-dose CT denoising is crucial for reducing radiation exposure while maintaining diagnostic quality. However, developing robust denoising models often requires large datasets that are distributed across multiple institutions, raising privacy concerns. In this work, we propose FedFDD, a federated learning approach with frequency domain decomposition for low-dose CT denoising.
+Hospitals can train a CT denoising model together even when their scans look different. FedFDD shares updates for high-frequency detail while keeping the lower-frequency features that capture local differences at each hospital.
 
-Our method introduces a frequency domain decomposition framework that enables effective federated learning while preserving data privacy. The framework consists of three key components: (1) a frequency domain decomposition module that separates low and high-frequency components, (2) a federated learning protocol that enables collaborative training without sharing raw data, and (3) a denoising module that reconstructs high-quality CT images.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on multiple low-dose CT datasets from different institutions. Experimental results demonstrate that our frequency domain approach significantly improves denoising performance in federated settings compared to traditional methods. The method shows robust performance across different noise levels and imaging protocols while maintaining strict privacy standards.
+Low-dose computed tomography (LDCT) enables imaging with minimal radiation exposure but typically results in noisy outputs. Deep learning algorithms have been emerging as popular tools for denoising LDCT images, where they typically rely on large data sets requiring data from multiple centers. However, LDCT images collected from different centers (clients) can present significant data heterogeneity, and the sharing of them between clients is also constrained by privacy regulations. In this work, we propose a personalized federated learning (FL) approach for enhancing model generalization across different organ images from multiple local clients while preserving data privacy. Empirically, we find that earlier FL methods tend to underperform single-set models on non-IID LDCT data due to the presence of data heterogeneity characterized by varying frequency patterns.
 
-The proposed framework represents a significant advancement in privacy-preserving medical image processing, providing effective denoising that could improve diagnostic quality while reducing radiation exposure.
+To address this, we introduce a Federated Learning with Frequency Domain Decomposition (FedFDD) approach, which decomposes images into different frequency components and then updates high-frequency signals in an FL setting while preserving local low-frequency characteristics. Specifically, we leverage an adaptive frequency mask with discrete cosine transformation for the frequency domain decomposition. The proposed algorithm is evaluated on LDCT datasets of different organs and our experimental results show that FedFDD can surpass state-of-the-art FL methods as well as both localized and centralized models, especially on challenging LDCT denoising cases. Our code is available at <https://github.com/xuhang2019/FedFDD>.
+
+<p class="zl-abstract-source"><a href="https://proceedings.mlr.press/v250/chen24a.html">Abstract on PMLR</a></p>
+
+</details>
 
 ## BibTeX
 

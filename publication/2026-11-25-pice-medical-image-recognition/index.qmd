@@ -23,6 +23,17 @@ links:
 
 The model summarises previously learned categories with statistical prototypes. When a new task arrives, it uses those summaries to decide whether to reuse an existing adapter or train another one.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+Medical image classifiers in clinical practice must continually evolve to accommodate emerging disease categories while maintaining reliable classification of existing conditions. This is challenging because privacy and data-sharing restrictions limit access to historical patient data, while assigning dedicated capacity to each new diagnostic task causes linear model growth. Effective evolution requires preserving prior disease knowledge without retaining historical images while expanding model capacity only when necessary. To this end, we propose PICE, a Prototype-Informed Conditional Model Evolution framework organized around what to preserve, when evolution is needed, and how that evolution is realized. PICE preserves prior disease knowledge in a prototype-statistical memory. For each incoming task, it assesses compatibility with historical references reconstructed from memory, reusing the closest adapter when compatibility is sufficient and instantiating a new one when evolution is required.
+
+PICE then realizes evolution by updating the memory and recalibrating the unified classifier with Gaussian pseudo features, thereby integrating new knowledge into the cumulative diagnostic space. During inference, memory-derived similarities guide task-agnostic adapter selection and fusion, enabling prediction over all learned disease categories. Experiments on Skin8, Kvasir-V2, and Path16 demonstrate the effectiveness of PICE across diverse clinical scenarios. On Skin8, PICE achieves a 7.60% improvement in accuracy over the SOTA method on new tasks, while maintaining 71.10% accuracy on previous tasks. It also reduces additional learnable parameters by 18.51%. These results indicate that PICE improves classification while balancing knowledge retention, adaptation, and parameter growth, supporting continual model evolution as new diagnostic categories emerge without access to historical images.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2611.33626">Abstract on arXiv</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

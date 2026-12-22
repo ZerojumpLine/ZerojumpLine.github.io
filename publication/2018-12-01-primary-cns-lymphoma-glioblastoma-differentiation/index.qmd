@@ -24,15 +24,24 @@ links:
   url: https://doi.org/10.1080/00207454.2017.1408613
 ---
 
-## Abstract
+## Summary
 
-Differentiating primary central nervous system lymphoma (PCNSL) from glioblastoma is crucial for treatment planning, as these conditions require different therapeutic approaches. However, distinguishing between them using conventional MRI remains challenging due to overlapping imaging characteristics. In this work, we propose a high-throughput SIFT feature-based approach for automated differentiation of PCNSL from glioblastoma.
+The study describes local patterns in conventional brain MRI using three-dimensional SIFT features. A classifier then uses these patterns to distinguish primary central nervous system lymphoma from glioblastoma, with a separate cohort for validation.
 
-Our method leverages Scale-Invariant Feature Transform (SIFT) features to capture distinctive imaging patterns that may be subtle to human observers. The framework consists of three key components: (1) a high-throughput SIFT feature extraction module that identifies distinctive patterns, (2) a feature selection mechanism that identifies the most discriminative features, and (3) a classification module that provides automated differentiation.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on a comprehensive dataset of PCNSL and glioblastoma cases with confirmed diagnoses. Experimental results demonstrate that our SIFT-based method significantly improves differentiation accuracy compared to traditional approaches. The method shows robust performance across different imaging protocols and patient populations.
+**Purpose of the study.** Due to the totally different therapeutic regimens needed for primary central nervous system lymphoma (PCNSL) and glioblastoma (GBM), accurate differentiation of the two diseases by noninvasive imaging techniques is important for clinical decision-making.
 
-The proposed framework represents a significant advancement in brain tumor classification, providing more accurate and reliable differentiation that could improve clinical decision-making and patient outcomes. 
+**Materials and methods.** Thirty cases of PCNSL and 66 cases of GBM with conventional T1-contrast magnetic resonance imaging (MRI) were analyzed in this study. Convolutional neural networks was used to segment tumor automatically. A modified scale invariant feature transform (SIFT) method was utilized to extract three-dimensional local voxel arrangement information from segmented tumors. Fisher vector was proposed to normalize the dimension of SIFT features. An improved genetic algorithm (GA) was used to extract SIFT features with PCNSL and GBM discrimination ability. The data-set was divided into a cross-validation cohort and an independent validation cohort by the ratio of 2:1. Support vector machine with the leave-one-out cross-validation based on 20 cases of PCNSL and 44 cases of GBM was employed to build and validate the differentiation model.
+
+**Results.** Among 16,384 high-throughput features, 1356 features show significant differences between PCNSL and GBM with p &lt; 0.05 and 420 features with p &lt; 0.001. A total of 496 features were finally chosen by improved GA algorithm. The proposed method produces PCNSL vs. GBM differentiation with an area under the curve (AUC) curve of 99.1% (98.2%), accuracy 95.3% (90.6%), sensitivity 85.0% (80.0%) and specificity 100% (95.5%) on the cross-validation cohort (and independent validation cohort).
+
+**Conclusions.** Since the local voxel arrangement characterization provided by SIFT features, proposed method produced more competitive PCNSL and GBM differentiation performance by using conventional MRI than methods based on advanced MRI.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/29183170">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

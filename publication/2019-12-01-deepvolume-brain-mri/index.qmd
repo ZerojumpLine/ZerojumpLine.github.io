@@ -25,15 +25,20 @@ links:
   url: https://github.com/ZerojumpLine/DeepVolume
 ---
 
-## Abstract
+## Summary
 
-Magnetic Resonance Imaging (MRI) super-resolution is crucial for improving the quality of brain imaging data, particularly when high-resolution scans are unavailable or costly to acquire. Traditional super-resolution methods often fail to preserve the complex structural relationships and spatial connections inherent in brain anatomy. In this work, we propose DeepVolume, a novel deep learning framework that incorporates brain structure and spatial connection awareness for brain MRI super-resolution.
+DeepVolume reconstructs thin brain MRI slices from scans acquired at wider intervals. A recurrent network then checks neighbouring slices from a second viewing direction to refine details that are hard to recover in a single plane.
 
-Our approach leverages anatomical knowledge by integrating brain structure priors and spatial connectivity information into the super-resolution process. The framework consists of three key components: (1) a structure-aware encoder that captures brain anatomical features, (2) a spatial connection module that preserves inter-regional relationships, and (3) a high-resolution decoder that generates detailed brain images while maintaining structural integrity.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate DeepVolume on multiple brain MRI datasets, including T1-weighted, T2-weighted, and FLAIR sequences. Experimental results demonstrate that our method significantly outperforms existing super-resolution approaches in terms of both quantitative metrics and visual quality. The generated high-resolution images preserve fine anatomical details and maintain the spatial relationships between brain structures.
+Thin-section magnetic resonance imaging (MRI) can provide higher resolution anatomical structures and more precise clinical information than thick-section images. However, thin-section MRI is not always available due to the imaging cost issue. In multicenter retrospective studies, a large number of data are often in thick-section manner with different section thickness. The lack of thin-section data and the difference in section thickness bring considerable difficulties in the study based on the image big data. In this article, we introduce DeepVolume, a two-step deep learning architecture to address the challenge of accurate thin-section MR image reconstruction. The first stage is the brain structure-aware network, in which the thick-section MR images in axial and sagittal planes are fused by a multitask 3-D U-net with prior knowledge of brain volume segmentation, which encourages the reconstruction result to have correct brain structure.
 
-DeepVolume represents a significant advancement in brain MRI super-resolution, providing a more anatomically accurate and clinically relevant approach to improving image resolution while preserving the complex structural characteristics of brain tissue.
+The second stage is the spatial connection-aware network, in which the preliminary reconstruction results are adjusted slice-by-slice by a recurrent convolutional network embedding convolutional long short-term memory (LSTM) block, which enhances the precision of the reconstruction by utilizing the previously unassessed sagittal information. We used 305 paired brain MRI samples with thickness of 1.0 mm and 6.5 mm in this article. Extensive experiments illustrate that DeepVolume can produce the state-of-the-art reconstruction results by embedding more anatomical knowledge. Furthermore, considering DeepVolume as an intermediate step, the practical and clinical value of our method is validated by applying the brain volume estimation and voxel-based morphometry. The results show that DeepVolume can provide much more reliable brain volume estimation in the normalized space based on the thick-section MR images compared with the traditional solutions.
+
+<p class="zl-abstract-source"><a href="https://europepmc.org/article/MED/31484151">Abstract on Europe PMC</a></p>
+
+</details>
 
 ## BibTeX
 

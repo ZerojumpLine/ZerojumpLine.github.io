@@ -33,6 +33,17 @@ links:
 
 The model inspects slices, writes Python code to process the full volume, then checks the results and revises its approach. The study evaluates segmentation and classification across nine public benchmarks and a separate cohort of postoperative glioma scans.
 
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
+
+We show that a frozen generalist multimodal language model (e.g., GPT) can solve 3D brain MRI segmentation and classification out of the box, without task-specific training, labeled examples, or external medical predictors. Rather than predicting voxel maps or diagnoses directly from raw images, we give the model a 3D volume and a Python interpreter inside a simple offline sandbox, where it inspects 2D slices, writes and executes classical 3D image-processing code, and visually checks its outputs. In effect, it solves each scan by synthesizing a case-specific analysis program at test time. Across nine public brain MRI benchmarks, this zero-shot approach matches or outperforms four 3D MRI foundation models and supervised baselines on most tasks, and naturally adapts to an external postoperative glioma cohort lacking contrast-enhanced scans where fixed multi-sequence networks degrade.
+
+Analyzing the generated programs and errors reveals that fine-grained subregion classification can remain challenging even when targets are accurately localized, and motivates a simple adaptive controller that substantially cuts inference cost while preserving error recovery on difficult scans. More broadly, these findings point to an alternative paradigm for medical image analysis: using generalist models to revisit classical image processing on demand, rather than training specialist discriminative networks for every new task. The code is publicly available at <https://github.com/fdu-farm/Generalist-MRI>.
+
+<p class="zl-abstract-source"><a href="https://arxiv.org/abs/2612.30321">Abstract on arXiv</a></p>
+
+</details>
+
 ## BibTeX
 
 ```{=html}

@@ -20,15 +20,20 @@ links:
   url: https://doi.org/10.1109/ACCESS.2019.2918926
 ---
 
-## Abstract
+## Summary
 
-Infant brain MRI reconstruction presents unique challenges due to the rapid development and small size of infant brains, often requiring thin-section imaging that can result in noisy or incomplete data. Traditional reconstruction methods often struggle with the specific characteristics of infant brain imaging. In this work, we propose a novel deep generative adversarial network approach for thinsection infant MR image reconstruction.
+Thick MRI slices can hide fine structures in the developing brain. The method reconstructs thinner slices and then checks the volume from the side to correct details that do not line up across slices.
 
-Our method leverages the power of generative adversarial networks to produce high-quality reconstructed images from limited or noisy infant brain MRI data. The framework consists of three main components: (1) a generator network that learns to reconstruct high-quality images, (2) a discriminator network that ensures realistic output, and (3) a specialized loss function that preserves infant brain characteristics.
+<details class="zl-abstract" id="abstract">
+<summary>Full abstract</summary>
 
-We evaluate our approach on a comprehensive dataset of infant brain MRI scans with various imaging protocols. Experimental results demonstrate that our GAN-based method significantly improves image quality compared to traditional reconstruction approaches. The method shows particular effectiveness in handling the unique challenges of infant brain imaging, including rapid developmental changes and small anatomical structures.
+Due to their high spatial resolution, thin-section magnetic resonance (MR) images serve as ideal medical images for brain structure investigation and brain surgery navigation. However, compared with the clinically widely used thick-section MR images, thin-section MR images are less available due to the imaging cost. Thin-section MR images of infants are even scarcer but are quite valuable for the study of human brain development. Therefore, we propose a method for the reconstruction of thin-section MR images from thick-section images. A two-stage reconstruction framework based on generative adversarial networks (GANs) and a convolutional neural network (CNN) is proposed to reconstruct thin-section MR images from thick-section images in the axial and sagittal planes. A 3D-Y-Net-GAN is first proposed to fuse MR images from the axial and sagittal planes and to achieve the first-stage thin-section reconstruction.
 
-The proposed framework represents a significant advancement in infant MRI reconstruction, providing higher quality images that could improve diagnostic accuracy and reduce the need for additional imaging procedures.
+A 3D-DenseU-Net followed by a stack of enhanced residual blocks is then proposed to provide further detail recalibrations and structural corrections in the sagittal plane. In this method, a comprehensive loss function is also proposed to help the networks capture more structural details. The reconstruction performance of the proposed method is compared with bicubic interpolation, sparse representation, and 3D-SRU-Net. Cross-validation based on 35 cases and independent testing based on two datasets with totally 114 cases reveal that, compared with the other three methods, the proposed method provides an average 23.5% improvement in peak signal-to-noise ratio (PSNR), 90.5% improvement in structural similarity (SSIM), and 21.5% improvement in normalized mutual information (NMI). The quantitative evaluation and visual inspection demonstrate that our proposed method outperforms those methods by reconstructing more realistic results with better structural details.
+
+<p class="zl-abstract-source"><a href="https://doi.org/10.1109/ACCESS.2019.2918926">Original publication</a></p>
+
+</details>
 
 ## BibTeX
 
