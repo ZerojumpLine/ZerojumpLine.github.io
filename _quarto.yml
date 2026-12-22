@@ -45,7 +45,7 @@ website:
       - text: News
         aria-label: "Latest News"
         href: news/index.qmd
-      - text: Blog
+      - text: Blogs
         aria-label: "Blogs"
         href: blog/index.qmd
       - text: Team
