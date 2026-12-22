@@ -30,7 +30,7 @@
   let previousTime = 0;
   let elapsed = 0;
   let ownScroll = -1;
-  let idle = true;
+  let inView = true;
 
   function makeCanvas(w,h) {
     const surface = document.createElement("canvas");
@@ -103,7 +103,8 @@
     if (!motion.matches) elapsed += dt / 1000;
 
     if (transition) {
-      const f = Math.min(1, (time - transition.start) / transition.ms);
+      // A frame's timestamp can precede the click that started the transition.
+      const f = Math.max(0, Math.min(1, (time - transition.start) / transition.ms));
       position = transition.from + (transition.to-transition.from) * f;
       if (f >= 1) {
         position = target;
@@ -121,7 +122,7 @@
       if (Math.abs(position-target) < 0.001) position = target;
     }
     paint();
-    if (playing || transition || position !== target || (idle && !motion.matches && elapsed < 4)) request();
+    if (playing || transition || position !== target || (inView && !motion.matches)) request();
   }
 
   function pause() {
@@ -137,7 +138,6 @@
   function go(index) {
     if (index > last) return skip.click();
     pause();
-    idle = false;
     const from = position;
     target = index;
     transition = null;
@@ -193,7 +193,6 @@
 
   play.addEventListener("click", () => {
     if (playing) return pause();
-    idle = false;
     playing = true;
     transition = null;
     if (target === last) {
@@ -245,13 +244,25 @@
   show(0);
   layout();
   new ResizeObserver(layout).observe(stage);
+  // The lens drifts and the network pulses only while the hero is on screen.
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (inView) request();
+  }).observe(stage);
   new IntersectionObserver(([entry]) => {
     story.classList.toggle("has-controls-in-view", entry.isIntersecting);
   }).observe(controls);
 
   function initialise() {
     if (!ctx || !island.naturalWidth || typeof createFlight !== "function") return;
-    draw = createFlight(island, makeCanvas);
+    const views = {};
+    for (const [name, src] of Object.entries({mri: landscape.dataset.mri, em: landscape.dataset.em})) {
+      if (!src) continue;
+      views[name] = new Image();
+      views[name].addEventListener("load", paint, { once: true });
+      views[name].src = src;
+    }
+    draw = createFlight(island, makeCanvas, views);
     paint();
     request();
   }

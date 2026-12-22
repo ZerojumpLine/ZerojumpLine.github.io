@@ -1,6 +1,8 @@
 // One 1536 × 1024 map, one flight. The coordinates below are landmarks on
-// brain-island.webp. A single playhead drives the camera and every survey mark.
-function createFlight(image, makeCanvas) {
+// brain-island.webp. A single playhead drives the camera, the lens under the
+// balloon and everything the lens shows. `views` holds the MRI (a WMH case from
+// arXiv:2612.30321) and the EM section (arXiv:2612.10489, Fig. 4).
+function createFlight(image, makeCanvas, views = {}) {
   const tau = Math.PI * 2;
   const { sin, cos } = Math;
   const clamp = x => Math.max(0, Math.min(1, x));
@@ -37,14 +39,22 @@ function createFlight(image, makeCanvas) {
   const day = tint("#272628");
   let night;
 
-  // Cubic flight legs, ending at the river mouth, the survey site and the
-  // eastern ridge. The fourth leg closes the loop for replay and GIF export.
+  // The path of the lens: over the western hills, up the river to the survey
+  // site, along the fibre, then out to the east. The last leg closes the loop.
   const legs = [
-    [[189, 882], [320, 906], [435, 828], [593, 776]],
-    [[593, 776], [527, 682], [783, 597], [757, 486]],
-    [[757, 486], [853, 450], [1114, 553], [1230, 403]],
-    [[1230, 403], [1325, 772], [561, 1067], [189, 882]]
+    [[330,520], [400,560], [470,650], [560,640]],
+    [[560,640], [610,690], [760,600], [757,486]],
+    [[757,486], [790,482], [830,474], [865,470]],
+    [[865,470], [980,440], [1120,470], [1210,500]],
+    [[1210,500], [1180,900], [500,900], [330,520]]
   ];
+  function lensAt(p) {
+    if (p < 1) return cubic(legs[0], ease(p, 0, 0.42));
+    if (p < 2) return cubic(legs[1], ease(p, 1, 1.32));
+    if (p < 2.75) return cubic(legs[2], ease(p, 2, 2.13));
+    if (p < 3) return cubic(legs[3], ease(p, 2.75, 3));
+    return cubic(legs[4], ease(p, 3, 4));
+  }
   function cubic([a,b,c,d], f) {
     const v = 1 - f;
     return a.map((x, i) => v*v*v*x + 3*v*v*f*b[i] + 3*v*f*f*c[i] + f*f*f*d[i]);
@@ -56,32 +66,79 @@ function createFlight(image, makeCanvas) {
     }
     return stops[stops.length-1].slice(1);
   }
-  // x, y, zoom. Let the balloon travel across the view before following it.
+  // x, y, zoom. The camera settles with the lens, so each result is read at rest.
   const camera = [
-    [0, 768, 515, 1], [0.72, 454, 716, 2.38], [1, 496, 695, 2.5],
-    [1.85, 736, 457, 2.83], [2, 755, 440, 2.88],
-    [2.53, 1008, 413, 2.04], [3, 768, 515, 1], [4, 768, 515, 1]
+    [0, 768, 515, 1], [0.42, 560, 622, 2.42], [1, 560, 622, 2.5],
+    [1.32, 757, 462, 2.8], [2, 757, 462, 2.86], [2.13, 865, 446, 3],
+    [2.75, 865, 446, 3.04], [3, 768, 515, 1], [4, 768, 515, 1]
   ];
 
-  // Branch points agree exactly with the parent curves. Each connection
-  // grows from an already surveyed node and remains visible on the final map.
-  const fibres = [
-    [2.03, 2.28, [[757,486],[813,388],[906,446],[970,433]]],
-    [2.22, 2.46, [[970,433],[1108,458],[1120,322],[1230,403]]],
-    [2.26, 2.51, [[970,433],[1032,382],[955,299],[1084,242]]],
-    [2.47, 2.67, [[1084,242],[1148,224],[1175,280],[1284,303]]],
-    [2.49, 2.67, [[1084,242],[1001,245],[927,131],[849,149]]],
-    [2.44, 2.69, [[1230,403],[1325,442],[1261,538],[1383,548]]],
-    [2.28, 2.52, [[970,433],[1080,486],[942,561],[1139,640]]],
-    [2.50, 2.77, [[1139,640],[1209,689],[1274,577],[1308,665]]],
-    [2.53, 2.82, [[1139,640],[1065,626],[1017,690],[1063,784]]],
-    [2.49, 2.69, [[757,486],[723,379],[520,490],[476,383]]],
-    [2.66, 2.83, [[476,383],[441,300],[530,237],[643,227]]],
-    [2.66, 2.89, [[476,383],[333,377],[390,475],[184,467]]],
-    [2.71, 2.93, [[476,383],[341,336],[390,205],[281,260]]]
+  // The microscopy panel (EM-Agent, Fig. 4) in its own pixels, 467 × 470.
+  // One segmented object, drawn as the two cells it really contains; `seam`
+  // is the membrane between them. The lens looks at (240, 232).
+  const seam = [[209,227],[225,231],[245,235],[275,238],[305,253],[335,267],[372,277]];
+  const cells = [
+    [[214,8],[175,47],[150,66],[123,90],[113,100],[108,128],[102,150],[98,178],[120,179],[133,202],[145,215],[167,223],[180,217],[200,218],
+      ...seam, [372,253],[388,247],[410,241],[433,225],[460,218],[460,60],[452,40],[446,8]],
+    [[120,461],[125,455],[135,420],[128,380],[118,360],[113,345],[112,320],[96,297],[120,268],[145,253],[165,246],[185,243],[205,236],
+      ...seam, [390,284],[420,293],[447,309],[460,310],[460,461]]
   ];
+
+  // The network that grows from the corrected fibre at the end.
+  const trunk = [[757,486],[820,500],[890,420],[970,433]];
+  const fibres = [
+    [2.78, 2.85, [[970,433],[1108,458],[1120,322],[1230,403]]],
+    [2.78, 2.86, [[970,433],[1032,382],[955,299],[1084,242]]],
+    [2.85, 2.92, [[1084,242],[1148,224],[1175,280],[1284,303]]],
+    [2.85, 2.93, [[1084,242],[1001,245],[927,131],[849,149]]],
+    [2.84, 2.93, [[1230,403],[1325,442],[1261,538],[1383,548]]],
+    [2.78, 2.87, [[970,433],[1080,486],[942,561],[1139,640]]],
+    [2.86, 2.95, [[1139,640],[1209,689],[1274,577],[1308,665]]],
+    [2.86, 2.95, [[1139,640],[1065,626],[1017,690],[1063,784]]],
+    [2.78, 2.87, [[757,486],[723,379],[520,490],[476,383]]],
+    [2.86, 2.95, [[476,383],[441,300],[530,237],[643,227]]],
+    [2.86, 2.97, [[476,383],[333,377],[390,475],[184,467]]],
+    [2.87, 2.97, [[476,383],[341,336],[390,205],[281,260]]]
+  ];
+
+  // A smooth confidence field over the hills that the lens crosses first.
+  const field = { x: 60, y: 260, w: 700, h: 600 };
+  function confidence(x, y) {
+    const dip = (a, b, r) => Math.exp(-((x-a)**2 + (y-b)**2) / (r*r));
+    return clamp(0.8 + 0.1*sin(x*0.021 + 1.7*sin(y*0.013)) + 0.08*cos(y*0.027 - x*0.009)
+      - 0.62*dip(622,592,62) - 0.5*dip(478,700,46) - 0.55*dip(300,430,70) - 0.4*dip(420,560,48));
+  }
+  function confidenceMap() {
+    const c = makeCanvas(field.w, field.h), g = c.getContext("2d");
+    const map = g.createImageData(field.w, field.h);
+    const stops = [[0.2,[190,72,28]], [0.5,[233,158,96]], [0.68,[236,220,176]], [0.84,[92,166,158]], [1,[20,104,102]]];
+    for (let y = 0, i = 0; y < field.h; y++) for (let x = 0; x < field.w; x++, i += 4) {
+      const v = confidence(x + field.x, y + field.y);
+      let k = 1;
+      while (k < 4 && v > stops[k][0]) k++;
+      const f = clamp((v - stops[k-1][0]) / (stops[k][0] - stops[k-1][0]));
+      const contour = Math.abs((v*12.5) % 1 - 0.5) > 0.465 ? 0.76 : 1;
+      for (let j = 0; j < 3; j++) map.data[i+j] = mix(stops[k-1][1][j], stops[k][1][j], f) * contour;
+      map.data[i+3] = 255;
+    }
+    g.putImageData(map, 0, 0);
+    return c;
+  }
+  const heat = confidenceMap();
+
+  // Expert labels: 12 of these 16 agree with the model, so the measured mark
+  // on the dial (12/16) follows from what is shown. Errors sit in doubtful areas.
+  const labels = Array.from({length: 16}, (_, i) => {
+    const r = 108 * Math.sqrt((i + 0.6) / 16), a = i * 2.39996;
+    return { x: 560 + r*cos(a), y: 640 + r*sin(a), order: (i * 7) % 16 };
+  });
+  [...labels].sort((a,b) => confidence(a.x,a.y) - confidence(b.x,b.y))
+    .forEach((d, i) => { d.right = i > 3; });
+  const measured = labels.filter(d => d.right).length / labels.length;
+  const estimated = measured + 0.03;
 
   function draw(ctx, w, h, p, seconds, dark, stacked) {
+    p = Math.max(0, Math.min(4, p));
     const paper = dark ? "#141414" : "#ede8de";
     const ink = dark ? "#f4e8d2" : "#332f2b";
     const copper = dark ? "#ff9b60" : "#b44418";
@@ -90,13 +147,18 @@ function createFlight(image, makeCanvas) {
     const [cx, cy, zoom] = interpolate(camera, p);
     const z = scale * zoom;
     const [px,py] = [w * (stacked ? 0.5 : 0.72), h * 0.505];
-    const leg = Math.min(3, Math.floor(p));
-    const travel = ease(p - leg, 0, leg === 1 ? 0.72 : leg === 2 ? 0.69 : 1);
-    const [bx, by] = cubic(legs[leg], travel);
     const radius = 57 / Math.pow(zoom, 0.79);
     const phase = seconds*tau/24;
-    const lift = radius * (3.96 + 0.13 * sin(phase * 5) + 0.2 * sin(p * Math.PI));
-    const vanish = 1 - ease(p, 3.18, 3.93);
+    const vanish = 1 - ease(p, 3.1, 3.6);
+    // Before the visitor starts, the lens wanders over the hills.
+    const wander = 1 - ease(p, 0, 0.2) + ease(p, 3.8, 4);
+    let [lx, ly] = lensAt(p);
+    lx += wander * (52*sin(phase*2) + 14*sin(phase*5));
+    ly += wander * (-34 + 34*cos(phase*3));
+    const lens = 190 / Math.pow(zoom, 0.44);
+    const widen = p < 3 ? ease(p, 2.75, 2.97) : 0;
+    const showing = p < 3 ? 1 - ease(p, 2.86, 2.97) : ease(p, 3.5, 3.92);
+    const [bx, by] = [lx, ly - lens*1.2 - radius*2.26];
     const lineWidth = Math.max(1.1, 1.25 / z);
     function line(path, color, width, opacity = 1, dash = []) {
       ctx.save();
@@ -161,100 +223,286 @@ function createFlight(image, makeCanvas) {
       oval(x,y,l,0.7,ink,0.11);
     }
 
+    // The course flown so far.
     ctx.save();
-    ctx.globalAlpha = vanish;
-    const route = curve(legs[0], leg === 0 ? travel : 1);
-    line(route,paper,lineWidth*2,0.7);
-    line(route,copper,lineWidth,1,[lineWidth*2,lineWidth*3]);
+    ctx.globalAlpha = vanish * (1 - ease(p, 2.75, 2.95));
+    for (const [k, start, end] of [[0,0,0.42],[1,1,1.32],[2,2,2.13]]) {
+      if (p <= start) continue;
+      const course = curve(legs[k], ease(p, start, end));
+      line(course, paper, lineWidth*2, 0.7);
+      line(course, copper, lineWidth, 1, [lineWidth*2, lineWidth*3]);
+    }
+    ctx.restore();
+    if (showing > 0) drawLens();
+    if (p > 2.75 && vanish > 0) drawNetwork();
 
-    // Three soundings. The uncertainty band narrows towards the river mouth.
-    for (let i=0; i<3; i++) {
-      const at = [0.26,0.5,0.76][i];
-      const amount = ease(p,at-0.12,at+0.05);
-      if (!amount) continue;
-      const [x,y] = cubic(legs[0],ease(at,0,1));
-      const spread = (67-i*17) * (1-0.49*ease(p,at,at+0.27));
+    function write(text, x, y, color, align = "center", size = 16) {
+      const px = (stacked ? size*0.8 : size) / z;
       ctx.save();
-      ctx.globalAlpha *= amount;
-      for (let j=0;j<3;j++) {
-        const ring = new Path2D();
-        const r = spread * (1+j*0.42) + 2*sin(phase*8+j);
-        ring.ellipse(x,y,r,r*0.39,-0.12,0,tau);
-        line(ring,teal,lineWidth*0.74,0.72-j*0.19);
-      }
-      const staff = new Path2D();
-      staff.moveTo(x,y);
-      staff.lineTo(x,y-30*amount);
-      line(staff,ink,lineWidth*1.16);
-      node(x,y-30*amount,lineWidth*3.6,teal);
+      ctx.font = `600 ${px}px "Red Hat Text", sans-serif`;
+      ctx.textAlign = align;
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = px*0.34;
+      ctx.strokeStyle = paper;
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
       ctx.restore();
     }
-
-    if (p>1) {
-      const river = curve(legs[1], leg === 1 ? travel : 1);
-      line(river,paper,lineWidth*2.3,0.85);
-      line(river,copper,lineWidth*1.05,1,[lineWidth*2,lineWidth*3]);
+    function faded(alpha, paintIt) {
+      if (alpha <= 0) return;
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      paintIt();
+      ctx.restore();
+    }
+    function tick(x, y, s, color, amount = 1) {
+      const path = new Path2D();
+      path.moveTo(x - s, y);
+      path.lineTo(x - s*0.25, y + s*0.7);
+      path.lineTo(x + s, y - s*0.75);
+      line(path, color, s*0.42, amount);
+    }
+    function cross(x, y, s, color) {
+      const path = new Path2D();
+      path.moveTo(x-s, y-s); path.lineTo(x+s, y+s);
+      path.moveTo(x+s, y-s); path.lineTo(x-s, y+s);
+      line(path, color, s*0.5);
     }
 
-    // Two passes over the same patch. The second survey pins the location
-    // from which all the fibres subsequently grow.
-    if (p>1.25) {
-      const mark = ease(p,1.25,1.67);
-      const verify = ease(p,1.68,1.96);
-      const scan = mark-verify;
+    function drawLens() {
+      // While the glass opens it stays centred on the corrected site, and the
+      // section fades before its edges could show.
+      const R = lens + widen * 1150;
+      const [gx, gy] = widen ? legs[2][3] : [lx, ly];
+      const rim = new Path2D();
+      rim.arc(gx, gy, R, 0, tau);
+      const view = new Path2D();
+      view.arc(gx, gy, Math.min(R, 118), 0, tau);
+      const mri = views.mri && views.mri.naturalWidth ? views.mri : null;
+      const em = views.em && views.em.naturalWidth ? views.em : null;
+      const scan = ease(p, 1.12, 1.34) * (1 - ease(p, 2.02, 2.14));
+      const micro = p < 3 ? ease(p, 2.02, 2.14) : 0;
+
       ctx.save();
-      ctx.translate(757,486);
-      ctx.rotate(-0.23);
-      const area = new Path2D();
-      area.ellipse(0,0,78,42,0,-Math.PI, tau*mark - Math.PI);
-      line(area,paper,lineWidth*3.6);
-      line(area,copper,lineWidth*1.6);
-      if (p<2.14) {
-        ctx.save();
-        ctx.globalAlpha *= mark * (1-ease(p,1.92,2.14));
-        ctx.beginPath();
-        ctx.ellipse(0,0,77,41,0,0,tau);
-        ctx.clip();
-        const x = mix(-80,80,scan);
-        ctx.fillStyle = dark ? "#ffbc7a2a" : "#ffedd881";
-        ctx.fillRect(-80,-42,x+80,84);
-        for (let i=-8;i<=8;i++) {
-          const rule = new Path2D();
-          rule.moveTo(i*10,-42);
-          rule.lineTo(i*10,42);
-          line(rule,ink,0.65,0.44);
-        }
+      ctx.globalAlpha *= showing;
+      // Two lines of light from the basket to the glass.
+      if (!widen) {
         const beam = new Path2D();
-        beam.moveTo(x,-42);
-        beam.lineTo(x,42);
-        line(beam,copper,lineWidth*1.8);
+        beam.moveTo(lx, by + radius*2.2);
+        beam.lineTo(lx - R*0.72, ly - R*0.69);
+        beam.lineTo(lx + R*0.72, ly - R*0.69);
+        beam.closePath();
+        ctx.save();
+        ctx.globalAlpha *= 0.34;
+        ctx.fillStyle = dark ? "#ffbc7a" : "#f3a765";
+        ctx.fill(beam);
+        ctx.restore();
+        haze(lx + R*0.05, ly + R*0.12, R*1.22, R*1.18, "#191717", dark ? 0.6 : 0.3);
+      }
+      ctx.save();
+      ctx.globalAlpha *= 1 - ease(p, 2.75, 2.81) * (p < 3 ? 1 : 0);
+      ctx.clip(widen ? view : rim);
+      ctx.fillStyle = paper;
+      ctx.fillRect(gx-R, gy-R, R*2, R*2);
+      if (scan < 1 && micro < 1) {
+        ctx.drawImage(heat, field.x, field.y);
+        if (dark) { ctx.fillStyle = "#14141466"; ctx.fillRect(field.x, field.y, field.w, field.h); }
+        ctx.save();
+        ctx.globalAlpha *= 0.82;
+        ctx.drawImage(day, 0, 0);
         ctx.restore();
       }
-      if (verify) {
-        const inner = new Path2D();
-        inner.ellipse(0,0,69,36,0,0,tau*verify);
-        line(inner,copper,lineWidth*0.85);
-        node(0,0,verify*lineWidth*5,copper);
+      faded(p < 1.2 ? 1 - ease(p, 1, 1.12) : 0, drawLabels);
+      faded(scan, () => drawScan(mri));
+      faded(micro, () => drawCells(em, gx, gy));
+      if (!widen) {
+        const glass = ctx.createRadialGradient(lx, ly, R*0.8, lx, ly, R);
+        glass.addColorStop(0, "#1b120c00");
+        glass.addColorStop(1, "#1b120c66");
+        ctx.fillStyle = glass;
+        ctx.fillRect(lx-R, ly-R, R*2, R*2);
+      }
+      ctx.restore();
+      line(rim, paper, lineWidth*5.5);
+      line(rim, copper, lineWidth*2.2);
+      if (p < 1.2) faded(1 - ease(p, 1, 1.12), drawDial);
+      if (p > 1.3 && p < 2.1) drawScanNote();
+      if (p > 2.13 && p < 2.85) drawCellNote();
+      ctx.restore();
+    }
+
+    // 1. The estimate comes first; labels arrive later and land close to it.
+    function drawLabels() {
+      for (const d of labels) {
+        const a = ease(p, 0.60 + d.order*0.011, 0.66 + d.order*0.011);
+        if (!a) continue;
+        const y = d.y - (1-a)*16;
+        ctx.save();
+        ctx.globalAlpha *= a;
+        oval(d.x, y, 8.4, 8.4, "#fffaf0");
+        if (d.right) tick(d.x, y, 4.2, "#116765");
+        else cross(d.x, y, 3.2, "#b44418");
+        ctx.restore();
+      }
+    }
+    function drawDial() {
+      const from = Math.PI*0.88, sweep = -Math.PI*0.76, r = lens*1.13;
+      const arc = (f, r0 = r) => {
+        const path = new Path2D();
+        path.arc(lx, ly, r0, from, from + sweep*f, true);
+        return path;
+      };
+      const mark = (f, color, text, out) => {
+        const a = from + sweep*f, [c, d] = [cos(a), sin(a)];
+        const path = new Path2D();
+        path.moveTo(lx + c*r*0.965, ly + d*r*0.965);
+        path.lineTo(lx + c*r*(1.03+out), ly + d*r*(1.03+out));
+        line(path, paper, lineWidth*5);
+        line(path, color, lineWidth*2.2);
+        write(text, lx + c*r*(1.06+out), ly + d*r*(1.06+out) + 7/z, color, "left");
+      };
+      faded(ease(p, 0.36, 0.44), () => {
+        line(arc(1), paper, lineWidth*8);
+        line(arc(1), ink, lineWidth*3, 0.24);
+      });
+      const e = ease(p, 0.42, 0.56), m = ease(p, 0.80, 0.94);
+      if (e) {
+        line(arc(estimated*e), copper, lineWidth*3.4);
+        mark(estimated*e, copper, "Estimated", 0);
+      }
+      if (m) {
+        line(arc(measured*m, r*1.035), teal, lineWidth*3.4);
+        mark(measured*m, teal, "Measured", 0.13);
+      }
+    }
+
+    // 2. Mark a suspicious area, move in for a second look, then confirm it.
+    function drawScan(mri) {
+      ctx.fillStyle = "#070707";
+      ctx.fillRect(lx-lens, ly-lens, lens*2, lens*2);
+      if (!mri) return;
+      const near = ease(p, 1.5, 1.64) * (1 - ease(p, 1.84, 1.95));
+      const s = lens*2.22 * mix(1, 1.8, near);
+      const [u, v] = [-0.133*s, -0.064*s];      // the area, from the image centre
+      const [ox, oy] = [lx - u*near, ly - v*near];
+      ctx.drawImage(mri, ox - s/2, oy - s/2, s, s);
+      const [ax, ay] = [ox + u, oy + v];
+      const first = ease(p, 1.38, 1.47), second = ease(p, 1.66, 1.82), sure = ease(p, 1.8, 1.86);
+      const fit = (1 + 0.55*(1-first)) * mix(1, 0.9, second);
+      const [bw, bh] = [s*0.045*fit, s*0.098*fit];
+      if (first) faded(first, () => {
+        const frame = new Path2D();
+        frame.rect(ax-bw, ay-bh, bw*2, bh*2);
+        line(frame, sure > 0.5 ? "#7fe0d2" : "#ff9552", lineWidth*2.2, 1, sure > 0.5 ? [] : [lineWidth*4, lineWidth*3]);
+      });
+      if (second > 0 && second < 1) {
+        const y = ay - bh + bh*2*second;
+        ctx.fillStyle = "#ff955240";
+        ctx.fillRect(ax-bw, ay-bh, bw*2, bh*2*second);
+        const beam = new Path2D();
+        beam.moveTo(ax-bw*1.3, y); beam.lineTo(ax+bw*1.3, y);
+        line(beam, "#ff9552", lineWidth*2);
+      }
+      if (sure) {
+        const k = Math.max(5, bw*0.3);
+        oval(ax+bw, ay-bh, k*1.6*sure, k*1.6*sure, "#116765");
+        tick(ax+bw, ay-bh, k*0.8, "#ffffff", sure);
+      }
+    }
+    function drawScanNote() {
+      const y = ly + lens*1.17;
+      faded(ease(p,1.4,1.46) * (1-ease(p,1.5,1.56)), () => write("Suspicious area", lx, y, copper));
+      faded(ease(p,1.6,1.66) * (1-ease(p,1.8,1.83)), () => write("Second look", lx, y, copper));
+      faded(ease(p,1.84,1.9) * (1-ease(p,2,2.05)), () => write("Confirmed", lx, y, teal));
+    }
+
+    // 3. One traced object, a membrane inside it, and so two cells.
+    function drawCells(em, gx, gy) {
+      const spread = ease(p, 2.12, 2.24), found = ease(p, 2.36, 2.46);
+      const arrows = ease(p, 2.43, 2.48), parted = ease(p, 2.54, 2.63);
+      ctx.save();
+      ctx.translate(gx, gy);
+      ctx.scale(0.705, 0.705);
+      ctx.translate(-240, -232);
+      if (em) ctx.drawImage(em, 0, 0, 467, 470);
+      const unit = lineWidth / 0.705;
+      const trace = (points, closed) => {
+        const path = new Path2D();
+        points.forEach((q, i) => i ? path.lineTo(...q) : path.moveTo(...q));
+        if (closed) path.closePath();
+        return path;
+      };
+      const opacity = ctx.globalAlpha;
+      const [upper, lower] = cells.map(c => trace(c, true));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(240, 150, 340*spread, 0, tau);
+      ctx.clip();
+      for (const [shape, color, amount] of [[upper,"#12a39b",1], [lower,"#12a39b",1-parted], [lower,"#f08a24",parted]]) {
+        if (!amount) continue;
+        ctx.globalAlpha = opacity * 0.25 * amount;
+        ctx.fillStyle = color;
+        ctx.fill(shape);
+      }
+      ctx.restore();
+      // The outline of the object as it was segmented, open at the seam.
+      const rim = [cells[0].slice(0,15), cells[0].slice(20), cells[1].slice(0,14), cells[1].slice(19)];
+      rim.forEach((part, i) => {
+        line(trace(part), "#0e8f89", unit*2.2, spread);
+        if (i > 1) line(trace(part), "#d8690f", unit*2.2, parted);
+      });
+      if (found) {
+        const n = seam.length - 1, reach = found*n, k = Math.min(n-1, Math.floor(reach));
+        const tip = seam[k].map((v, j) => mix(v, seam[k+1][j], reach-k));
+        const path = trace([...seam.slice(0, k+1), tip]);
+        line(path, "#ffffff", unit*5.4);
+        line(path, "#d8480f", unit*2.8);
+      }
+      if (arrows) for (const [x, from, to] of [[247,166,222], [250,306,250]]) {
+        const s = Math.sign(to-from), y = from - s*14*(1-arrows);
+        const arrow = trace([[x-3.5,y],[x-3.5,to-s*22],[x-12,to-s*22],[x,to],[x+12,to-s*22],[x+3.5,to-s*22],[x+3.5,y]], true);
+        line(arrow, "#ffffff", unit*3.4, arrows);
+        ctx.save();
+        ctx.globalAlpha *= arrows;
+        ctx.fillStyle = "#e07a1c";
+        ctx.fill(arrow);
+        ctx.restore();
       }
       ctx.restore();
     }
-    const nodes = [];
-    for (const [a,b,points] of fibres) {
-      if (p <= a) continue;
-      const f = ease(p,a,b);
-      const fibre = curve(points,f);
-      line(fibre,paper,lineWidth*3.3,0.88);
-      line(fibre,teal,lineWidth*1.4);
-      const [x,y] = cubic(points,f);
-      nodes.push([x,y,lineWidth*2.9,f===1 ? teal : copper]);
+    function drawCellNote() {
+      const y = ly + lens*1.17;
+      faded(ease(p,2.22,2.27) * (1-ease(p,2.34,2.38)), () => write("One cell?", lx, y, teal));
+      faded(ease(p,2.40,2.45) * (1-ease(p,2.54,2.57)), () => write("A membrane inside", lx, y, copper));
+      faded(ease(p,2.60,2.64) * (1-ease(p,2.75,2.8)), () => write("Two cells", lx, y, teal));
     }
-    for (const tip of nodes) node(...tip);
-    if (p > 2) node(757,486,lineWidth*4,copper);
-    ctx.restore();
+
+    // 4. The glass opens over the whole island and the network lights up.
+    function drawNetwork() {
+      ctx.save();
+      ctx.globalAlpha *= vanish * ease(p, 2.78, 2.84);
+      const all = [[2.76,2.82,trunk], ...fibres].filter(([a]) => p > a);
+      for (const [a, b, points] of all) {
+        const path = curve(points, ease(p,a,b));
+        line(path, dark ? "#46b8ad" : "#2aa69b", lineWidth*9, 0.17);
+        line(path, paper, lineWidth*3.6, 0.88);
+        line(path, teal, lineWidth*1.7);
+      }
+      for (const [a, b, points] of all) node(...cubic(points, ease(p,a,b)), lineWidth*3, teal);
+      node(757, 486, lineWidth*4, teal);
+      const lit = ease(p, 2.95, 3);
+      all.forEach(([,,points], i) => {
+        const f = (seconds*0.22 + i*0.37) % 1;
+        const [x, y] = cubic(points, f), a = lit * sin(f*Math.PI);
+        haze(x, y, lineWidth*17, lineWidth*17, "#ff8a3c", a*0.8);
+        oval(x, y, lineWidth*2.8, lineWidth*2.8, copper, a);
+      });
+      ctx.restore();
+    }
     // The hanging basket follows the envelope with a small delayed swing.
-    haze(bx+12,by+7,radius*1.26,radius*0.41,"#191717",0.42);
     ctx.save();
-    ctx.translate(bx,by-lift);
+    ctx.translate(bx,by);
     ctx.scale(radius/100,radius/100);
     ctx.rotate(0.038*sin(phase*6) + 0.034*cos(p*tau));
     haze(0,5,173,195,paper,0.76);
@@ -326,9 +574,9 @@ function createFlight(image, makeCanvas) {
       bird.quadraticCurveTo(x+span*0.3,y-span*0.39,x+span,y+span*flap*0.48);
       line(bird,ink,Math.max(1,span*0.17),0.77);
     }
-    const low = py + unit*0.29;
-    haze(px-unit*(0.31+0.08*sin(phase)),low,unit*0.43,unit*0.10,paper,0.64);
-    haze(px+unit*0.42,low+unit*0.012,unit*0.51,unit*0.14,paper,0.85);
+    const low = py + unit*0.29, fog = 1 - 0.85*ease(zoom, 1, 1.9);
+    haze(px-unit*(0.31+0.08*sin(phase)),low,unit*0.43,unit*0.10,paper,0.64*fog);
+    haze(px+unit*0.42,low+unit*0.012,unit*0.51,unit*0.14,paper,0.85*fog);
 
     // Keep type on clear paper at every zoom. On phones the text sits below.
     function mist(gradient, stops) {

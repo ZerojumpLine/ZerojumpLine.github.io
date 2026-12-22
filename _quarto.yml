@@ -8,6 +8,8 @@ project:
     - assets/fonts/
     - assets/zerojump/img/wechat-qr.png
     - assets/zerojump/img/signature.png
+    - assets/zerojump/img/lens-mri.webp
+    - assets/zerojump/img/lens-em.webp
 
 website:
   title: "Zeju Li – Fudan"

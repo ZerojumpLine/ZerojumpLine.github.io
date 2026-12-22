@@ -25,9 +25,9 @@ title-block-banner: false
 <section class="zl-story" aria-label="Research introduction">
   <div class="zl-stage">
     <div class="zl-scenes">
-      <div class="zl-landscape">
+      <div class="zl-landscape" data-mri="assets/zerojump/img/lens-mri.webp" data-em="assets/zerojump/img/lens-em.webp">
         <img src="assets/zerojump/img/brain-island.webp" fetchpriority="high" width="1536" height="1024" alt="A mountain island shaped like a brain, with a river rising in the folds of its hills.">
-        <canvas role="img" aria-label="A survey balloon charts a course to a brain-shaped island. It checks a valley twice, then traces connections across the hills." hidden></canvas>
+        <canvas role="img" aria-label="A balloon carries a round lens over a brain-shaped island. Through it, the hills become a confidence map, then a brain MRI with an area checked twice, then an electron microscopy section where one traced object proves to be two cells. The fibre network then lights up across the island." hidden></canvas>
       </div>
       <div class="zl-scene zl-cover is-current" data-title="Introduction">
         <div class="zl-copy">
