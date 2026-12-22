@@ -1,5 +1,5 @@
 ---
-title: "Cut it here: Image segmentation for MRI"
+title: "Cut It Here: Image Segmentation for MRI"
 author:
 - name: Chen (Cherise) Chen
 - name: Zeju Li

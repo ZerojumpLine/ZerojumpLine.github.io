@@ -1,5 +1,5 @@
 ---
-title: "LiFUSE: Frequency-Spatial Unified Self-Supervised Pretraining for Liver Disease Analysis on Non-contrast CT"
+title: "LiFUSE: Frequency-Spatial Unified Self-Supervised Pretraining for Liver Disease Analysis on Non-Contrast CT"
 author:
 - name: Hao Zhang
 - name: Yi Huang

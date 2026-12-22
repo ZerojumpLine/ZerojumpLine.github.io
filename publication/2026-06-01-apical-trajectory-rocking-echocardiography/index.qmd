@@ -1,5 +1,5 @@
 ---
-title: "Temporally coherent self-supervised apical trajectory learning for apical rocking classification in echocardiographic videos"
+title: "Temporally Coherent Self-Supervised Apical Trajectory Learning for Apical Rocking Classification in Echocardiographic Videos"
 author: 
 - name: Mingshan Li
 - name: Fangyan Tian

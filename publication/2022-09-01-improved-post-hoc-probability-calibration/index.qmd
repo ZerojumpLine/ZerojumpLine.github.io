@@ -1,5 +1,5 @@
 ---
-title: "Improved Post-hoc Probability Calibration for Out-of-Domain MRI Segmentation"
+title: "Improved Post-Hoc Probability Calibration for Out-of-Domain MRI Segmentation"
 author: 
 - name: Cheng Ouyang
 - name: Shuo Wang

@@ -1,5 +1,5 @@
 ---
-title: "Learning strategies for improving neural networks for image segmentation under class imbalance"
+title: "Learning Strategies for Improving Neural Networks for Image Segmentation under Class Imbalance"
 author:
 - name: Zeju Li
 date: '2023-01-01'

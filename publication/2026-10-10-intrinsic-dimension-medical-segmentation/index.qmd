@@ -1,5 +1,5 @@
 ---
-title: "Intrinsic dimension for evaluating and analyzing neural networks for medical image segmentation"
+title: "Intrinsic Dimension for Evaluating and Analyzing Neural Networks for Medical Image Segmentation"
 author:
 - name: Wutong Li
 - name: Zeju Li

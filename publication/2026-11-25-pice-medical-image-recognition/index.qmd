@@ -1,5 +1,5 @@
 ---
-title: "PICE: Prototype-Informed Conditional Model Evolution Toward Self-Evolving Medical Image Recognition"
+title: "PICE: Prototype-Informed Conditional Model Evolution toward Self-Evolving Medical Image Recognition"
 author:
 - name: Yifan Zhu
 - name: Jie Xu

@@ -1,5 +1,5 @@
 ---
-title: "Encoding CT Anatomy Knowledge for Unpaired Chest X-ray Image Decomposition"
+title: "Encoding CT Anatomy Knowledge for Unpaired Chest X-Ray Image Decomposition"
 author: 
 - name: Zeju Li
 - name: Han Li

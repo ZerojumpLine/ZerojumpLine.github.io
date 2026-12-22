@@ -1,5 +1,5 @@
 ---
-title: "High-Resolution Chest X-ray Bone Suppression Using Unpaired CT Structural Priors"
+title: "High-Resolution Chest X-Ray Bone Suppression Using Unpaired CT Structural Priors"
 author: 
 - name: Han Li
 - name: Hu Han

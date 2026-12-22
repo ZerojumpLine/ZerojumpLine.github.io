@@ -1,5 +1,5 @@
 ---
-title: "Deep Learning based Radiomics (DLR) and its Usage in Noninvasive IDH1 Prediction for Low Grade Glioma"
+title: "Deep Learning Based Radiomics (DLR) and Its Usage in Noninvasive IDH1 Prediction for Low Grade Glioma"
 author: 
 - name: Zeju Li
 - name: Yuanyuan Wang

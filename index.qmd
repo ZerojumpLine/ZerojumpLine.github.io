@@ -113,7 +113,7 @@ title-block-banner: false
   <div class="zl-papers">
     <a href="publication/2026-10-29-moval-estimating-performance/index.qmd">
       <span>Medical Image Analysis (MedIA)</span><h3>MOVAL</h3>
-      <p>Estimating performance for safe deployment of machine learning models</p>
+      <p>Estimating Performance for Safe Deployment of Machine Learning Models</p>
     </a>
     <a href="publication/2026-06-24-brain-mri-anomaly-roi-rethink/index.qmd">
       <span>MICCAI 2026</span><h3>BrReMark</h3>

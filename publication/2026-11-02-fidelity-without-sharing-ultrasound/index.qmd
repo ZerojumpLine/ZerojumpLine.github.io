@@ -1,5 +1,5 @@
 ---
-title: "Fidelity without sharing: Source-free domain adaptive super-resolution for clinical ultrasound"
+title: "Fidelity without Sharing: Source-Free Domain Adaptive Super-Resolution for Clinical Ultrasound"
 author:
 - name: Wutong Li
 - name: Qin Wang

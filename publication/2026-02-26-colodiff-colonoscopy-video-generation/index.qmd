@@ -1,5 +1,5 @@
 ---
-title: "ColoDiff: Integrating Dynamic Consistency With Content Awareness for Colonoscopy Video Generation"
+title: "ColoDiff: Integrating Dynamic Consistency with Content Awareness for Colonoscopy Video Generation"
 author: 
 - name: Junhu Fu
 - name: Shuyu Liang

@@ -1,5 +1,5 @@
 ---
-title: "Wavelet-inspired diffusion model with near-field constraint for real-time echocardiography dehazing"
+title: "Wavelet-Inspired Diffusion Model with Near-Field Constraint for Real-Time Echocardiography Dehazing"
 author: 
 - name: Xue Gao
 - name: Peng Huang

@@ -1,5 +1,5 @@
 ---
-title: "Overfitting of Neural Nets Under Class Imbalance: Analysis and Improvements for Segmentation"
+title: "Overfitting of Neural Nets under Class Imbalance: Analysis and Improvements for Segmentation"
 author: 
 - name: Zeju Li
 - name: Konstantinos Kamnitsas

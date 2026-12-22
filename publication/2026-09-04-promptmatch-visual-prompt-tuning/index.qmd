@@ -1,5 +1,5 @@
 ---
-title: "PromptMatch: Semi-supervised visual prompt tuning for medical image classification"
+title: "PromptMatch: Semi-Supervised Visual Prompt Tuning for Medical Image Classification"
 author:
 - name: Jie Xu
 - name: Qiushi Yang

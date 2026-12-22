@@ -1,5 +1,5 @@
 ---
-title: "Tackling Long-Tailed Category Distribution Under Domain Shifts"
+title: "Tackling Long-Tailed Category Distribution under Domain Shifts"
 author: 
 - name: Xiao Gu
 - name: Yao Guo

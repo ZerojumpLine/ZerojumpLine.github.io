@@ -1,5 +1,5 @@
 ---
-title: "Breast Tumor Classification based on MRI-US Images by Disentangling Modality Features"
+title: "Breast Tumor Classification Based on MRI-US Images by Disentangling Modality Features"
 author: 
 - name: Mengyun Qiao
 - name: Chengcheng Liu

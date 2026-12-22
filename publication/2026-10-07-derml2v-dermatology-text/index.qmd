@@ -1,5 +1,5 @@
 ---
-title: "DermL2V: Unifying Heterogeneous Dermatology Texts Via LLM-Driven Encoding"
+title: "DermL2V: Unifying Heterogeneous Dermatology Texts via LLM-Driven Encoding"
 author:
 - name: Bowen Guo
 - name: Jie Xu

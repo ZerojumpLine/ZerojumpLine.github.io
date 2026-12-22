@@ -1,5 +1,5 @@
 ---
-title: "Causality-inspired Single-source Domain Generalization for Medical Image Segmentation"
+title: "Causality-Inspired Single-Source Domain Generalization for Medical Image Segmentation"
 author: 
 - name: Cheng Ouyang
 - name: Chen Chen

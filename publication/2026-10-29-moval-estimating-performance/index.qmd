@@ -1,5 +1,5 @@
 ---
-title: "Estimating performance for safe deployment of machine learning models"
+title: "Estimating Performance for Safe Deployment of Machine Learning Models"
 author:
 - name: Zeju Li
 - name: Konstantinos Kamnitsas
