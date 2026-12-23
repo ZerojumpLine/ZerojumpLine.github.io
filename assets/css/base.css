@@ -523,8 +523,8 @@ body > #title-block-header .zl-paper-cover {
   mix-blend-mode: multiply;
 }
 body.quarto-dark > #title-block-header .zl-paper-cover {
-  filter: grayscale(1) invert(1) contrast(1.045) brightness(1.62);
-  mix-blend-mode: screen;
+  filter: url("#zl-night-pencil");
+  mix-blend-mode: normal;
 }
 @media (min-width: 992px) {
   body > #title-block-header .zl-paper-cover {

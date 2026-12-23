@@ -22,6 +22,34 @@ $if(categories)$
 $endif$
 $if(publication-page)$
 $if(slug)$
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="zl-night-pencil" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <!-- Separate the warm drawing from the nearly white paper. Soften only
+           the mask, so pale areas inside the drawing retain their texture. -->
+      <feColorMatrix values="0 0 0 0 0
+                             0 0 0 0 0
+                             0 0 0 0 0
+                             0 -51 -34 84.2 0"/>
+      <feGaussianBlur stdDeviation="1.6"/>
+      <feComponentTransfer result="interior">
+        <feFuncA type="linear" slope="3.5" intercept="-2"/>
+      </feComponentTransfer>
+      <!-- Add back narrow pencil strokes that the soft mask misses. -->
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0
+                                                0 0 0 0 0
+                                                0 0 0 0 0
+                                                0 -3 -2 4.9 0"/>
+      <feComposite in2="interior" operator="over" result="drawing"/>
+      <feComponentTransfer in="SourceGraphic">
+        <feFuncR type="gamma" amplitude=".82" exponent="2.32"/>
+        <feFuncG type="gamma" amplitude=".805" exponent="2.32"/>
+        <feFuncB type="gamma" amplitude=".79" exponent="2.32"/>
+      </feComponentTransfer>
+      <feComposite in2="drawing" operator="in"/>
+    </filter>
+  </defs>
+</svg>
 <img class="zl-paper-cover" src="$image$" alt="" fetchpriority="high">
 $endif$
 $endif$
