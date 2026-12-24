@@ -15,7 +15,6 @@ listing:
     - "bingyan_li/index.qmd"
     - "haoyan_ma/index.qmd"
     - "jie_xu/index.qmd"
-    - "zekai_yu/index.qmd"
     - "jiaheng_dai/index.qmd"
     - "lei_liu/index.qmd"
     - "shangkun_li/index.qmd"
